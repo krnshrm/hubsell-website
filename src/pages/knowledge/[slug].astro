@@ -111,6 +111,8 @@ const updatedLabel = updated
   <JsonLd slot="head" schema={articleSchema} />
   <JsonLd slot="head" schema={crumbs} />
   {faqSchema && <JsonLd slot="head" schema={faqSchema} />}
+  {/* The same article as plain Markdown, for AI assistants (HUB-576). */}
+  <link slot="head" rel="alternate" type="text/markdown" href={`/knowledge/${article.id}.md`} />
 
   {/* Right-hand contents rail. Hidden below 1280px by the shell. */}
   <nav slot="aside" class="kbtoc" aria-label="On this page">
@@ -142,6 +144,13 @@ const updatedLabel = updated
         <><span class="mid">·</span><span class="pip">{series} · Step {seriesStep} of {seriesTotal}</span></>
       )}
       {updatedLabel && <><span class="mid">·</span><span class="pip">Last updated {updatedLabel}</span></>}
+      <span class="kb-llm">
+        <button class="kb-llm__btn" type="button" id="kb-llm-copy" data-md={`/knowledge/${article.id}.md`} aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="kb-llm__label">Copy for AI</span>
+        </button>
+        <a class="kb-llm__md" href={`/knowledge/${article.id}.md`}>Markdown</a>
+      </span>
     </div>
 
     {segs.length > 0 && (
@@ -275,9 +284,34 @@ const updatedLabel = updated
     targets.forEach((t) => obs.observe(t));
   }
 
+  // "Copy for AI" (HUB-576): the article as Markdown on the clipboard, to paste into ChatGPT,
+  // Claude or any other assistant. Falls back to opening the Markdown when copying is refused.
+  function initCopy() {
+    const btn = document.getElementById('kb-llm-copy');
+    if (!btn || btn.dataset.ready) return;
+    btn.dataset.ready = '1';
+    const label = btn.querySelector('.kb-llm__label');
+    const show = (text) => {
+      label.textContent = text;
+      setTimeout(() => { label.textContent = 'Copy for AI'; }, 2000);
+    };
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-md');
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(String(res.status));
+        await navigator.clipboard.writeText(await res.text());
+        show('Copied');
+      } catch {
+        window.open(url, '_blank', 'noopener');
+      }
+    });
+  }
+
   initWalk();
   initTocSpy();
-  document.addEventListener('astro:page-load', () => { initWalk(); initTocSpy(); });
+  initCopy();
+  document.addEventListener('astro:page-load', () => { initWalk(); initTocSpy(); initCopy(); });
 </script>
 
 <style is:global>
@@ -322,6 +356,12 @@ const updatedLabel = updated
   .kb-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--text-3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;margin:0}
   .kb-meta .pip{display:inline-flex;align-items:center;gap:7px}
   .kb-meta .pip svg{width:14px;height:14px;opacity:.7}
+  .kb-llm{margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+  .kb-llm__btn{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:var(--kb-card);color:var(--text-2);border:1px solid var(--border);border-radius:var(--radius);padding:5px 10px;transition:border-color .15s,color .15s}
+  .kb-llm__btn:hover{color:var(--text);border-color:var(--accent-on)}
+  .kb-llm__btn svg{width:13px;height:13px}
+  .kb-llm__md{font-size:13px;color:var(--text-3);text-decoration:none}
+  .kb-llm__md:hover{color:var(--accent-on)}
   .kb-meta .mid{opacity:.4}
 
   .kb-series{margin:26px 0 6px}
