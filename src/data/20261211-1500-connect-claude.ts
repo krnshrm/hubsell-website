@@ -8,6 +8,8 @@ import { defaultLocale, type Locale } from '../i18n/ui';
 
 export interface ConnectClaudeCopy {
   eyebrow: string;
+  /** Badge on the homepage hero's link to the guide. */
+  badge: string;
   titlePre: string; titleAccent: string; titlePost: string;
   sub: string;
   points: string[];
@@ -29,6 +31,7 @@ export interface ConnectClaudeCopy {
 
 const en: ConnectClaudeCopy = {
   eyebrow: 'AI assistants',
+  badge: 'New',
   titlePre: 'Run hubsell ', titleAccent: 'from Claude', titlePost: '',
   sub: 'Connect hubsell to Claude and ask in plain language. Find contacts, read Flow results, tag and enrich contacts, without opening the app.',
   points: [
@@ -58,6 +61,7 @@ const en: ConnectClaudeCopy = {
 
 const de: ConnectClaudeCopy = {
   eyebrow: 'KI-Assistenten',
+  badge: 'Neu',
   titlePre: 'hubsell ', titleAccent: 'aus Claude', titlePost: ' steuern',
   sub: 'Verbinden Sie hubsell mit Claude und fragen Sie in normaler Sprache. Kontakte finden, Flow-Ergebnisse lesen, Kontakte taggen und anreichern, ohne die App zu öffnen.',
   points: [
@@ -87,6 +91,7 @@ const de: ConnectClaudeCopy = {
 
 const nl: ConnectClaudeCopy = {
   eyebrow: 'AI-assistenten',
+  badge: 'Nieuw',
   titlePre: 'Gebruik hubsell ', titleAccent: 'vanuit Claude', titlePost: '',
   sub: 'Koppel hubsell aan Claude en vraag het in gewone taal. Contacten vinden, Flow-resultaten lezen, contacten taggen en verrijken, zonder de app te openen.',
   points: [
@@ -116,6 +121,7 @@ const nl: ConnectClaudeCopy = {
 
 const fr: ConnectClaudeCopy = {
   eyebrow: 'Assistants IA',
+  badge: 'Nouveau',
   titlePre: 'Pilotez hubsell ', titleAccent: 'depuis Claude', titlePost: '',
   sub: "Connectez hubsell à Claude et posez vos questions en langage courant. Trouvez des contacts, consultez les résultats de vos Flows, ajoutez des tags et enrichissez des contacts, sans ouvrir l'application.",
   points: [
@@ -145,6 +151,7 @@ const fr: ConnectClaudeCopy = {
 
 const es: ConnectClaudeCopy = {
   eyebrow: 'Asistentes de IA',
+  badge: 'Nuevo',
   titlePre: 'Usa hubsell ', titleAccent: 'desde Claude', titlePost: '',
   sub: 'Conecta hubsell con Claude y pregunta en lenguaje normal. Encuentra contactos, consulta los resultados de tus Flows, etiqueta y enriquece contactos, sin abrir la app.',
   points: [
@@ -174,6 +181,7 @@ const es: ConnectClaudeCopy = {
 
 const pt: ConnectClaudeCopy = {
   eyebrow: 'Assistentes de IA',
+  badge: 'Novo',
   titlePre: 'Use a hubsell ', titleAccent: 'pelo Claude', titlePost: '',
   sub: 'Conecte a hubsell ao Claude e pergunte em linguagem comum. Encontre contatos, veja os resultados dos seus Flows, adicione tags e enriqueça contatos, sem abrir o app.',
   points: [
