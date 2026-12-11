@@ -21,6 +21,10 @@ export const DEMO_URL = '/book-a-call';
 // points here for now; the site-wide "Book a demo" buttons still read
 // SIGNUP_URL above, until the trial becomes the main CTA everywhere.
 export const TRIAL_URL = 'https://app.hubsell.com/signup';
+// Where "Connect Claude" leads: the guide for connecting an AI assistant. Connecting
+// needs a hubsell login, so the button opens the steps, not the app. track.ts counts
+// clicks on it as cta_click.
+export const CONNECT_AI_URL = '/knowledge/use-hubsell-with-your-ai-assistant/';
 
 // The people a visitor actually meets when they book a call. Rendered on
 // /book-a-call (which is also where "request a demo" points) above the form.

@@ -427,6 +427,13 @@ Do not edit the copy; change the style guide and copy the file over again.
   trial (primary, `TRIAL_URL`), Book a demo (outline, `DEMO_URL`) and a "See pricing"
   link (hidden on /pricing; the homepage hero shows "See demo below" instead). The nav
   button is Start free trial.
+- Connect Claude (2026-12-11): `20261211-1500-ConnectClaude.astro` is the section "Run hubsell
+  from Claude" on the homepage (after the comparison), `/integrations` and every platform
+  page. Its button "Connect Claude" opens the guide (`CONNECT_AI_URL` in `src/data/site.ts`),
+  with Start free trial as the outline button; `track.ts` counts it as `cta_click` with
+  `cta_location` "connect-claude". Claude is named first, the other assistants in the line
+  below (owner decision 2026-12-11). Copy for all six languages:
+  `src/data/20261211-1500-connect-claude.ts`; its claims repeat the guide and `/integrations`.
 - Accent text (`--accent-on`): `--hl-ink` on light sections, `--hl` on navy sections.
 - Status: success `#289B9B`, warning `#FEC65D`, error `#E86250`, with `-muted`
   fills and `-strong` text from the tokens file.

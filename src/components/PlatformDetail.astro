@@ -25,6 +25,7 @@ import PlatformHeroSlice from './PlatformHeroSlice.astro';
 import PlatformCompare from './PlatformCompare.astro';
 import HeroPipelineFlow from './HeroPipelineFlow.astro';
 import PlatformStages from './PlatformStages.astro';
+import ConnectClaude from './20261211-1500-ConnectClaude.astro';
 import SectionHead from './SectionHead.astro';
 
 interface Props { L: Locale; data: PlatformDetailData }
@@ -300,6 +301,8 @@ import Avatar from './Avatar.astro';
 
 <!-- 5 · FAQ picks (sand); after the closing CTA in the new layout -->
 {!v2 && <PlatformFaqPicks L={L} eyebrow={d.faqEyebrow} title={d.faqTitle} slugs={d.faqSlugs} items={d.faqs} seeAll={s.faqSec.seeAll} />}
+
+<ConnectClaude tone="paper" />
 
 <!-- 6 · Closing CTA (espresso) -->
 <section class="sec sec--esp" aria-label={d.closing.titlePre + d.closing.titleAccent + d.closing.titlePost}>
