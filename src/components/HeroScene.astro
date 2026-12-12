@@ -5,9 +5,12 @@ import FlowDemo from './FlowDemo.astro';
 import CtaGroup from './CtaGroup.astro';
 import AvatarStack from './AvatarStack.astro';
 import { getHome } from '../data/home-i18n';
-import { asLocale } from '../i18n/utils';
+import { asLocale, localizedHref } from '../i18n/utils';
+import { CONNECT_AI_URL } from '../data/site';
+import { getConnectClaude } from '../data/20261211-1500-connect-claude';
 const L = asLocale(Astro.currentLocale);
 const { s } = getHome(L);
+const cc = getConnectClaude(L);
 
 // German is formal (Sie), as in the app, with a lowercase "hubsell".
 // Dutch is informal (je), as in the app.
@@ -54,6 +57,13 @@ const T = COPY[L as keyof typeof COPY] ?? COPY.en;
 ---
 <section class="hs" aria-labelledby="hs-title">
   <div class="wrap hs__copy">
+    {/* The AI assistant connection, announced above the headline (owner, 2026-12-11).
+        It opens the guide; the section further down the page explains it. */}
+    <a class="hs__ai" href={localizedHref(L, CONNECT_AI_URL)} data-cta-location="hero">
+      <span class="hs__ai-badge">{cc.badge}</span>
+      <span>{cc.hero.text}</span>
+      <span class="hs__ai-go">{cc.hero.cta}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </a>
     <h1 id="hs-title" class="heading_hero hs__title"><span class="eyebrow hs__kw">{T.kw}</span>{T.h1a[0]}<span class="accent">{T.h1a[1]}</span>{T.h1a[2]}{" "}{T.h1b[0]}<span class="accent">{T.h1b[1]}</span>{T.h1b[2]}</h1>
     <div class="hs__side">
       <p class="hs__sub">{T.sub}</p>
@@ -100,6 +110,21 @@ const T = COPY[L as keyof typeof COPY] ?? COPY.en;
   }
   /* The category name sits inside the H1 for search, styled as a small
      label so the slogan still reads as the headline. */
+  .hs__ai{
+    grid-column:1 / -1; justify-self:start;
+    display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
+    padding:6px 16px 6px 6px; border:1px solid var(--sec-paper-bd); border-radius:999px;
+    background:var(--sec-paper-card); color:var(--ink); text-decoration:none; font-size:14px; line-height:1.3;
+    transition:border-color .15s;
+  }
+  .hs__ai:hover{ border-color:var(--ink) }
+  /* On a phone the longer languages wrap to two lines, where a full pill radius
+     looks stretched. */
+  @media (max-width:600px){ .hs__ai{ border-radius:var(--radius-lg); padding:8px 14px 10px 8px } }
+  .hs__ai-badge{ padding:4px 10px; border-radius:999px; background:var(--hl-soft); color:var(--hl-ink); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.05em }
+  .hs__ai-go{ display:inline-flex; align-items:center; gap:6px; font-weight:600 }
+  .hs__ai-go svg{ width:15px; height:15px; transition:transform .2s }
+  .hs__ai:hover .hs__ai-go svg{ transform:translateX(2px) }
   .hs__kw{ display:block; margin-bottom:clamp(10px,1.2vw,16px) }
   /* Lexend's cap height sits lower in its line box than the body text's, so
      the side column drops a little to line its first line up with the H1. */

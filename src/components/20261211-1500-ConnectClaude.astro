@@ -1,0 +1,88 @@
+---
+// "Run hubsell from Claude": the section behind the "Connect Claude" button.
+// Claude is named first because it is the assistant hubsell has tested; the line
+// under the buttons names the others. The button opens the guide, not the app,
+// because connecting needs a hubsell login. The chat is drawn in HTML (no
+// screenshot, no assistant logo), so it stays sharp and is translated with the page.
+import { TRIAL_URL, CONNECT_AI_URL } from '../data/site';
+import { getConnectClaude } from '../data/20261211-1500-connect-claude';
+import { asLocale, useTranslations, localizedHref } from '../i18n/utils';
+
+interface Props {
+  /** Section colour, so it never repeats the colour of the section before it. */
+  tone?: 'paper' | 'sand';
+  /** Off on /integrations, where the link would point at the page itself. */
+  integrationsLink?: boolean;
+}
+const { tone = 'paper', integrationsLink = true } = Astro.props;
+const L = asLocale(Astro.currentLocale);
+const t = useTranslations(L);
+const c = getConnectClaude(L);
+---
+<section class={`sec sec--${tone} cc`} aria-labelledby="cc-title" data-cta-location="connect-claude">
+  <div class="wrap cc__grid">
+    <div class="reveal">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 id="cc-title" class="heading_primary" style="margin-top:8px">{c.titlePre}<span class="accent">{c.titleAccent}</span>{c.titlePost}</h2>
+      <p class="subheading" style="margin-top:14px">{c.sub}</p>
+      <ul class="ticks cc__points">{c.points.map((p) => <li>{p}</li>)}</ul>
+      <div class="cc__buttons">
+        <a class="button is-large" href={localizedHref(L, CONNECT_AI_URL)}>{c.cta}</a>
+        <a class="button is-large is-secondary" href={TRIAL_URL}>{t('cta.startTrial')}</a>
+      </div>
+      <p class="paragraph_small cc__others">
+        {c.others}
+        {integrationsLink && <Fragment>{' '}<a class="link" href={localizedHref(L, '/integrations/')}>{c.allIntegrations} &rarr;</a></Fragment>}
+      </p>
+    </div>
+
+    <figure class="cc__chat reveal" role="img" aria-label={c.chat.aria}>
+      <div class="cc__bar" aria-hidden="true"><span class="cc__name">Claude</span><span class="cc__conn"><span class="dot"></span>hubsell</span></div>
+      <div class="cc__body" aria-hidden="true">
+        <p class="cc__who cc__who--you">{c.chat.you}</p>
+        <p class="cc__msg cc__msg--you">{c.chat.question}</p>
+        <p class="cc__who">Claude</p>
+        <p class="cc__tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>{c.chat.tool}</p>
+        <div class="cc__msg">
+          <p>{c.chat.answerLead}</p>
+          <dl class="cc__rows">
+            {c.chat.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+          </dl>
+          <p>{c.chat.answerClose}</p>
+        </div>
+        <p class="cc__who cc__who--you">{c.chat.you}</p>
+        <p class="cc__msg cc__msg--you">{c.chat.followUp}</p>
+      </div>
+      <figcaption class="cc__cap" aria-hidden="true">{c.chat.caption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .cc__grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:center }
+  .cc__points{ margin-top:22px }
+  .cc__buttons{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px }
+  .cc__others{ margin-top:18px; max-width:52ch }
+
+  .cc__chat{ margin:0; background:var(--sec-card); border:1px solid var(--sec-bd); border-radius:var(--radius-lg); overflow:hidden }
+  .cc__bar{ display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--sec-bd) }
+  .cc__name{ font:600 15px/1 var(--font-head) }
+  .cc__conn{ display:inline-flex; align-items:center; gap:9px; font-size:13px; opacity:.8 }
+  .cc__body{ display:flex; flex-direction:column; gap:8px; padding:20px }
+  .cc__who{ margin:8px 0 0; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; opacity:.6 }
+  .cc__who--you{ align-self:flex-end }
+  .cc__msg{ margin:0; max-width:92%; font-size:15px; line-height:1.55 }
+  .cc__msg p{ margin:0 }
+  .cc__msg p + .cc__rows, .cc__rows + p{ margin-top:12px }
+  .cc__msg--you{ align-self:flex-end; background:var(--sec-bg); border:1px solid var(--sec-bd); border-radius:var(--radius); padding:10px 14px }
+  .cc__tool{ display:inline-flex; align-self:flex-start; align-items:center; gap:7px; margin:0; padding:6px 11px; font-size:13px; border:1px solid var(--sec-bd); border-radius:var(--radius); color:var(--positive-ink); background:var(--positive-soft) }
+  .cc__tool svg{ width:14px; height:14px }
+  .cc__rows{ margin:0; border:1px solid var(--sec-bd); border-radius:var(--radius) }
+  .cc__rows div{ display:flex; justify-content:space-between; gap:16px; padding:9px 14px }
+  .cc__rows div + div{ border-top:1px solid var(--sec-bd) }
+  .cc__rows dt{ opacity:.8 }
+  .cc__rows dd{ margin:0; font:600 15px/1.55 var(--font-head) }
+  .cc__cap{ padding:10px 20px; border-top:1px solid var(--sec-bd); font-size:12px; opacity:.65 }
+
+  @media (max-width:860px){ .cc__grid{ grid-template-columns:1fr } }
+</style>

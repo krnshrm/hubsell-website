@@ -9,6 +9,7 @@
 // Logos live on R2 (assets.hubsell.com/integrations); a logo that is not uploaded
 // yet falls back to the name's first letter.
 import CtaGroup from './CtaGroup.astro';
+import ConnectClaude from './20261211-1500-ConnectClaude.astro';
 import SectionHead from './SectionHead.astro';
 import PlatformFaqPicks from './PlatformFaqPicks.astro';
 import { localizedHref } from '../i18n/utils';
@@ -126,6 +127,9 @@ const groups = (['CRM', 'Email', 'AI'] as const).map((cat) => ({ label: d.groups
     </div>
   </div>
 </section>
+
+{/* Same colour as the AI section below on purpose: the two read as one chapter. */}
+<ConnectClaude tone="paper" integrationsLink={false} />
 
 <section class="sec sec--paper" aria-labelledby="intg-ai">
   <div class="wrap intg-split">
