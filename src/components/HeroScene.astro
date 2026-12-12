@@ -57,12 +57,12 @@ const T = COPY[L as keyof typeof COPY] ?? COPY.en;
 ---
 <section class="hs" aria-labelledby="hs-title">
   <div class="wrap hs__copy">
-    {/* The Claude connection, announced above the headline (owner, 2026-12-11).
+    {/* The AI assistant connection, announced above the headline (owner, 2026-12-11).
         It opens the guide; the section further down the page explains it. */}
     <a class="hs__ai" href={localizedHref(L, CONNECT_AI_URL)} data-cta-location="hero">
       <span class="hs__ai-badge">{cc.badge}</span>
-      <span>{cc.titlePre}{cc.titleAccent}{cc.titlePost}</span>
-      <span class="hs__ai-go">{cc.cta}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      <span>{cc.hero.text}</span>
+      <span class="hs__ai-go">{cc.hero.cta}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
     </a>
     <h1 id="hs-title" class="heading_hero hs__title"><span class="eyebrow hs__kw">{T.kw}</span>{T.h1a[0]}<span class="accent">{T.h1a[1]}</span>{T.h1a[2]}{" "}{T.h1b[0]}<span class="accent">{T.h1b[1]}</span>{T.h1b[2]}</h1>
     <div class="hs__side">
