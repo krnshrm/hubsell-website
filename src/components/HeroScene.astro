@@ -118,6 +118,9 @@ const T = COPY[L as keyof typeof COPY] ?? COPY.en;
     transition:border-color .15s;
   }
   .hs__ai:hover{ border-color:var(--ink) }
+  /* On a phone the longer languages wrap to two lines, where a full pill radius
+     looks stretched. */
+  @media (max-width:600px){ .hs__ai{ border-radius:var(--radius-lg); padding:8px 14px 10px 8px } }
   .hs__ai-badge{ padding:4px 10px; border-radius:999px; background:var(--hl-soft); color:var(--hl-ink); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.05em }
   .hs__ai-go{ display:inline-flex; align-items:center; gap:6px; font-weight:600 }
   .hs__ai-go svg{ width:15px; height:15px; transition:transform .2s }
