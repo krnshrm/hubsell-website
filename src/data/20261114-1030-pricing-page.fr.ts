@@ -4,7 +4,7 @@ import type { PricingPageData } from './pricing-page';
 
 export const pricingFr: PricingPageData = {
   title: "Tarifs | hubsell",
-  metaDescription: "Tarifs hubsell : les formules Start, Grow et Scale de la plateforme, et l'option de données Sales Intelligence. Toutes les fonctionnalités, prix en EUR.",
+  metaDescription: "Tarifs hubsell : les formules Grow, Scale et Enterprise de la plateforme, et l'option de données Sales Intelligence. Toutes les fonctionnalités, prix en EUR.",
   eyebrow: "Tarifs",
   h1Pre: "Des tarifs simples pour ",
   h1Accent: "toute votre démarche GTM",
@@ -17,9 +17,9 @@ export const pricingFr: PricingPageData = {
   platformSub: "Orchestration GTM",
   dataName: "Option de données",
   dataSub: "Sales Intelligence",
-  colStart: "Start",
   colGrow: "Grow",
   colScale: "Scale",
+  colEnterprise: "Enterprise",
   colPayg: "Pay as you go",
   colSub: "Abonnement",
   scalePrice: "Sur mesure",
@@ -40,9 +40,9 @@ export const pricingFr: PricingPageData = {
   annual: "Annuelle",
   perCredit: "/crédit",
   perYear: "/an",
-  seatsStart: "1 licence",
-  seatsGrow: "À partir de 3 licences",
-  seatsScale: "À partir de 10 licences",
+    seatsGrow: "À partir de 3 licences",
+  seatsScale: "À partir de 5 licences",
+  seatsEnterprise: "À partir de 10 licences",
   yes: "Inclus",
   no: "Non inclus",
   faqEyebrow: "FAQ",
@@ -50,15 +50,15 @@ export const pricingFr: PricingPageData = {
   faq: [
     {
       q: "Combien coûte hubsell ?",
-      a: "La Platform démarre à 120 € par licence et par mois avec Start. Grow coûte 4 320 € par an pour 3 licences. Scale démarre à 10 licences et son prix figure dans votre offre. Tous les prix sont en EUR. L'option de données Sales Intelligence est facturée séparément.",
+      a: "La Platform démarre à 4 320 € par an avec Grow, 3 licences incluses. Scale démarre à 5 licences et Enterprise à 10 ; leur prix figure dans votre offre. Tous les prix sont en EUR. L'option de données Sales Intelligence est facturée séparément.",
     },
     {
-      q: "Quelle est la différence entre Start, Grow et Scale ?",
-      a: "Start comprend une licence, facturée au mois, avec l'essentiel. Grow démarre à 3 licences et ajoute la synchronisation des tâches avec le CRM et un accompagnement complet à la prise en main. Scale démarre à 10 licences et ajoute des nœuds personnalisés et une synchronisation CRM sur mesure.",
+      q: "Quelle est la différence entre Grow, Scale et Enterprise ?",
+      a: "Grow démarre à 3 licences et couvre la prospection, la synchronisation CRM des tâches et des activités et un accompagnement complet à la prise en main. Scale démarre à 5 licences et ajoute des nœuds personnalisés, une synchronisation CRM sur mesure et un CSM dédié. Enterprise démarre à 10 licences et ajoute des crédits illimités (usage raisonnable) et la synchronisation des connexions LinkedIn.",
     },
     {
       q: "Puis-je payer au mois ou à l'année ?",
-      a: "Start est facturé au mois, par licence. Grow et Scale sont facturés à l'année ; Grow démarre à 3 licences et Scale à 10.",
+      a: "Toutes les formules sont facturées à l'année : Grow à partir de 3 licences, Scale à partir de 5 et Enterprise à partir de 10.",
     },
     {
       q: "Dans quelles devises puis-je payer ?",

@@ -20,6 +20,7 @@ const EVENT_BY_FORM: Record<string, string> = {
   'publish-track': 'publish-track-waitlist',
   newsletter: 'newsletter-signup',
   'book-a-call': 'book-a-call-request',
+  'trial-request': 'trial-request',
   'sdr-partial': 'sdr-partial-request',
   contact: 'contact-form',
 };

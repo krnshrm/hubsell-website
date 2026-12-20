@@ -188,7 +188,7 @@ export const platformFr: PlatformData = {
       },
       {
         question: "Combien coûte hubsell ?",
-        answer: "<p>Start coûte à partir de 120 € par licence et par mois, et Grow à partir de 4 320 € par an. Scale fait l'objet d'une offre sur mesure pour les équipes à partir de 10 licences. Voir <a class=\"link\" href=\"/fr/pricing/\">les tarifs</a>.</p>",
+        answer: "<p>Grow coûte à partir de 4 320 € par an, 3 licences incluses. Scale (à partir de 5 licences) et Enterprise (à partir de 10 licences) font l'objet d'une offre sur mesure. Voir <a class=\"link\" href=\"/fr/pricing/\">les tarifs</a>.</p>",
       },
       {
         question: "À qui s'adresse hubsell ?",

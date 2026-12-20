@@ -1,13 +1,20 @@
 ---
 // Book-a-call page body. Single source rendered by both /book-a-call (English)
 // and /de/book-a-call (German); self-localizes from Astro.currentLocale.
+// kind="trial" renders /request-a-trial: same layout and form, trial copy, and the
+// form reports 'trial-request' instead of 'book-a-call' (no self-serve trial since
+// 2026-12-20).
 import BookCallForm from './BookCallForm.astro';
 import { CALL_HOSTS } from '../data/site';
 import { asLocale } from '../i18n/utils';
 import { getBookCall } from '../i18n/pages';
+import { getRequestTrial } from '../i18n/20261220-1400-request-trial';
 
+interface Props { kind?: 'call' | 'trial' }
+const { kind = 'call' } = Astro.props;
 const L = asLocale(Astro.currentLocale);
-const c = getBookCall(L);
+const trial = kind === 'trial' ? getRequestTrial(L) : undefined;
+const c = trial ?? getBookCall(L);
 ---
 <section class="sec sec--paper bc-hero">
   <div class="wrap">
@@ -49,7 +56,7 @@ const c = getBookCall(L);
         )}
       </div>
       <div class="bc-formcard">
-        <BookCallForm />
+        {trial ? <BookCallForm formId="trial-request" text={trial.form} /> : <BookCallForm />}
       </div>
     </div>
   </div>

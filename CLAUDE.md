@@ -25,23 +25,25 @@ Users: SDRs and sales teams. Agencies are a distinct segment.
 
 Berlin based, GDPR is a real selling point, and customers are concentrated in Europe.
 Pricing is EUR only on the site (the USD/GBP toggle was removed 2026-09-30; larger
-contracts can be quoted in other currencies in the offer): Start from €120/seat/month,
-Grow from €4,320/year, Scale is custom and priced only in the offer (from 10 seats),
-plus a separate Sales Intelligence data product. Never publish a Scale price. This is
-a considered purchase, not an impulse signup.
+contracts can be quoted in other currencies in the offer): Grow from €4,320/year
+(3 seats), Scale (from 5 seats) and Enterprise (from 10 seats) are custom and priced
+only in the offer, plus a separate Sales Intelligence data product. Never publish a
+Scale or Enterprise price. Start is no longer sold or shown (owner decision
+2026-12-20; its column stays in `pricing-features.ts`). This is a considered purchase,
+not an impulse signup.
 
 ## What counts as a conversion
 
-Today: **a demo request** via `/book-a-call`. Every CTA on the site routes there
-through `SIGNUP_URL` in `src/data/site.ts`.
+Main conversion: **a demo request** via `/book-a-call` (`DEMO_URL` and `SIGNUP_URL` in
+`src/data/site.ts`, both pointing there).
 
-Changing shortly: a **free trial** CTA is launching. When it does, `SIGNUP_URL`
-changes and trial start becomes the primary conversion. Demo request stays as a
-secondary conversion for larger accounts.
-
-This transition breaks period-over-period comparison. When comparing any window that
-straddles the switch date, say so explicitly rather than reporting the change as a
-real movement. [TODO: record the exact switch date here once it ships.]
+Second conversion: **a trial request** via `/request-a-trial` (`REQUEST_TRIAL_URL`,
+form `trial-request`, Plunk event `trial-request`). There is no self-serve trial
+(owner decision 2026-12-20): trials go to people who reply to our outreach and to
+those who ask on that page, and the team sets each one up. From 2026-10-14 until
+that change the site's main button was "Start free trial" into the app's sign-up;
+when comparing a window that straddles either date, say so rather than reporting the
+change as a real movement.
 
 In GA4, `src/scripts/track.ts` pushes `cta_click`, `form_start`, `form_error`, and
 `form_submit_success` into dataLayer. `form_submit_success` on the relevant form is
@@ -229,8 +231,8 @@ These are not theoretical. Each one distorted a real pull on 2026-09-17.
 - CRM sync (confirmed 2026-10-15): one-way, from hubsell into the CRM. Contacts are pushed
   by hand or by rule, fields are mapped, existing records are matched (no duplicates), and
   CRM contacts can be suppressed before outreach. Never call it two-way until it ships.
-- `SIGNUP_URL` in `src/data/site.ts` points at `/book-a-call` until the real signup
-  page ships; every "Book a demo" CTA reads that one constant.
+- `SIGNUP_URL` in `src/data/site.ts` points at `/book-a-call` and stays there: there is
+  no self-serve sign-up (2026-12-20). Older "Book a demo" links still read it.
 
 ## Commands
 
@@ -423,14 +425,15 @@ Do not edit the copy; change the style guide and copy the file over again.
   Fills carry navy text. The flow demo keeps the app's own colours.
 - CTA (`--cta-bg`, `--cta-tx`): the style guide's primary button. Navy `#192341`
   with white text on light sections, white with navy text on navy sections.
-- CTA group (2026-10-14): every hero and closing CTA uses `CtaGroup.astro`: Start free
-  trial (primary, `TRIAL_URL`), Book a demo (outline, `DEMO_URL`) and a "See pricing"
-  link (hidden on /pricing; the homepage hero shows "See demo below" instead). The nav
-  button is Start free trial.
+- CTA group (2026-12-20): every hero and closing CTA uses `CtaGroup.astro`: Book a demo
+  (primary, `DEMO_URL`), Request a trial and Connect with AI (outline,
+  `REQUEST_TRIAL_URL`, `CONNECT_AI_URL`) and a "See pricing" link (hidden on /pricing;
+  the homepage hero shows "See demo below" instead). The nav button is Book a demo.
+  Nothing on the site links to the app's sign-up.
 - Connect Claude (2026-12-11): `20261211-1500-ConnectClaude.astro` is the section "Run hubsell
   from Claude" on the homepage (after the comparison), `/integrations` and every platform
   page. Its button "Connect Claude" opens the guide (`CONNECT_AI_URL` in `src/data/site.ts`),
-  with Start free trial as the outline button; `track.ts` counts it as `cta_click` with
+  with Request a trial as the outline button; `track.ts` counts it as `cta_click` with
   `cta_location` "connect-claude". Claude is named first, the other assistants in the line
   below (owner decision 2026-12-11). The homepage hero carries the same link as a pill above
   the headline (`.hs__ai` in `HeroScene.astro`), worded for any assistant: "Connect your AI assistant"

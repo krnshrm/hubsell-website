@@ -330,7 +330,7 @@ export const solutions: SolutionsData = {
         modalSub: 'Tell us a little about who you target so we can source the right sample contacts.',
         secondaryHref: '/book-a-call',
         secondaryLabel: 'Or book a demo',
-        priceLine: '\u20ac120 per seat, per month, plus data as you use it. No database subscription, no annual data contract, no upfront investment. All pay as you go.',
+        priceLine: '\u20ac120 per seat, per month on Grow, billed annually from 3 seats, plus data as you use it. No database subscription and no annual data contract: data is pay as you go.',
         priceLinkLabel: 'See pricing',
       },
     },

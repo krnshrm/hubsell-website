@@ -1,4 +1,4 @@
-import { SIGNUP_URL, DEMO_URL, TRIAL_URL, CONNECT_AI_URL } from '../data/site';
+import { SIGNUP_URL, DEMO_URL, REQUEST_TRIAL_URL, CONNECT_AI_URL } from '../data/site';
 
 type Params = Record<string, string | number | undefined>;
 
@@ -18,7 +18,7 @@ export function track(event: string, params: Params = {}): void {
 // future cross-origin destination (e.g. https://app.hubsell.com/signup) is
 // matched by exact origin + path instead.
 
-const CTA_DESTINATIONS = [SIGNUP_URL, DEMO_URL, TRIAL_URL, CONNECT_AI_URL];
+const CTA_DESTINATIONS = [SIGNUP_URL, DEMO_URL, REQUEST_TRIAL_URL, CONNECT_AI_URL];
 
 // The build hook in astro.config.mjs rewrites internal hrefs to the
 // trailing-slash form (/book-a-call/), while the constants in site.ts have no
@@ -28,7 +28,7 @@ function withoutTrailingSlash(pathname: string): string {
 }
 
 function localeStrippedPath(pathname: string): string {
-  return pathname.replace(/^\/(de|nl)(?=\/|$)/, '') || '/';
+  return pathname.replace(/^\/(de|nl|fr|es|pt)(?=\/|$)/, '') || '/';
 }
 
 function matchedCtaDestination(a: HTMLAnchorElement): string | null {

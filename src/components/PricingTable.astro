@@ -48,14 +48,15 @@ const CREDITS: [string, number, string?][] = [
   <div class="pricing-panel is-active" data-panel="platform">
     <div class="pricing-grid-3">
 
-      <div class="pricing-card">
-        <div class="pricing-card-name">Start</div>
+      <div class="pricing-card is-popular">
+        <div class="pricing-card-badge">{et(L, "Most popular")}</div>
+        <div class="pricing-card-name">Grow</div>
         <div class="pricing-card-price-prefix">{et(L, "Starting at")}</div>
-        <div class="pricing-card-price">{eur(120)}<span class="pricing-card-price-period">{et(L, "/seat/month")}</span></div>
-        <div class="pricing-card-desc">{et(L, "For solopreneurs and early-stage teams starting with their GTM motion.")}</div>
-        <div class="pricing-card-emph-line">{et(L, "Includes 1 seat.")}</div>
+        <div class="pricing-card-price">{eur(4320)}<span class="pricing-card-price-period">{et(L, "/year")}</span></div>
+        <div class="pricing-card-desc">{et(L, "For teams that want more powerful features to scale their pipeline across every channel.")}</div>
+        <div class="pricing-card-emph-line">{et(L, "Includes 3 seats.")}</div>
         <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Start features:")}</div>
+        <div class="pricing-card-features-label">{et(L, "Grow features:")}</div>
         <ul class="pricing-card-features">
           <li>
             <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Triggers"]} /></div>
@@ -85,20 +86,7 @@ const CREDITS: [string, number, string?][] = [
             <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Human chat based support"]} /></div>
             <span>{et(L, "Human chat based support")}</span>
           </li>
-        </ul>
-        <a href={localizedHref(L, '/book-a-call')} class="pricing-card-cta">{et(L, "Let's Start")}</a>
-      </div>
 
-      <div class="pricing-card is-popular">
-        <div class="pricing-card-badge">{et(L, "Most popular")}</div>
-        <div class="pricing-card-name">Grow</div>
-        <div class="pricing-card-price-prefix">{et(L, "Starting at")}</div>
-        <div class="pricing-card-price">{eur(4320)}<span class="pricing-card-price-period">{et(L, "/year")}</span></div>
-        <div class="pricing-card-desc">{et(L, "For teams that want more powerful features to scale their pipeline across every channel.")}</div>
-        <div class="pricing-card-emph-line">{et(L, "Includes 3 seats.")}</div>
-        <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Everything in Start, plus:")}</div>
-        <ul class="pricing-card-features">
           {/* coming soon; uncomment when live:
           <li>
             <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["AI nodes"]} /></div>
@@ -149,7 +137,7 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-price-prefix">{et(L, "Priced for your team")}</div>
         <div class="pricing-card-price">{et(L, "Custom")}</div>
         <div class="pricing-card-desc">{et(L, "For large teams that require custom solutions and in-depth technical onboarding.")}</div>
-        <div class="pricing-card-emph-line">{et(L, "From 10 seats.")}</div>
+        <div class="pricing-card-emph-line">{et(L, "From 5 seats.")}</div>
         <div class="pricing-card-divider"></div>
         <div class="pricing-card-features-label">{et(L, "Everything in Grow, plus:")}</div>
         <ul class="pricing-card-features">
@@ -169,6 +157,28 @@ const CREDITS: [string, number, string?][] = [
         <a href={localizedHref(L, '/book-a-call')} class="pricing-card-cta">{et(L, "Let's Scale")}</a>
       </div>
 
+      <div class="pricing-card">
+        <div class="pricing-card-name">Enterprise</div>
+        {/* Enterprise is priced per offer, never on the site. */}
+        <div class="pricing-card-price-prefix">{et(L, "Priced for your team")}</div>
+        <div class="pricing-card-price">{et(L, "Custom")}</div>
+        <div class="pricing-card-desc">{et(L, "For large sales organisations that source data at volume and need their own terms.")}</div>
+        <div class="pricing-card-emph-line">{et(L, "From 10 seats.")}</div>
+        <div class="pricing-card-divider"></div>
+        <div class="pricing-card-features-label">{et(L, "Everything in Scale, plus:")}</div>
+        <ul class="pricing-card-features">
+          <li>
+            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Unlimited credits (fair use)"]} /></div>
+            <span>{et(L, "Unlimited credits (fair use)")}</span>
+          </li>
+          <li>
+            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["LinkedIn connection sync"]} /></div>
+            <span>{et(L, "LinkedIn connection sync")}</span>
+          </li>
+        </ul>
+        <a href={localizedHref(L, '/book-a-call')} class="pricing-card-cta">{et(L, "Talk to us")}</a>
+      </div>
+
     </div>
   </div>
 
@@ -183,7 +193,7 @@ const CREDITS: [string, number, string?][] = [
 
         <div class="pricing-card-desc">{et(L, "Only pay for what you use. Cost per credit is")} <span class="pricing-card-emph">{et(L, "25% more")}</span> {et(L, "than with a Sales Intelligence Subscription.")}</div>
         <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Start features:")}</div>
+        <div class="pricing-card-features-label">{et(L, "Includes:")}</div>
         <ul class="pricing-card-features">
           <li>
             <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>

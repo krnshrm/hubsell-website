@@ -9,8 +9,11 @@
 // 20261114-1030-embed.{fr,es,pt}.ts, worded as the app's flowEditor.json and
 // onboarding.json name the node or feature. Top-level category headers come
 // from pricing-page.ts `groups`.
-// t = [Start, Grow, Scale]. A row with `children` is a group with a static
-// sub-header; all rows render expanded (no collapse).
+// t = [Start, Grow, Scale, Enterprise?]. Start is no longer sold or shown (owner
+// decision 2026-12-20), but its column stays in the data so nothing is lost if it
+// returns; the table renders Grow, Scale and Enterprise. Enterprise has everything
+// in Scale, so a row without a fourth value shows Scale's value there. A row with
+// `children` is a group with a static sub-header; all rows render expanded.
 //
 // TOGGLE CONVENTION: rows and groups commented out with // are built but not
 // yet launched. Uncomment a row the day its feature ships and it appears in
@@ -19,7 +22,7 @@
 
 export interface PricingFeatureRow {
   label: string;
-  t?: [boolean, boolean, boolean];
+  t?: [boolean, boolean, boolean] | [boolean, boolean, boolean, boolean];
   soon?: boolean;
   children?: PricingFeatureRow[];
 }
@@ -102,11 +105,13 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
         { label: 'Email validation (incl. on catch-all domains)', t: [y, y, y] },
         { label: 'Phone number sourcing', t: [n, y, y] },
         { label: 'Custom data sourcing', t: [n, n, y] },
+        { label: 'Unlimited credits (fair use)', t: [n, n, n, y] },
       ]},
       { label: 'Enrichment and targeting', children: [
         { label: 'Event attendees', t: [n, y, y] },
         { label: 'Named accounts', t: [n, y, y] },
         { label: 'CRM enrichment', t: [n, y, y] },
+        { label: 'LinkedIn connection sync', t: [n, n, n, y] },
       ]},
     ],
   },

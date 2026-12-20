@@ -241,7 +241,7 @@ export const solutionsNl: SolutionsData = {
         modalSub: 'Vertel ons kort wie je target, zodat we de juiste voorbeeldcontacten kunnen verzamelen.',
         secondaryHref: '/book-a-call',
         secondaryLabel: 'Of plan een demo',
-        priceLine: '\u20ac120 per gebruiker per maand, plus data naar gebruik. Geen database-abonnement, geen jaarcontract voor data, geen investering vooraf. Alles pay as you go.',
+        priceLine: '\u20ac120 per gebruiker per maand met Grow, jaarlijks gefactureerd vanaf 3 licenties, plus data naar gebruik. Geen database-abonnement en geen jaarcontract voor data: data is pay as you go.',
         priceLinkLabel: 'Bekijk prijzen',
       },
     },

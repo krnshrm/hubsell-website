@@ -189,7 +189,7 @@ export const platformPt: PlatformData = {
       },
       {
         question: "Quanto custa a hubsell?",
-        answer: "<p>O Start custa a partir de € 120 por licença por mês e o Grow a partir de € 4.320 por ano. O Scale tem preço definido em uma proposta personalizada, para equipes a partir de 10 licenças. Veja os <a class=\"link\" href=\"/pt/pricing/\">preços</a>.</p>",
+        answer: "<p>O Grow custa a partir de € 4.320 por ano, com 3 licenças incluídas. O Scale (a partir de 5 licenças) e o Enterprise (a partir de 10 licenças) têm preço definido em uma proposta personalizada. Veja os <a class=\"link\" href=\"/pt/pricing/\">preços</a>.</p>",
       },
       {
         question: "Para quem é a hubsell?",

@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookCallBody from '../../components/BookCallBody.astro';
+import { getRequestTrial } from '../../i18n/20261220-1400-request-trial';
+const c = getRequestTrial('nl');
+---
+<BaseLayout title={c.metaTitle} description={c.metaDescription}>
+  <BookCallBody kind="trial" />
+</BaseLayout>

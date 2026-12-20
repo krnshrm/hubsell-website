@@ -68,22 +68,9 @@ export const softwareApplicationSchema = {
     bestRating: '5',
     worstRating: '1',
   },
-  // Two real tiers: Start billed monthly, Grow billed annually. Grow costs the
-  // same per month as Start but includes more features, so annual is an upgrade
-  // rather than a discount. Each offer carries its billing period.
+  // Only Grow has a public price: Start is no longer sold (owner decision
+  // 2026-12-20), and Scale and Enterprise are priced only in the offer.
   offers: [
-    {
-      '@type': 'Offer',
-      name: 'Start',
-      price: '120',
-      priceCurrency: 'EUR',
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: '120',
-        priceCurrency: 'EUR',
-        referenceQuantity: { '@type': 'QuantitativeValue', value: '1', unitCode: 'MON' },
-      },
-    },
     {
       '@type': 'Offer',
       name: 'Grow',

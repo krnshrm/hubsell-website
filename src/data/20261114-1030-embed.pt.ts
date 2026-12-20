@@ -357,4 +357,13 @@ export const embedPt: Record<string, string> = {
   "No more emails dying in spam.": "Chega de e-mails morrendo no spam.",
   "No more manual CRM logging.": "Chega de registrar tudo à mão no CRM.",
   "No more switching between five tools.": "Chega de alternar entre cinco ferramentas.",
+  // Pricing without Start (2026-12-20)
+  "Grow features:": "Recursos do Grow:",
+  "From 5 seats.": "A partir de 5 licenças.",
+  "Everything in Scale, plus:": "Tudo do Scale, mais:",
+  "For large sales organisations that source data at volume and need their own terms.": "Para grandes organizações comerciais que buscam dados em grande escala e precisam de condições próprias.",
+  "Unlimited credits (fair use)": "Créditos ilimitados (uso justo)",
+  "LinkedIn connection sync": "Sincronização de conexões do LinkedIn",
+  "Talk to us": "Fale com a gente",
+  "Includes:": "Inclui:",
 };

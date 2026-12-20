@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import WaitlistForm from '../../components/WaitlistForm.astro';
 import { SITE_URL, breadcrumbSchema } from '../../data/seo';
-import { AUTHORS, TRIAL_URL, DEMO_URL } from '../../data/site';
+import { AUTHORS, REQUEST_TRIAL_URL, DEMO_URL } from '../../data/site';
 import TopicCover from '../../components/20261022-1202-TopicCover.astro';
 import TOPICS from '../../data/20261022-1202-blog-topics.json';
 import { createHash } from 'node:crypto';
@@ -277,8 +277,8 @@ const articleCrumbs = breadcrumbSchema([
           <div class="post-aside-card post-aside-card--trial">
             <p class="post-aside-card__title">Want to run this with hubsell?</p>
             <p class="post-aside-card__text">Live data, email and LinkedIn in one Flow, and every touch logged to your CRM.</p>
-            <a class="button" href={TRIAL_URL}>Start free trial</a>
-            <a class="post-aside-card__alt link" href={DEMO_URL}>Or book a demo</a>
+            <a class="button" href={DEMO_URL}>Book a demo</a>
+            <a class="post-aside-card__alt link" href={REQUEST_TRIAL_URL}>Or request a trial</a>
           </div>
           <div class="post-aside-card">
             <p class="post-aside-card__title">Get the next one in your inbox</p>

@@ -9,8 +9,14 @@ const L = asLocale(Astro.currentLocale);
 // compact: only the essentials (first name, last name, company, business email,
 // phone). Used inside the solution-page dialog so the modal fits without
 // scrolling. The full field set stays on /book-a-call.
-interface Props { compact?: boolean }
-const { compact = false } = Astro.props;
+// formId: the same form also takes trial requests on /request-a-trial
+// ('trial-request'); `text` swaps the lines that speak of a meeting.
+interface Props {
+  compact?: boolean;
+  formId?: 'book-a-call' | 'trial-request';
+  text?: { consentPre?: string; submit?: string; doneTitle?: string; doneText?: string };
+}
+const { compact = false, formId = 'book-a-call', text = {} } = Astro.props;
 
 // Submitted option VALUES stay English so Plunk reporting is consistent across
 // locales; only the visible LABELS are translated. English labels equal the
@@ -230,7 +236,7 @@ const BCF = {
   },
 } as const;
 
-const t = ((BCF as Record<string, typeof BCF.en>)[L]) ?? BCF.en;
+const t = { ...(((BCF as Record<string, typeof BCF.en>)[L]) ?? BCF.en), ...text };
 const opt = (key: keyof typeof VALUES) => VALUES[key].map((value, i) => ({ value, label: t.opt[key][i] }));
 const teamSizes = opt('team');
 const crms = opt('crm');
@@ -240,7 +246,7 @@ const roles = opt('role');
 const heardAbout = opt('heard');
 const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
 ---
-<div class="bcf" data-compact={compact ? 'true' : undefined} {...i18nAttr}>
+<div class="bcf" data-compact={compact ? 'true' : undefined} data-form-id={formId} {...i18nAttr}>
   <form class="bcf-form" novalidate>
     <div class="bcf-row">
       <div class="bcf-field">
@@ -376,6 +382,7 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
       root.dataset.bound = 'true';
 
       const form = root.querySelector<HTMLFormElement>('form')!;
+      const formId = root.dataset.formId || 'book-a-call';
       const done = root.querySelector<HTMLElement>('.bcf-done')!;
       const button = root.querySelector<HTMLButtonElement>('button[type="submit"]')!;
       const errEl = root.querySelector<HTMLElement>('.bcf-error')!;
@@ -405,7 +412,7 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
         clearError();
         if (field) { field.classList.add('is-error'); (field as HTMLElement).focus?.(); field.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
         errEl.textContent = msg;
-        track('form_error', { form_id: 'book-a-call', field: field?.getAttribute('name') || 'form', page_path: location.pathname });
+        track('form_error', { form_id: formId, field: field?.getAttribute('name') || 'form', page_path: location.pathname });
       }
 
       form.addEventListener('input', (e) => {
@@ -457,23 +464,23 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
           const res = await fetch('/api/subscribe', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ form: 'book-a-call', email, fields, attribution: attribution(), ...(await guard.fields()) }),
+            body: JSON.stringify({ form: formId, email, fields, attribution: attribution(), ...(await guard.fields()) }),
           });
           const payload = await res.json().catch(() => ({}));
           guard.reset();
           if (!res.ok || payload?.ok === false) {
             errEl.textContent = payload?.error || MSG.failed;
-            track('form_error', { form_id: 'book-a-call', field: 'server', page_path: location.pathname });
+            track('form_error', { form_id: formId, field: 'server', page_path: location.pathname });
             button.disabled = false;
             button.textContent = label;
             return;
           }
           form.hidden = true;
           done.hidden = false;
-          track('form_submit_success', { form_id: 'book-a-call', page_path: location.pathname });
+          track('form_submit_success', { form_id: formId, page_path: location.pathname });
         } catch {
           errEl.textContent = MSG.network;
-          track('form_error', { form_id: 'book-a-call', field: 'network', page_path: location.pathname });
+          track('form_error', { form_id: formId, field: 'network', page_path: location.pathname });
           button.disabled = false;
           button.textContent = label;
         }
