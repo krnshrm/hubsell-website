@@ -359,6 +359,17 @@ export const embedEs: Record<string, string> = {
   "No more switching between five tools.": "Se acabó saltar entre cinco herramientas.",
   // Pricing without Start (2026-12-20)
   "Everything in Scale, plus:": "Todo lo de Scale, y además:",
+  // Platform cards of 2026-12-20
+  "Signals, companies and AI": "Señales, empresas e IA",
+  "AI chat in the app": "Chat de IA en la app",
+  "Connect your own AI assistant": "Conecta tu propio asistente de IA",
+  "Flows with email, LinkedIn and call tasks": "Flows con email, LinkedIn y tareas de llamada",
+  "Signals: monitors, inbox and fit score": "Señales: monitores, bandeja de entrada y encaje",
+  "AI chat in the app and your own AI assistant": "Chat de IA en la app y tu propio asistente de IA",
+  "CRM sync with HubSpot, Pipedrive and Salesforce": "Sincronización con HubSpot, Pipedrive y Salesforce",
+  "Flows, Signals and AI chat": "Flows, señales y chat de IA",
+  "Company pages and organogram": "Páginas de empresa y organigrama",
+  "Dedicated customer success manager": "Customer success manager dedicado",
   "Custom signals built for your team": "Señales a medida, creadas para tu equipo",
   "Unlimited credits (fair use)": "Créditos ilimitados (uso razonable)",
   "Grow features:": "Funciones de Grow:",

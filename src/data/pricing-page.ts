@@ -55,7 +55,7 @@ const EN: PricingPageData = {
     "nodes": "Workflow nodes",
     "outreach": "Outreach",
     "crm": "CRM sync",
-    "support": "Support and onboarding",
+    "support": "Support",
     "sourcing": "Data sourcing",
     "enrichment": "Enrichment and targeting"
   },
@@ -81,7 +81,7 @@ const EN: PricingPageData = {
     },
     {
       "q": "What is the difference between Grow, Scale, and Enterprise?",
-      "a": "Grow starts at 3 seats and covers outreach, CRM sync with tasks and activities, and full onboarding. Scale starts at 5 seats and adds custom nodes, custom CRM sync and a dedicated CSM. Enterprise starts at 10 seats and adds custom signals built for your team and unlimited credits under fair use."
+      "a": "Grow starts at 3 seats and covers Flows with email, LinkedIn and call tasks, Signals, the AI chat and CRM sync with HubSpot, Pipedrive and Salesforce. Scale starts at 5 seats and adds company pages with the organogram, custom CRM sync and a dedicated customer success manager. Enterprise starts at 10 seats and adds custom signals built for your team and unlimited credits under fair use."
     },
     {
       "q": "Can I pay monthly or annually?",
@@ -117,7 +117,7 @@ const EN: PricingPageData = {
     "workflow": "Workflow nodes",
     "crmsync": "CRM sync",
     "datasrc": "Data sourcing and enrichment",
-    "support": "Support and onboarding",
+    "support": "Support",
     "comingsoon": "Coming soon"
   },
   "creditsNote": "Data sourcing and enrichment run on Sales Intelligence credits: \u20ac0.125 per credit pay as you go, or \u20ac5,000 per year for 50,000 credits.",
@@ -152,7 +152,7 @@ const DE: PricingPageData = {
     "nodes": "Workflow-Nodes",
     "outreach": "Outreach",
     "crm": "CRM-Sync",
-    "support": "Support und Onboarding",
+    "support": "Support",
     "sourcing": "Datenrecherche",
     "enrichment": "Anreicherung und Targeting"
   },
@@ -178,7 +178,7 @@ const DE: PricingPageData = {
     },
     {
       "q": "Was ist der Unterschied zwischen Grow, Scale und Enterprise?",
-      "a": "Grow beginnt bei 3 Plätzen und umfasst die Ansprache, den CRM-Sync mit Aufgaben und Aktivitäten und ein vollständiges Onboarding. Scale beginnt bei 5 Plätzen und ergänzt Custom Nodes, Custom CRM-Sync und einen dedizierten CSM. Enterprise beginnt bei 10 Plätzen und ergänzt individuelle Signale, für Ihr Team gebaut, und unbegrenzte Credits (Fair Use)."
+      "a": "Grow beginnt bei 3 Plätzen und umfasst Flows mit E-Mail, LinkedIn und Anrufaufgaben, Signale, den KI-Chat und den CRM-Sync mit HubSpot, Pipedrive und Salesforce. Scale beginnt bei 5 Plätzen und ergänzt Unternehmensseiten mit Organigramm, einen individuellen CRM-Sync und einen eigenen Customer Success Manager. Enterprise beginnt bei 10 Plätzen und ergänzt individuelle Signale, für Ihr Team gebaut, und unbegrenzte Credits (Fair Use)."
     },
     {
       "q": "Kann ich monatlich oder jährlich zahlen?",
@@ -214,7 +214,7 @@ const DE: PricingPageData = {
     "workflow": "Workflow-Nodes",
     "crmsync": "CRM-Sync",
     "datasrc": "Datenrecherche und Anreicherung",
-    "support": "Support und Onboarding",
+    "support": "Support",
     "comingsoon": "In Kürze"
   },
   "creditsNote": "Datenrecherche und Anreicherung laufen über Sales-Intelligence-Credits: €0,125 pro Credit im Pay as you go oder €5.000 pro Jahr für 50.000 Credits.",
@@ -249,7 +249,7 @@ const NL: PricingPageData = {
     "nodes": "Workflow-nodes",
     "outreach": "Outreach",
     "crm": "CRM-sync",
-    "support": "Support en onboarding",
+    "support": "Support",
     "sourcing": "Data verzamelen",
     "enrichment": "Verrijking en targeting"
   },
@@ -275,7 +275,7 @@ const NL: PricingPageData = {
     },
     {
       "q": "Wat is het verschil tussen Grow, Scale en Enterprise?",
-      "a": "Grow begint bij 3 licenties en omvat outreach, CRM-sync met taken en activiteiten en volledige onboarding. Scale begint bij 5 licenties en voegt custom nodes, custom CRM-sync en een vaste CSM toe. Enterprise begint bij 10 licenties en voegt eigen signalen, gebouwd voor je team, en onbeperkte credits (fair use) toe."
+      "a": "Grow begint bij 3 licenties en omvat flows met e-mail, LinkedIn en beltaken, signalen, de AI-chat en CRM-sync met HubSpot, Pipedrive en Salesforce. Scale begint bij 5 licenties en voegt bedrijfspagina's met organogram, custom CRM-sync en een vaste customer success manager toe. Enterprise begint bij 10 licenties en voegt eigen signalen, gebouwd voor je team, en onbeperkte credits (fair use) toe."
     },
     {
       "q": "Kan ik maandelijks of jaarlijks betalen?",
@@ -311,7 +311,7 @@ const NL: PricingPageData = {
     "workflow": "Workflow-nodes",
     "crmsync": "CRM-sync",
     "datasrc": "Data verzamelen en verrijken",
-    "support": "Support en onboarding",
+    "support": "Support",
     "comingsoon": "Binnenkort"
   },
   "creditsNote": "Data verzamelen en verrijken draaien op Sales Intelligence-credits: €0,125 per credit met pay as you go, of €5.000 per jaar voor 50.000 credits.",

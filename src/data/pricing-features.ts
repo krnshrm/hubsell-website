@@ -73,12 +73,17 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
       // { label: 'Update contact field', t: [n, y, y] },
       // { label: 'Sync to CRM', t: [n, y, y] },
       // ]},
+      { label: 'Signals, companies and AI', children: [
+        { label: 'Signals: monitors, inbox and fit score', t: [n, y, y] },
+        { label: 'Company pages and organogram', t: [n, n, y] },
+        { label: 'AI chat in the app', t: [n, y, y] },
+        { label: 'Connect your own AI assistant', t: [y, y, y] },
+      ]},
       { label: 'Flow control nodes', children: [
         { label: 'Follow-up conditions', t: [y, y, y] },
         // { label: 'Split branches', t: [y, y, y] },
         { label: 'Move contact to flow', t: [n, y, y] },
       ]},
-      { label: 'Custom node types', t: [n, n, y] },
     ],
   },
   {
@@ -119,8 +124,6 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
     key: 'support',
     children: [
       { label: 'Human chat based support', t: [y, y, y] },
-      { label: 'Full onboarding', t: [n, y, y] },
-      { label: 'Quarterly update call', t: [n, y, y] },
       { label: 'Dedicated CSM', t: [n, n, y] },
     ],
   },

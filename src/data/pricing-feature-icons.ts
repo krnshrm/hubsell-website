@@ -26,3 +26,15 @@ export const FEATURE_ICONS: Record<string, string> = {
   "Flow control nodes": "<path d=\"M16 3h5v5\"/><path d=\"M8 3H3v5\"/><path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\"/><path d=\"m15 9 6-6\"/>",
   "Dedicated CSM": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>",
 };
+
+// Card lines of 2026-12-20 reuse the icons of the rows they summarise.
+const ALIAS: Record<string, string> = {
+  'Flows with email, LinkedIn and call tasks': 'Outreach nodes',
+  'Signals: monitors, inbox and fit score': 'Custom signals built for your team',
+  'Flows, Signals and AI chat': 'Outreach nodes',
+  'CRM sync with HubSpot, Pipedrive and Salesforce': 'CRM sync contacts & accounts',
+  'Dedicated customer success manager': 'Dedicated CSM',
+};
+for (const [label, from] of Object.entries(ALIAS)) FEATURE_ICONS[label] = FEATURE_ICONS[from];
+FEATURE_ICONS['AI chat in the app and your own AI assistant'] = '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>';
+FEATURE_ICONS['Company pages and organogram'] = '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>';

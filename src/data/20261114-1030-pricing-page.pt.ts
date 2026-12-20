@@ -29,7 +29,7 @@ export const pricingPt: PricingPageData = {
     nodes: "Nós do workflow",
     outreach: "Prospecção",
     crm: "Sincronização com o CRM",
-    support: "Suporte e implantação",
+    support: "Suporte",
     sourcing: "Busca de dados",
     enrichment: "Enriquecimento e segmentação",
   },
@@ -55,7 +55,7 @@ export const pricingPt: PricingPageData = {
     },
     {
       q: "Qual é a diferença entre Grow, Scale e Enterprise?",
-      a: "O Grow começa em 3 licenças e cobre a prospecção, a sincronização de tarefas e atividades com o CRM e a implantação completa. O Scale começa em 5 licenças e acrescenta nós personalizados, sincronização personalizada com o CRM e um CSM dedicado. O Enterprise começa em 10 licenças e acrescenta sinais personalizados, criados para a sua equipe, e créditos ilimitados (uso justo).",
+      a: "O Grow começa em 3 licenças e cobre Flows com e-mail, LinkedIn e tarefas de ligação, sinais, o chat de IA e a sincronização com HubSpot, Pipedrive e Salesforce. O Scale começa em 5 licenças e acrescenta páginas de empresa com o organograma, sincronização personalizada com o CRM e um customer success manager dedicado. O Enterprise começa em 10 licenças e acrescenta sinais personalizados, criados para a sua equipe, e créditos ilimitados (uso justo).",
     },
     {
       q: "Posso pagar por mês ou por ano?",
@@ -91,7 +91,7 @@ export const pricingPt: PricingPageData = {
     workflow: "Nós do workflow",
     crmsync: "Sincronização com o CRM",
     datasrc: "Busca e enriquecimento de dados",
-    support: "Suporte e implantação",
+    support: "Suporte",
     comingsoon: "Em breve",
   },
   creditsNote: "A busca e o enriquecimento de dados usam créditos Sales Intelligence: € 0,125 por crédito no Pay as you go, ou € 5.000 por ano por 50.000 créditos.",

@@ -28,7 +28,7 @@ export const pricingFr: PricingPageData = {
     nodes: "Nœuds de workflow",
     outreach: "Prospection",
     crm: "Synchronisation CRM",
-    support: "Support et prise en main",
+    support: "Support",
     sourcing: "Sourcing de données",
     enrichment: "Enrichissement et ciblage",
   },
@@ -54,7 +54,7 @@ export const pricingFr: PricingPageData = {
     },
     {
       q: "Quelle est la différence entre Grow, Scale et Enterprise ?",
-      a: "Grow démarre à 3 licences et couvre la prospection, la synchronisation CRM des tâches et des activités et un accompagnement complet à la prise en main. Scale démarre à 5 licences et ajoute des nœuds personnalisés, une synchronisation CRM sur mesure et un CSM dédié. Enterprise démarre à 10 licences et ajoute des signaux sur mesure, conçus pour votre équipe, et des crédits illimités (usage raisonnable).",
+      a: "Grow démarre à 3 licences et couvre les Flows avec e-mail, LinkedIn et tâches d'appel, les signaux, le chat IA et la synchro CRM avec HubSpot, Pipedrive et Salesforce. Scale démarre à 5 licences et ajoute les pages entreprise avec l'organigramme, une synchronisation CRM sur mesure et un customer success manager dédié. Enterprise démarre à 10 licences et ajoute des signaux sur mesure, conçus pour votre équipe, et des crédits illimités (usage raisonnable).",
     },
     {
       q: "Puis-je payer au mois ou à l'année ?",
@@ -90,7 +90,7 @@ export const pricingFr: PricingPageData = {
     workflow: "Nœuds de workflow",
     crmsync: "Synchronisation CRM",
     datasrc: "Sourcing et enrichissement des données",
-    support: "Support et prise en main",
+    support: "Support",
     comingsoon: "Bientôt disponible",
   },
   creditsNote: "Le sourcing et l'enrichissement des données utilisent les crédits Sales Intelligence : 0,125 € par crédit en Pay as you go, ou 5 000 € par an pour 50 000 crédits.",
