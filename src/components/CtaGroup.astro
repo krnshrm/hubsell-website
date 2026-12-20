@@ -10,16 +10,18 @@ import { asLocale, useTranslations, localizedHref, basePath } from '../i18n/util
 interface Props {
   size?: 'default' | 'large';
   align?: 'start' | 'center';
-  /** Shown instead of "See pricing", e.g. the homepage's "See demo below". */
+  /** Shown instead of "See pricing". */
   third?: { label: string; href: string; icon?: 'down' | 'right' };
+  /** false hides the link under the buttons (the homepage hero, owner 2026-12-20). */
+  link?: boolean;
   /** Sets data-cta-location for track.ts where the section class says nothing. */
   location?: string;
 }
-const { size = 'large', align = 'start', third, location } = Astro.props;
+const { size = 'large', align = 'start', third, location, link: showLink = true } = Astro.props;
 const L = asLocale(Astro.currentLocale);
 const t = useTranslations(L);
 const onPricing = basePath(Astro.url.pathname, L).replace(/\/$/, '') === '/pricing';
-const link = third ?? (onPricing ? undefined : { label: t('cta.pricing'), href: localizedHref(L, '/pricing'), icon: 'right' as const });
+const link = !showLink ? undefined : third ?? (onPricing ? undefined : { label: t('cta.pricing'), href: localizedHref(L, '/pricing'), icon: 'right' as const });
 const btn = size === 'large' ? 'button is-large' : 'button';
 const ARROW = {
   right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
