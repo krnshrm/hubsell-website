@@ -54,7 +54,7 @@ export const pricingEs: PricingPageData = {
     },
     {
       q: "¿Qué diferencia hay entre Grow, Scale y Enterprise?",
-      a: "Grow empieza a partir de 3 licencias e incluye la prospección, la sincronización de tareas y actividades con el CRM y un acompañamiento completo en los primeros pasos. Scale empieza a partir de 5 licencias y añade nodos personalizados, una sincronización con el CRM a medida y un CSM dedicado. Enterprise empieza a partir de 10 licencias y su precio figura en tu oferta.",
+      a: "Grow empieza a partir de 3 licencias e incluye la prospección, la sincronización de tareas y actividades con el CRM y un acompañamiento completo en los primeros pasos. Scale empieza a partir de 5 licencias y añade nodos personalizados, una sincronización con el CRM a medida y un CSM dedicado. Enterprise empieza a partir de 10 licencias y añade señales a medida, creadas para tu equipo, y créditos ilimitados (uso razonable).",
     },
     {
       q: "¿Puedo pagar de forma mensual o anual?",

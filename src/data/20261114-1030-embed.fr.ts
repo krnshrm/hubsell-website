@@ -357,7 +357,9 @@ export const embedFr: Record<string, string> = {
   "No more manual CRM logging.": "Fini la saisie manuelle dans le CRM.",
   "No more switching between five tools.": "Fini les allers-retours entre cinq outils.",
   // Pricing without Start (2026-12-20)
-  "Everything in Scale.": "Tout Scale.",
+  "Everything in Scale, plus:": "Tout Scale, plus :",
+  "Custom signals built for your team": "Signaux sur mesure, conçus pour votre équipe",
+  "Unlimited credits (fair use)": "Crédits illimités (usage raisonnable)",
   "Grow features:": "Fonctionnalités Grow :",
   "From 5 seats.": "À partir de 5 licences.",
   "For large sales organisations that source data at volume and need their own terms.": "Pour les grandes organisations commerciales qui sourcent des données à grande échelle et ont besoin de conditions sur mesure.",

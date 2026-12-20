@@ -38,7 +38,6 @@ export const uiFr: Record<string, string> = {
   "nav.faq": "FAQ",
   "cta.trial": "Réservez une démo",
   "cta.requestTrial": "Demander un essai",
-  "cta.connectAi": "Connecter votre IA",
   "cta.demo": "Réservez une démo",
   "cta.pricing": "Voir les tarifs",
   "cta.login": "Se connecter",

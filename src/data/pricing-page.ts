@@ -81,7 +81,7 @@ const EN: PricingPageData = {
     },
     {
       "q": "What is the difference between Grow, Scale, and Enterprise?",
-      "a": "Grow starts at 3 seats and covers outreach, CRM sync with tasks and activities, and full onboarding. Scale starts at 5 seats and adds custom nodes, custom CRM sync and a dedicated CSM. Enterprise starts at 10 seats and is priced in your offer."
+      "a": "Grow starts at 3 seats and covers outreach, CRM sync with tasks and activities, and full onboarding. Scale starts at 5 seats and adds custom nodes, custom CRM sync and a dedicated CSM. Enterprise starts at 10 seats and adds custom signals built for your team and unlimited credits under fair use."
     },
     {
       "q": "Can I pay monthly or annually?",
@@ -178,7 +178,7 @@ const DE: PricingPageData = {
     },
     {
       "q": "Was ist der Unterschied zwischen Grow, Scale und Enterprise?",
-      "a": "Grow beginnt bei 3 Plätzen und umfasst die Ansprache, den CRM-Sync mit Aufgaben und Aktivitäten und ein vollständiges Onboarding. Scale beginnt bei 5 Plätzen und ergänzt Custom Nodes, Custom CRM-Sync und einen dedizierten CSM. Enterprise beginnt bei 10 Plätzen, den Preis erhalten Sie mit Ihrem Angebot."
+      "a": "Grow beginnt bei 3 Plätzen und umfasst die Ansprache, den CRM-Sync mit Aufgaben und Aktivitäten und ein vollständiges Onboarding. Scale beginnt bei 5 Plätzen und ergänzt Custom Nodes, Custom CRM-Sync und einen dedizierten CSM. Enterprise beginnt bei 10 Plätzen und ergänzt individuelle Signale, für Ihr Team gebaut, und unbegrenzte Credits (Fair Use)."
     },
     {
       "q": "Kann ich monatlich oder jährlich zahlen?",
@@ -275,7 +275,7 @@ const NL: PricingPageData = {
     },
     {
       "q": "Wat is het verschil tussen Grow, Scale en Enterprise?",
-      "a": "Grow begint bij 3 licenties en omvat outreach, CRM-sync met taken en activiteiten en volledige onboarding. Scale begint bij 5 licenties en voegt custom nodes, custom CRM-sync en een vaste CSM toe. Enterprise begint bij 10 licenties en de prijs staat in je offerte."
+      "a": "Grow begint bij 3 licenties en omvat outreach, CRM-sync met taken en activiteiten en volledige onboarding. Scale begint bij 5 licenties en voegt custom nodes, custom CRM-sync en een vaste CSM toe. Enterprise begint bij 10 licenties en voegt eigen signalen, gebouwd voor je team, en onbeperkte credits (fair use) toe."
     },
     {
       "q": "Kan ik maandelijks of jaarlijks betalen?",

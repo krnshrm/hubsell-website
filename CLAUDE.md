@@ -426,8 +426,8 @@ Do not edit the copy; change the style guide and copy the file over again.
 - CTA (`--cta-bg`, `--cta-tx`): the style guide's primary button. Navy `#192341`
   with white text on light sections, white with navy text on navy sections.
 - CTA group (2026-12-20): every hero and closing CTA uses `CtaGroup.astro`: Book a demo
-  (primary, `DEMO_URL`), Request a trial and Connect with AI (outline,
-  `REQUEST_TRIAL_URL`, `CONNECT_AI_URL`) and a "See pricing" link (hidden on /pricing;
+  (primary, `DEMO_URL`), Request a trial (outline, `REQUEST_TRIAL_URL`) and a "See
+  pricing" link (hidden on /pricing;
   the homepage hero shows "See demo below" instead). The nav button is Book a demo.
   Nothing on the site links to the app's sign-up.
 - Connect Claude (2026-12-11): `20261211-1500-ConnectClaude.astro` is the section "Run hubsell

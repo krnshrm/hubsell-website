@@ -38,7 +38,6 @@ export const uiPt: Record<string, string> = {
   "nav.faq": "Perguntas frequentes",
   "cta.trial": "Agende uma demo",
   "cta.requestTrial": "Solicite um teste",
-  "cta.connectAi": "Conecte sua IA",
   "cta.demo": "Agende uma demo",
   "cta.pricing": "Veja os preços",
   "cta.login": "Entrar",

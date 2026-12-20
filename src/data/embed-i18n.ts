@@ -403,7 +403,9 @@ const de: Dict = {
   'No more manual CRM logging.': 'Nie wieder manuelles CRM-Protokollieren.',
   'No more switching between five tools.': 'Nie wieder zwischen fünf Tools wechseln.',
   // Pricing without Start (2026-12-20)
-  "Everything in Scale.": "Alles aus Scale.",
+  "Everything in Scale, plus:": "Alles aus Scale, plus:",
+  "Custom signals built for your team": "Individuelle Signale, für Ihr Team gebaut",
+  "Unlimited credits (fair use)": "Unbegrenzte Credits (Fair Use)",
   "Grow features:": "Grow-Funktionen:",
   "From 5 seats.": "Ab 5 Plätzen.",
   "For large sales organisations that source data at volume and need their own terms.": "Für große Vertriebsorganisationen, die Daten in großem Umfang recherchieren und eigene Konditionen brauchen.",
@@ -795,7 +797,9 @@ const nl: Dict = {
   'No more manual CRM logging.': 'Nooit meer handmatig CRM-loggen.',
   'No more switching between five tools.': 'Nooit meer wisselen tussen vijf tools.',
   // Pricing without Start (2026-12-20)
-  "Everything in Scale.": "Alles uit Scale.",
+  "Everything in Scale, plus:": "Alles uit Scale, plus:",
+  "Custom signals built for your team": "Eigen signalen, gebouwd voor je team",
+  "Unlimited credits (fair use)": "Onbeperkte credits (fair use)",
   "Grow features:": "Grow-functies:",
   "From 5 seats.": "Vanaf 5 licenties.",
   "For large sales organisations that source data at volume and need their own terms.": "Voor grote salesorganisaties die op grote schaal data verzamelen en eigen voorwaarden nodig hebben.",

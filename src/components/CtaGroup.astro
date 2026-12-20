@@ -1,10 +1,10 @@
 ---
-// The site's one CTA group: Book a demo (primary), Request a trial and Connect
-// with AI (outline) and a quiet "See pricing" link. There is no self-serve trial
+// The site's one CTA group: Book a demo (primary), Request a trial (outline)
+// and a quiet "See pricing" link. There is no self-serve trial
 // (owner decision 2026-12-20), so a trial is asked for, not started. Every hero and closing section uses it, so
 // the order, labels and targets stay the same everywhere. Colours come from
 // the section role tokens, so it works on light sections and on navy.
-import { DEMO_URL, REQUEST_TRIAL_URL, CONNECT_AI_URL } from '../data/site';
+import { DEMO_URL, REQUEST_TRIAL_URL } from '../data/site';
 import { asLocale, useTranslations, localizedHref, basePath } from '../i18n/utils';
 
 interface Props {
@@ -30,7 +30,6 @@ const ARROW = {
   <div class="cta-group__buttons">
     <a class={btn} href={localizedHref(L, DEMO_URL)}>{t('cta.demo')}</a>
     <a class={`${btn} is-secondary`} href={localizedHref(L, REQUEST_TRIAL_URL)}>{t('cta.requestTrial')}</a>
-    <a class={`${btn} is-secondary`} href={localizedHref(L, CONNECT_AI_URL)}>{t('cta.connectAi')}</a>
   </div>
   {link && (
     <a class="cta-group__link" href={link.href}>

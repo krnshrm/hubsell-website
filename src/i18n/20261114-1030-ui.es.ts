@@ -38,7 +38,6 @@ export const uiEs: Record<string, string> = {
   "nav.faq": "Preguntas frecuentes",
   "cta.trial": "Reserva una demo",
   "cta.requestTrial": "Solicita una prueba",
-  "cta.connectAi": "Conecta tu IA",
   "cta.demo": "Reserva una demo",
   "cta.pricing": "Consulta los precios",
   "cta.login": "Iniciar sesión",

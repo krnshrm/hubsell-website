@@ -105,6 +105,8 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
         { label: 'Email validation (incl. on catch-all domains)', t: [y, y, y] },
         { label: 'Phone number sourcing', t: [n, y, y] },
         { label: 'Custom data sourcing', t: [n, n, y] },
+        { label: 'Custom signals built for your team', t: [n, n, n, y] },
+        { label: 'Unlimited credits (fair use)', t: [n, n, n, y] },
       ]},
       { label: 'Enrichment and targeting', children: [
         { label: 'Event attendees', t: [n, y, y] },
