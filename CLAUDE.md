@@ -29,7 +29,10 @@ contracts can be quoted in other currencies in the offer): Grow from €4,320/ye
 (3 seats), Scale (from 5 seats) and Enterprise (from 10 seats) are custom and priced
 only in the offer, plus a separate Sales Intelligence data product. Never publish a
 Scale or Enterprise price. Start is no longer sold or shown (owner decision
-2026-12-20; its column stays in `pricing-features.ts`). This is a considered purchase,
+2026-12-20; its column stays in `pricing-features.ts`). Solo (owner decision 2026-12-20) is shown as a
+low strip under the three plan cards, without a price: "Request access" opens the
+trial form with `?plan=solo`, which sends `plan: solo` with the request. The cards
+list the same features in the same order; what a plan lacks is greyed out. This is a considered purchase,
 not an impulse signup.
 
 ## What counts as a conversion
