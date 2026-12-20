@@ -11,6 +11,8 @@ const L = asLocale(Astro.currentLocale);
 // scrolling. The full field set stays on /book-a-call.
 // formId: the same form also takes trial requests on /request-a-trial
 // ('trial-request'); `text` swaps the lines that speak of a meeting.
+// Solo (owner decision 2026-12-20) has no form of its own: the pricing page links to
+// /request-a-trial/?plan=solo, and the trial form then says so and sends plan "solo".
 interface Props {
   compact?: boolean;
   formId?: 'book-a-call' | 'trial-request';
@@ -32,6 +34,7 @@ const VALUES = {
 
 const BCF = {
   en: {
+    soloNote: "You are asking for access to Solo.",
     firstName: 'First name', lastName: 'Last name', company: 'Company name',
     email: 'Business email', phone: 'Phone number',
     teamSize: 'Sales team size', crm: 'Primary CRM', acv: 'Average contract value',
@@ -60,6 +63,7 @@ const BCF = {
     },
   },
   de: {
+    soloNote: "Sie fragen Zugang zu Solo an.",
     firstName: 'Vorname', lastName: 'Nachname', company: 'Firmenname',
     email: 'Geschäftliche E-Mail', phone: 'Telefonnummer',
     teamSize: 'Größe des Vertriebsteams', crm: 'Primäres CRM', acv: 'Durchschnittlicher Auftragswert',
@@ -95,6 +99,7 @@ const BCF = {
     },
   },
   nl: {
+    soloNote: "Je vraagt toegang tot Solo aan.",
     firstName: 'Voornaam', lastName: 'Achternaam', company: 'Bedrijfsnaam',
     email: 'Zakelijk e-mailadres', phone: 'Telefoonnummer',
     teamSize: 'Grootte van het salesteam', crm: 'Primair CRM', acv: 'Gemiddelde contractwaarde',
@@ -130,6 +135,7 @@ const BCF = {
     },
   },
   fr: {
+    soloNote: "Vous demandez l'accès à Solo.",
     firstName: 'Prénom', lastName: 'Nom', company: "Nom de l'entreprise",
     email: 'E-mail professionnel', phone: 'Numéro de téléphone',
     teamSize: "Taille de l'équipe commerciale", crm: 'CRM principal', acv: 'Valeur moyenne des contrats',
@@ -165,6 +171,7 @@ const BCF = {
     },
   },
   es: {
+    soloNote: "Estás solicitando acceso a Solo.",
     firstName: 'Nombre', lastName: 'Apellidos', company: 'Nombre de la empresa',
     email: 'Email profesional', phone: 'Número de teléfono',
     teamSize: 'Tamaño del equipo de ventas', crm: 'CRM principal', acv: 'Valor medio de los contratos',
@@ -200,6 +207,7 @@ const BCF = {
     },
   },
   pt: {
+    soloNote: "Você está solicitando acesso ao Solo.",
     firstName: 'Nome', lastName: 'Sobrenome', company: 'Nome da empresa',
     email: 'E-mail corporativo', phone: 'Telefone',
     teamSize: 'Tamanho da equipe de vendas', crm: 'CRM principal', acv: 'Valor médio dos contratos',
@@ -248,6 +256,7 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
 ---
 <div class="bcf" data-compact={compact ? 'true' : undefined} data-form-id={formId} {...i18nAttr}>
   <form class="bcf-form" novalidate>
+    {formId === 'trial-request' && <p class="bcf-solo" hidden>{t.soloNote}</p>}
     <div class="bcf-row">
       <div class="bcf-field">
         <label class="bcf-label" for="bcf-first">{t.firstName}<span class="bcf-req">*</span></label>
@@ -362,6 +371,8 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
   .bcf-radio input { width:17px; height:17px; accent-color:var(--accent-on); flex:0 0 auto; cursor:pointer; }
   .bcf-consent { font-family:var(--font-body); font-size:13.5px; line-height:1.5; color:var(--sec-tx); opacity:.72; margin:4px 0 16px; }
   .bcf-submit { width:100%; justify-content:center; }
+  .bcf-solo { margin:0 0 16px; padding:10px 14px; border-radius:10px; background:var(--hl-soft); color:var(--hs-navy); font:600 14px/1.4 var(--font-body); }
+  .bcf-solo[hidden] { display:none; }
   .bcf-error { font-family:var(--font-body); font-size:13.5px; color:var(--error); margin:12px 0 0; }
   .bcf-error:empty { margin:0; }
   .bcf-done { background:var(--sec-card); border:1px solid var(--sec-bd); border-left:3px solid var(--positive); border-radius:var(--radius-lg); padding:24px 26px; }
@@ -387,6 +398,9 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
       const button = root.querySelector<HTMLButtonElement>('button[type="submit"]')!;
       const errEl = root.querySelector<HTMLElement>('.bcf-error')!;
       const label = button.textContent || 'Submit';
+      const solo = formId === 'trial-request' && new URLSearchParams(location.search).get('plan') === 'solo';
+      const soloNote = root.querySelector<HTMLElement>('.bcf-solo');
+      if (solo && soloNote) soloNote.hidden = false;
 
       let i18n: Record<string, string> | null = null;
       try { i18n = root.dataset.i18n ? JSON.parse(root.dataset.i18n) : null; } catch { i18n = null; }
@@ -447,6 +461,7 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
           company: (get('company').value || '').trim(),
           phone: (get('phone').value || '').trim(),
         };
+        if (solo) fields.plan = 'solo';
         if (compact) {
           fields.page = location.pathname;
         } else {

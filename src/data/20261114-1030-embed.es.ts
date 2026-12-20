@@ -360,6 +360,9 @@ export const embedEs: Record<string, string> = {
   // Pricing without Start (2026-12-20)
   "Everything in Scale, plus:": "Todo lo de Scale, y además:",
   // Platform cards of 2026-12-20
+  "not included": "no incluido",
+  "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "¿Trabajas por tu cuenta o diriges una empresa sin financiación externa? Solicita acceso a Solo, nuestro plan más pequeño.",
+  "Request access": "Solicitar acceso",
   "Signals, companies and AI": "Señales, empresas e IA",
   "AI chat in the app": "Chat de IA en la app",
   "Connect your own AI assistant": "Conecta tu propio asistente de IA",

@@ -11,31 +11,25 @@ import { et } from '../data/embed-i18n';
 import { FEATURE_ICONS } from '../data/pricing-feature-icons';
 import { asLocale, localizedHref } from '../i18n/utils';
 const L = asLocale(Astro.currentLocale);
-// Platform cards (owner decision 2026-12-20): each card stands alone with a short list
-// of its plan's main features, following the plans in the app (hs-contract plans.js);
-// the full list is the comparison table below the cards on /pricing.
-const CARDS: Record<'grow' | 'scale' | 'enterprise', string[]> = {
-  grow: [
-    'Flows with email, LinkedIn and call tasks',
-    'Signals: monitors, inbox and fit score',
-    'AI chat in the app and your own AI assistant',
-    'CRM sync with HubSpot, Pipedrive and Salesforce',
-    'Human chat based support',
-  ],
-  scale: [
-    'Flows, Signals and AI chat',
-    'Company pages and organogram',
-    'Custom CRM sync',
-    'Dedicated customer success manager',
-  ],
-  enterprise: [
-    'Flows, Signals and AI chat',
-    'Company pages and organogram',
-    'Custom signals built for your team',
-    'Unlimited credits (fair use)',
-    'Dedicated customer success manager',
-  ],
-};
+// Platform cards (owner decisions 2026-12-20): every card lists the same features in the
+// same order, one feature per line, so the plans compare row by row; a line the plan
+// doesn't include stays in place, greyed out. They follow the plans in the app
+// (hs-contract plans.js); the full list is the comparison table below the cards on /pricing.
+type Plan = 'grow' | 'scale' | 'enterprise';
+const ROWS: { f: string | Record<Plan, string>; in: Plan[] }[] = [
+  { f: 'Flows with email, LinkedIn and call tasks', in: ['grow', 'scale', 'enterprise'] },
+  { f: 'Signals: monitors, inbox and fit score', in: ['grow', 'scale', 'enterprise'] },
+  { f: 'AI chat in the app and your own AI assistant', in: ['grow', 'scale', 'enterprise'] },
+  { f: 'CRM sync with HubSpot, Pipedrive and Salesforce', in: ['grow', 'scale', 'enterprise'] },
+  { f: 'Company pages and organogram', in: ['scale', 'enterprise'] },
+  { f: 'Custom CRM sync', in: ['scale', 'enterprise'] },
+  { f: 'Custom signals built for your team', in: ['enterprise'] },
+  { f: 'Unlimited credits (fair use)', in: ['enterprise'] },
+  { f: { grow: 'Human chat based support', scale: 'Dedicated customer success manager', enterprise: 'Dedicated customer success manager' }, in: ['grow', 'scale', 'enterprise'] },
+];
+const rowsFor = (plan: Plan) => ROWS.map((r) => ({ f: typeof r.f === 'string' ? r.f : r.f[plan], on: r.in.includes(plan) }));
+// Solo is not sold on the site: a request goes through the trial form (BookCallForm).
+const soloHref = `${localizedHref(L, '/request-a-trial').replace(/\/?$/, '/')}?plan=solo`;
 // Prices are EUR only; larger contracts in other currencies are quoted in the offer.
 const nf = new Intl.NumberFormat(L === 'de' ? 'de-DE' : L === 'nl' ? 'nl-NL' : L === 'fr' ? 'fr-FR' : L === 'es' ? 'es-ES' : L === 'pt' ? 'pt-BR' : 'en-GB', { maximumFractionDigits: 2, ...(L === 'es' ? { useGrouping: 'always' as const } : {}) });
 // French and Spanish put the euro sign after the amount (120 €), Brazilian Portuguese
@@ -83,10 +77,10 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-divider"></div>
         <div class="pricing-card-features-label">{et(L, "Includes:")}</div>
         <ul class="pricing-card-features">
-          {CARDS.grow.map((f) => (
-            <li>
+          {rowsFor('grow').map(({ f, on }) => (
+            <li class:list={[!on && 'is-off']}>
               <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
-              <span>{et(L, f)}</span>
+              <span>{et(L, f)}{!on && <span class="sr-only"> ({et(L, "not included")})</span>}</span>
             </li>
           ))}
         </ul>
@@ -103,10 +97,10 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-divider"></div>
         <div class="pricing-card-features-label">{et(L, "Includes:")}</div>
         <ul class="pricing-card-features">
-          {CARDS.scale.map((f) => (
-            <li>
+          {rowsFor('scale').map(({ f, on }) => (
+            <li class:list={[!on && 'is-off']}>
               <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
-              <span>{et(L, f)}</span>
+              <span>{et(L, f)}{!on && <span class="sr-only"> ({et(L, "not included")})</span>}</span>
             </li>
           ))}
         </ul>
@@ -123,16 +117,21 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-divider"></div>
         <div class="pricing-card-features-label">{et(L, "Includes:")}</div>
         <ul class="pricing-card-features">
-          {CARDS.enterprise.map((f) => (
-            <li>
+          {rowsFor('enterprise').map(({ f, on }) => (
+            <li class:list={[!on && 'is-off']}>
               <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
-              <span>{et(L, f)}</span>
+              <span>{et(L, f)}{!on && <span class="sr-only"> ({et(L, "not included")})</span>}</span>
             </li>
           ))}
         </ul>
         <a href={localizedHref(L, '/book-a-call')} class="pricing-card-cta">{et(L, "Talk to us")}</a>
       </div>
 
+    </div>
+    <div class="pricing-solo">
+      <div class="pricing-solo-name">Solo</div>
+      <p class="pricing-solo-text">{et(L, "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.")}</p>
+      <a href={soloHref} class="pricing-solo-cta">{et(L, "Request access")} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -270,6 +269,14 @@ const CREDITS: [string, number, string?][] = [
 .pricing-card-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; }
 .feat-icon-box { width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color: var(--accent-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
 .feat-icon-box svg { width: 12px; height: 12px; }
+.pricing-card-features li.is-off { opacity: 0.4; }
+.pricing-card-features li.is-off .feat-icon-box { background: var(--pt-hair); color: var(--neutral-inverse); }
+/* Solo: a wide, low strip under the three cards, not a fourth card. */
+.pricing-solo { margin-top: 24px; display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 20px 28px; border: 1px solid var(--pt-hair); border-radius: 18px; background: var(--neutral-primary); }
+.pricing-solo-name { font-family: 'Lexend', system-ui, sans-serif; font-size: 20px; font-weight: 500; }
+.pricing-solo-text { flex: 1 1 320px; margin: 0; font-size: 14px; line-height: 1.55; opacity: 0.85; }
+.pricing-solo-cta { display: inline-flex; gap: 6px; align-items: center; padding: 10px 18px; border: 1px solid var(--pt-hair-strong); border-radius: 8px; color: var(--neutral-inverse); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.pricing-solo-cta:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
 .pricing-card-cta {
   display: block;

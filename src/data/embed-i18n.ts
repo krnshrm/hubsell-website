@@ -405,6 +405,9 @@ const de: Dict = {
   // Pricing without Start (2026-12-20)
   "Everything in Scale, plus:": "Alles aus Scale, plus:",
   // Platform cards of 2026-12-20
+  "not included": "nicht enthalten",
+  "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "Sie arbeiten allein oder führen ein eigenfinanziertes Unternehmen? Fragen Sie Zugang zu Solo an, unserem kleinsten Tarif.",
+  "Request access": "Zugang anfragen",
   "Signals, companies and AI": "Signale, Unternehmen und KI",
   "AI chat in the app": "KI-Chat in der App",
   "Connect your own AI assistant": "Eigenen KI-Assistenten verbinden",
@@ -810,6 +813,9 @@ const nl: Dict = {
   // Pricing without Start (2026-12-20)
   "Everything in Scale, plus:": "Alles uit Scale, plus:",
   // Platform cards of 2026-12-20
+  "not included": "niet inbegrepen",
+  "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "Werk je alleen of heb je een bedrijf zonder externe investeerders? Vraag toegang tot Solo, ons kleinste abonnement.",
+  "Request access": "Toegang aanvragen",
   "Signals, companies and AI": "Signalen, bedrijven en AI",
   "AI chat in the app": "AI-chat in de app",
   "Connect your own AI assistant": "Je eigen AI-assistent verbinden",
