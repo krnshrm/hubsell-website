@@ -25,7 +25,6 @@ const ROWS: { f: string | Record<Plan, string>; in: Plan[] }[] = [
   { f: 'Custom CRM sync', in: ['scale', 'enterprise'] },
   { f: 'Custom signals built for your team', in: ['enterprise'] },
   { f: 'Unlimited credits (fair use)', in: ['enterprise'] },
-  { f: { grow: 'Human chat based support', scale: 'Dedicated customer success manager', enterprise: 'Dedicated customer success manager' }, in: ['grow', 'scale', 'enterprise'] },
 ];
 const rowsFor = (plan: Plan) => ROWS.map((r) => ({ f: typeof r.f === 'string' ? r.f : r.f[plan], on: r.in.includes(plan) }));
 // Solo is not sold on the site: a request goes through the trial form (BookCallForm).
