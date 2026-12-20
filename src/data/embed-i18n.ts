@@ -403,12 +403,10 @@ const de: Dict = {
   'No more manual CRM logging.': 'Nie wieder manuelles CRM-Protokollieren.',
   'No more switching between five tools.': 'Nie wieder zwischen fünf Tools wechseln.',
   // Pricing without Start (2026-12-20)
+  "Everything in Scale.": "Alles aus Scale.",
   "Grow features:": "Grow-Funktionen:",
   "From 5 seats.": "Ab 5 Plätzen.",
-  "Everything in Scale, plus:": "Alles aus Scale, plus:",
   "For large sales organisations that source data at volume and need their own terms.": "Für große Vertriebsorganisationen, die Daten in großem Umfang recherchieren und eigene Konditionen brauchen.",
-  "Unlimited credits (fair use)": "Unbegrenzte Credits (Fair Use)",
-  "LinkedIn connection sync": "Synchronisierung der LinkedIn-Verbindungen",
   "Talk to us": "Sprechen Sie mit uns",
   "Includes:": "Enthält:",
 };
@@ -797,12 +795,10 @@ const nl: Dict = {
   'No more manual CRM logging.': 'Nooit meer handmatig CRM-loggen.',
   'No more switching between five tools.': 'Nooit meer wisselen tussen vijf tools.',
   // Pricing without Start (2026-12-20)
+  "Everything in Scale.": "Alles uit Scale.",
   "Grow features:": "Grow-functies:",
   "From 5 seats.": "Vanaf 5 licenties.",
-  "Everything in Scale, plus:": "Alles uit Scale, plus:",
   "For large sales organisations that source data at volume and need their own terms.": "Voor grote salesorganisaties die op grote schaal data verzamelen en eigen voorwaarden nodig hebben.",
-  "Unlimited credits (fair use)": "Onbeperkte credits (fair use)",
-  "LinkedIn connection sync": "Synchronisatie van LinkedIn-connecties",
   "Talk to us": "Neem contact op",
   "Includes:": "Inclusief:",
 };

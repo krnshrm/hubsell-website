@@ -55,7 +55,7 @@ export const pricingPt: PricingPageData = {
     },
     {
       q: "Qual é a diferença entre Grow, Scale e Enterprise?",
-      a: "O Grow começa em 3 licenças e cobre a prospecção, a sincronização de tarefas e atividades com o CRM e a implantação completa. O Scale começa em 5 licenças e acrescenta nós personalizados, sincronização personalizada com o CRM e um CSM dedicado. O Enterprise começa em 10 licenças e acrescenta créditos ilimitados (uso justo) e a sincronização de conexões do LinkedIn.",
+      a: "O Grow começa em 3 licenças e cobre a prospecção, a sincronização de tarefas e atividades com o CRM e a implantação completa. O Scale começa em 5 licenças e acrescenta nós personalizados, sincronização personalizada com o CRM e um CSM dedicado. O Enterprise começa em 10 licenças e o preço consta na sua proposta.",
     },
     {
       q: "Posso pagar por mês ou por ano?",
