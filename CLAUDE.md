@@ -31,8 +31,10 @@ only in the offer, plus a separate Sales Intelligence data product. Never publis
 Scale or Enterprise price. Start is no longer sold or shown (owner decision
 2026-12-20; its column stays in `pricing-features.ts`). Solo (owner decision 2026-12-20) is shown as a
 low strip under the three plan cards, without a price: "Request access" opens the
-trial form with `?plan=solo`, which sends `plan: solo` with the request. The cards
-list the same features in the same order; what a plan lacks is greyed out. This is a considered purchase,
+trial form with `?plan=solo`, which sends `plan: solo` with the request. Grow's card lists what it includes; Scale and Enterprise list only what they add
+("Everything in Grow, plus:"), and Flows come back on a higher card only when that plan adds to
+Flows (owner decision 2026-12-21). The lines follow the app's plans (hs-contract `plans.js`); a
+feature that is not live in the app (AI steps, data steps) stays off the cards until it ships. This is a considered purchase,
 not an impulse signup.
 
 ## What counts as a conversion
