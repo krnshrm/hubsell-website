@@ -11,22 +11,31 @@ import { et } from '../data/embed-i18n';
 import { FEATURE_ICONS } from '../data/pricing-feature-icons';
 import { asLocale, localizedHref } from '../i18n/utils';
 const L = asLocale(Astro.currentLocale);
-// Platform cards (owner decisions 2026-12-20): every card lists the same features in the
-// same order, one feature per line, so the plans compare row by row; a line the plan
-// doesn't include stays in place, greyed out. They follow the plans in the app
-// (hs-contract plans.js); the full list is the comparison table below the cards on /pricing.
+// The plan cards (owner decision 2026-12-21): Grow lists what it includes; Scale and
+// Enterprise list only what they add to the plan below ("Everything in Grow, plus:"). A line
+// about Flows comes back on a higher plan only when that plan adds to Flows. They follow
+// the plans in the app (hs-contract plans.js); the full list is the comparison table below
+// the cards on /pricing.
 type Plan = 'grow' | 'scale' | 'enterprise';
-const ROWS: { f: string | Record<Plan, string>; in: Plan[] }[] = [
-  { f: 'Flows with email, LinkedIn and call tasks', in: ['grow', 'scale', 'enterprise'] },
-  { f: 'Signals: monitors, inbox and fit score', in: ['grow', 'scale', 'enterprise'] },
-  { f: 'AI chat in the app and your own AI assistant', in: ['grow', 'scale', 'enterprise'] },
-  { f: 'CRM sync with HubSpot, Pipedrive and Salesforce', in: ['grow', 'scale', 'enterprise'] },
-  { f: 'Company pages and organogram', in: ['scale', 'enterprise'] },
-  { f: 'Custom CRM sync', in: ['scale', 'enterprise'] },
-  { f: 'Custom signals built for your team', in: ['enterprise'] },
-  { f: 'Unlimited credits (fair use)', in: ['enterprise'] },
-];
-const rowsFor = (plan: Plan) => ROWS.map((r) => ({ f: typeof r.f === 'string' ? r.f : r.f[plan], on: r.in.includes(plan) }));
+const FEATURES: Record<Plan, string[]> = {
+  grow: [
+    'Flows with email, LinkedIn and call tasks',
+    'Signals: monitors, people to review and fit score',
+    'AI chat in the app and your own AI assistant',
+    'CRM sync with HubSpot, Pipedrive and Salesforce',
+  ],
+  scale: [
+    'Flows that move contacts from one Flow to another',
+    'Company pages and organogram',
+    'Custom CRM sync',
+  ],
+  enterprise: [
+    'Custom signals built for your team',
+    'Your team’s LinkedIn connections at every company',
+    'Unlimited credits (fair use)',
+  ],
+};
+const LABEL: Record<Plan, string> = { grow: 'Includes:', scale: 'Everything in Grow, plus:', enterprise: 'Everything in Scale, plus:' };
 // Solo is not sold on the site: a request goes through the trial form (BookCallForm).
 const soloHref = `${localizedHref(L, '/request-a-trial').replace(/\/?$/, '/')}?plan=solo`;
 // Prices are EUR only; larger contracts in other currencies are quoted in the offer.
@@ -74,12 +83,12 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-desc">{et(L, "For teams that want more powerful features to scale their pipeline across every channel.")}</div>
         <div class="pricing-card-emph-line">{et(L, "Includes 3 seats.")}</div>
         <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Includes:")}</div>
+        <div class="pricing-card-features-label">{et(L, LABEL.grow)}</div>
         <ul class="pricing-card-features">
-          {rowsFor('grow').map(({ f, on }) => (
-            <li class:list={[!on && 'is-off']}>
+          {FEATURES.grow.map((f) => (
+            <li>
               <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
-              <span>{et(L, f)}{!on && <span class="sr-only"> ({et(L, "not included")})</span>}</span>
+              <span>{et(L, f)}</span>
             </li>
           ))}
         </ul>
@@ -94,12 +103,12 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-desc">{et(L, "For large teams that require custom solutions and in-depth technical onboarding.")}</div>
         <div class="pricing-card-emph-line">{et(L, "From 5 seats.")}</div>
         <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Includes:")}</div>
+        <div class="pricing-card-features-label">{et(L, LABEL.scale)}</div>
         <ul class="pricing-card-features">
-          {rowsFor('scale').map(({ f, on }) => (
-            <li class:list={[!on && 'is-off']}>
+          {FEATURES.scale.map((f) => (
+            <li>
               <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
-              <span>{et(L, f)}{!on && <span class="sr-only"> ({et(L, "not included")})</span>}</span>
+              <span>{et(L, f)}</span>
             </li>
           ))}
         </ul>
@@ -114,12 +123,12 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-desc">{et(L, "For large sales organisations that source data at volume and need their own terms.")}</div>
         <div class="pricing-card-emph-line">{et(L, "From 10 seats.")}</div>
         <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Includes:")}</div>
+        <div class="pricing-card-features-label">{et(L, LABEL.enterprise)}</div>
         <ul class="pricing-card-features">
-          {rowsFor('enterprise').map(({ f, on }) => (
-            <li class:list={[!on && 'is-off']}>
+          {FEATURES.enterprise.map((f) => (
+            <li>
               <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
-              <span>{et(L, f)}{!on && <span class="sr-only"> ({et(L, "not included")})</span>}</span>
+              <span>{et(L, f)}</span>
             </li>
           ))}
         </ul>
@@ -268,8 +277,6 @@ const CREDITS: [string, number, string?][] = [
 .pricing-card-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; }
 .feat-icon-box { width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color: var(--accent-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
 .feat-icon-box svg { width: 12px; height: 12px; }
-.pricing-card-features li.is-off { opacity: 0.4; }
-.pricing-card-features li.is-off .feat-icon-box { background: var(--pt-hair); color: var(--neutral-inverse); }
 /* Solo: a wide, low strip under the three cards, not a fourth card. */
 .pricing-solo { margin-top: 24px; display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 20px 28px; border: 1px solid var(--pt-hair); border-radius: 18px; background: var(--neutral-primary); }
 .pricing-solo-name { font-family: 'Lexend', system-ui, sans-serif; font-size: 20px; font-weight: 500; }

@@ -30,11 +30,13 @@ export const FEATURE_ICONS: Record<string, string> = {
 // Card lines of 2026-12-20 reuse the icons of the rows they summarise.
 const ALIAS: Record<string, string> = {
   'Flows with email, LinkedIn and call tasks': 'Outreach nodes',
-  'Signals: monitors, inbox and fit score': 'Custom signals built for your team',
+  'Signals: monitors, people to review and fit score': 'Custom signals built for your team',
+  'Flows that move contacts from one Flow to another': 'Flow control nodes',
   'Flows, Signals and AI chat': 'Outreach nodes',
   'CRM sync with HubSpot, Pipedrive and Salesforce': 'CRM sync contacts & accounts',
   'Dedicated customer success manager': 'Dedicated CSM',
 };
 for (const [label, from] of Object.entries(ALIAS)) FEATURE_ICONS[label] = FEATURE_ICONS[from];
 FEATURE_ICONS['AI chat in the app and your own AI assistant'] = '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>';
+FEATURE_ICONS['Your team’s LinkedIn connections at every company'] = '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>';
 FEATURE_ICONS['Company pages and organogram'] = '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>';

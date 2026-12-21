@@ -360,14 +360,15 @@ export const embedEs: Record<string, string> = {
   // Pricing without Start (2026-12-20)
   "Everything in Scale, plus:": "Todo lo de Scale, y además:",
   // Platform cards of 2026-12-20
-  "not included": "no incluido",
   "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "¿Trabajas por tu cuenta o diriges una empresa sin financiación externa? Solicita acceso a Solo, nuestro plan más pequeño.",
   "Request access": "Solicitar acceso",
   "Signals, companies and AI": "Señales, empresas e IA",
   "AI chat in the app": "Chat de IA en la app",
   "Connect your own AI assistant": "Conecta tu propio asistente de IA",
   "Flows with email, LinkedIn and call tasks": "Flows con email, LinkedIn y tareas de llamada",
-  "Signals: monitors, inbox and fit score": "Señales: monitores, bandeja de entrada y encaje",
+  "Signals: monitors, people to review and fit score": "Señales: monitores, personas por revisar y encaje",
+  "Flows that move contacts from one Flow to another": "Flows que mueven contactos de un Flow a otro",
+  "Your team’s LinkedIn connections at every company": "Los contactos de LinkedIn de tu equipo en cada empresa",
   "AI chat in the app and your own AI assistant": "Chat de IA en la app y tu propio asistente de IA",
   "CRM sync with HubSpot, Pipedrive and Salesforce": "Sincronización con HubSpot, Pipedrive y Salesforce",
   "Flows, Signals and AI chat": "Flows, señales y chat de IA",

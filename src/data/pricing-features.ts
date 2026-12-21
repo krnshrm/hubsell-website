@@ -74,15 +74,17 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
       // { label: 'Sync to CRM', t: [n, y, y] },
       // ]},
       { label: 'Signals, companies and AI', children: [
-        { label: 'Signals: monitors, inbox and fit score', t: [n, y, y] },
+        { label: 'Signals: monitors, people to review and fit score', t: [n, y, y] },
         { label: 'Company pages and organogram', t: [n, n, y] },
+        { label: 'Your team’s LinkedIn connections at every company', t: [n, n, n, y] },
         { label: 'AI chat in the app', t: [n, y, y] },
         { label: 'Connect your own AI assistant', t: [y, y, y] },
       ]},
       { label: 'Flow control nodes', children: [
         { label: 'Follow-up conditions', t: [y, y, y] },
         // { label: 'Split branches', t: [y, y, y] },
-        { label: 'Move contact to flow', t: [n, y, y] },
+        // Scale and up, as the app's plans set it (hs-contract flows.interflow_automation).
+        { label: 'Move contact to flow', t: [n, n, y] },
       ]},
     ],
   },
