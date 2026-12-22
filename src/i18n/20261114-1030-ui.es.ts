@@ -37,7 +37,7 @@ export const uiEs: Record<string, string> = {
   "nav.sol.salesops": "Operaciones de ventas",
   "nav.faq": "Preguntas frecuentes",
   "cta.trial": "Reserva una demo",
-  "cta.startTrial": "Prueba gratis",
+  "cta.requestTrial": "Solicita una prueba",
   "cta.demo": "Reserva una demo",
   "cta.pricing": "Consulta los precios",
   "cta.login": "Iniciar sesión",

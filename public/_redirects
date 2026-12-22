@@ -63,12 +63,12 @@
 /nl/platform/personalization/    /nl/platform/personalisation/     301
 
 # --- URLs visitors type or guess that had no page (GA4 landing pages, 2026-10) ---
-# 302 for signup and trial: the trial is about to become the main CTA and may
-# get a page on this site, so these should not be cached as permanent.
-/signup    https://app.hubsell.com/signup   302
-/signup/   https://app.hubsell.com/signup   302
-/trial     https://app.hubsell.com/signup   302
-/trial/    https://app.hubsell.com/signup   302
+# 302 for signup and trial: there is no self-serve trial (owner decision
+# 2026-12-20), so both old paths lead to the page where a trial is requested.
+/signup    /request-a-trial/   302
+/signup/   /request-a-trial/   302
+/trial     /request-a-trial/   302
+/trial/    /request-a-trial/   302
 /login     https://app.hubsell.com/         301
 /login/    https://app.hubsell.com/         301
 /demo      /book-a-call/                    301

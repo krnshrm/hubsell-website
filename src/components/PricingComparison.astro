@@ -1,6 +1,6 @@
 ---
-// Detailed comparison table for /pricing. One table across the Start/Grow/Scale
-// tiers, built from PRICING_FEATURES (the founder's approved sheet). All rows
+// Detailed comparison table for /pricing. One table across the Grow, Scale and
+// Enterprise tiers (Start is not sold since 2026-12-20), built from PRICING_FEATURES (the founder's approved sheet). All rows
 // render expanded: groups are static sub-headers, items sit indented beneath
 // them (no collapse). Rows flagged `soon` carry a localized "coming soon" chip;
 // their ticks show the tier the node lands in. Node, group and feature labels
@@ -24,6 +24,8 @@ const nf = new Intl.NumberFormat(L === 'de' ? 'de-DE' : L === 'nl' ? 'nl-NL' : L
 // es-ES skips the thousands point on four-digit numbers by default, hence useGrouping.
 const eur = (n: number) => (L === 'pt' ? `€\u00a0${nf.format(n)}` : `${nf.format(n)}\u00a0€`);
 const custom = L === 'fr' || L === 'es' || L === 'pt';
+// Grow, Scale, Enterprise from t = [Start, Grow, Scale, Enterprise?].
+const cols = (t: boolean[] = []) => [t[1], t[2], t[3] ?? t[2]];
 ---
 <section id="feature-list" class="sec sec--paper" aria-labelledby="pc-title">
   <div class="wrap">
@@ -35,13 +37,13 @@ const custom = L === 'fr' || L === 'es' || L === 'pt';
     <div class="pc-scroll">
       <table class="pc">
         <thead>
-          <tr><th class="pc-feat"></th><th>{d.colStart}</th><th>{d.colGrow}</th><th>{d.colScale}</th></tr>
+          <tr><th class="pc-feat"></th><th>{d.colGrow}</th><th>{d.colScale}</th><th>{d.colEnterprise}</th></tr>
         </thead>
         <tbody>
           <tr class="pc-cat"><td colspan="4">{d.cat.plan}</td></tr>
-          <tr><th class="pc-feat">{d.planRow}</th><td>{custom ? eur(120) : <>&euro;{nf.format(120)}</>}</td><td>{custom ? eur(4320) : <>&euro;{nf.format(4320)}</>}</td><td>{d.scalePrice}</td></tr>
-          <tr><th class="pc-feat">{d.seatsRow}</th><td>{d.seatsStart}</td><td>{d.seatsGrow}</td><td>{d.seatsScale}</td></tr>
-          <tr><th class="pc-feat">{d.billingRow}</th><td>{d.monthly}</td><td>{d.annual}</td><td>{d.annual}</td></tr>
+          <tr><th class="pc-feat">{d.planRow}</th><td>{custom ? eur(4320) : <>&euro;{nf.format(4320)}</>}</td><td>{d.scalePrice}</td><td>{d.scalePrice}</td></tr>
+          <tr><th class="pc-feat">{d.seatsRow}</th><td>{d.seatsGrow}</td><td>{d.seatsScale}</td><td>{d.seatsEnterprise}</td></tr>
+          <tr><th class="pc-feat">{d.billingRow}</th><td>{d.annual}</td><td>{d.annual}</td><td>{d.annual}</td></tr>
 
           {PRICING_FEATURES.map((cat) => (
             <Fragment>
@@ -60,7 +62,7 @@ const custom = L === 'fr' || L === 'es' || L === 'pt';
                   {row.children && row.children.map((c: PricingFeatureRow) => (
                     <tr class="pc-sub">
                       <th class="pc-feat">{et(L, c.label)}{c.soon && <span class="pc-soon">{d.soonLabel}</span>}</th>
-                      {(c.t || []).map((on: boolean) => (
+                      {cols(c.t).map((on) => (
                         <td>{on ? <span class="pc-yes" aria-label={d.yes}>&#10003;</span> : <span class="pc-no" aria-label={d.no}>&ndash;</span>}</td>
                       ))}
                     </tr>
@@ -71,7 +73,7 @@ const custom = L === 'fr' || L === 'es' || L === 'pt';
                         {FEATURE_ICONS[row.label] && <span class="pc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[row.label]} /></span>}
                         {et(L, row.label)}{row.soon && <span class="pc-soon">{d.soonLabel}</span>}
                       </span></th>
-                      {(row.t || []).map((on: boolean) => (
+                      {cols(row.t).map((on) => (
                         <td>{on ? <span class="pc-yes" aria-label={d.yes}>&#10003;</span> : <span class="pc-no" aria-label={d.no}>&ndash;</span>}</td>
                       ))}
                     </tr>

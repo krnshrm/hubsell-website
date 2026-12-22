@@ -1,9 +1,7 @@
 // Central destinations for the primary CTAs, so there's one place to update.
-// Login points at https://app.hubsell.com/. SIGNUP_URL is the trial CTA target.
-// There is no signup page yet, so it is temporarily routed to the book-a-call
-// page. When signup goes live, set SIGNUP_URL back to
-// 'https://app.hubsell.com/signup', every "Book a demo" button reads this
-// one constant, so that single edit restores the real flow everywhere.
+// Login points at https://app.hubsell.com/. SIGNUP_URL is read by the older
+// "Book a demo" buttons and stays on the book-a-call page: there is no self-serve
+// sign-up (owner decision 2026-12-20).
 export const SIGNUP_URL = '/book-a-call';
 
 // Cloudflare Turnstile site key (public by design). Empty string = Turnstile
@@ -17,10 +15,10 @@ export const TURNSTILE_SITE_KEY = '0x4AAAAAACIAXouVNUv0_MXY';
 export const GTM_ID = 'GTM-T6ZR38R';
 export const LOGIN_URL = 'https://app.hubsell.com/';
 export const DEMO_URL = '/book-a-call';
-// The app's signup page. Only the homepage hero's "Start free trial" button
-// points here for now; the site-wide "Book a demo" buttons still read
-// SIGNUP_URL above, until the trial becomes the main CTA everywhere.
-export const TRIAL_URL = 'https://app.hubsell.com/signup';
+// No self-serve trial (owner decision 2026-12-20): trials go only to people who
+// reply to our outreach, and anyone else asks for one on this page. The app's
+// /signup no longer starts a trial, so the site never links to it.
+export const REQUEST_TRIAL_URL = '/request-a-trial';
 // Where "Connect Claude" leads: the guide for connecting an AI assistant. Connecting
 // needs a hubsell login, so the button opens the steps, not the app. track.ts counts
 // clicks on it as cta_click.

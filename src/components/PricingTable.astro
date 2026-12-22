@@ -11,6 +11,33 @@ import { et } from '../data/embed-i18n';
 import { FEATURE_ICONS } from '../data/pricing-feature-icons';
 import { asLocale, localizedHref } from '../i18n/utils';
 const L = asLocale(Astro.currentLocale);
+// The plan cards (owner decision 2026-12-21): Grow lists what it includes; Scale and
+// Enterprise list only what they add to the plan below ("Everything in Grow, plus:"). A line
+// about Flows comes back on a higher plan only when that plan adds to Flows. They follow
+// the plans in the app (hs-contract plans.js); the full list is the comparison table below
+// the cards on /pricing.
+type Plan = 'grow' | 'scale' | 'enterprise';
+const FEATURES: Record<Plan, string[]> = {
+  grow: [
+    'Flows with email, LinkedIn and call tasks',
+    'Signals: monitors, people to review and fit score',
+    'AI chat in the app and your own AI assistant',
+    'CRM sync with HubSpot, Pipedrive and Salesforce',
+  ],
+  scale: [
+    'Flows that move contacts from one Flow to another',
+    'Company pages and organogram',
+    'Custom CRM sync',
+  ],
+  enterprise: [
+    'Custom signals built for your team',
+    'Your team’s LinkedIn connections at every company',
+    'Unlimited credits (fair use)',
+  ],
+};
+const LABEL: Record<Plan, string> = { grow: 'Includes:', scale: 'Everything in Grow, plus:', enterprise: 'Everything in Scale, plus:' };
+// Solo is not sold on the site: a request goes through the trial form (BookCallForm).
+const soloHref = `${localizedHref(L, '/request-a-trial').replace(/\/?$/, '/')}?plan=solo`;
 // Prices are EUR only; larger contracts in other currencies are quoted in the offer.
 const nf = new Intl.NumberFormat(L === 'de' ? 'de-DE' : L === 'nl' ? 'nl-NL' : L === 'fr' ? 'fr-FR' : L === 'es' ? 'es-ES' : L === 'pt' ? 'pt-BR' : 'en-GB', { maximumFractionDigits: 2, ...(L === 'es' ? { useGrouping: 'always' as const } : {}) });
 // French and Spanish put the euro sign after the amount (120 €), Brazilian Portuguese
@@ -48,47 +75,6 @@ const CREDITS: [string, number, string?][] = [
   <div class="pricing-panel is-active" data-panel="platform">
     <div class="pricing-grid-3">
 
-      <div class="pricing-card">
-        <div class="pricing-card-name">Start</div>
-        <div class="pricing-card-price-prefix">{et(L, "Starting at")}</div>
-        <div class="pricing-card-price">{eur(120)}<span class="pricing-card-price-period">{et(L, "/seat/month")}</span></div>
-        <div class="pricing-card-desc">{et(L, "For solopreneurs and early-stage teams starting with their GTM motion.")}</div>
-        <div class="pricing-card-emph-line">{et(L, "Includes 1 seat.")}</div>
-        <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Start features:")}</div>
-        <ul class="pricing-card-features">
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Triggers"]} /></div>
-            <span>{et(L, "Triggers")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Outreach nodes"]} /></div>
-            <span>{et(L, "Outreach nodes")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Flow control nodes"]} /></div>
-            <span>{et(L, "Flow control nodes")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["CRM sync contacts & accounts"]} /></div>
-            <span>{et(L, "CRM sync contacts & accounts")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Social prospecting"]} /></div>
-            <span>{et(L, "Social prospecting")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Data processing"]} /></div>
-            <span>{et(L, "Data processing")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Human chat based support"]} /></div>
-            <span>{et(L, "Human chat based support")}</span>
-          </li>
-        </ul>
-        <a href={localizedHref(L, '/book-a-call')} class="pricing-card-cta">{et(L, "Let's Start")}</a>
-      </div>
-
       <div class="pricing-card is-popular">
         <div class="pricing-card-badge">{et(L, "Most popular")}</div>
         <div class="pricing-card-name">Grow</div>
@@ -97,48 +83,14 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-desc">{et(L, "For teams that want more powerful features to scale their pipeline across every channel.")}</div>
         <div class="pricing-card-emph-line">{et(L, "Includes 3 seats.")}</div>
         <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Everything in Start, plus:")}</div>
+        <div class="pricing-card-features-label">{et(L, LABEL.grow)}</div>
         <ul class="pricing-card-features">
-          {/* coming soon; uncomment when live:
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["AI nodes"]} /></div>
-            <span>{et(L, "AI nodes")}</span>
-          </li>
-          */}
-          {/* coming soon; uncomment when live:
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Data nodes"]} /></div>
-            <span>{et(L, "Data nodes")}</span>
-          </li>
-          */}
-          {/* coming soon; uncomment when live:
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Publish to LinkedIn"]} /></div>
-            <span>{et(L, "Publish to LinkedIn")}</span>
-          </li>
-          */}
-          {/* coming soon; uncomment when live:
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Unified inbox"]} /></div>
-            <span>{et(L, "Unified inbox")}</span>
-          </li>
-          */}
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["CRM sync tasks & activities"]} /></div>
-            <span>{et(L, "CRM sync tasks & activities")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Enrichment and targeting"]} /></div>
-            <span>{et(L, "Enrichment and targeting")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Full onboarding"]} /></div>
-            <span>{et(L, "Full onboarding")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Quarterly update call"]} /></div>
-            <span>{et(L, "Quarterly update call")}</span>
-          </li>
+          {FEATURES.grow.map((f) => (
+            <li>
+              <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
+              <span>{et(L, f)}</span>
+            </li>
+          ))}
         </ul>
         <a href={localizedHref(L, '/book-a-call')} class="pricing-card-cta">{et(L, "Let's Grow")}</a>
       </div>
@@ -149,26 +101,45 @@ const CREDITS: [string, number, string?][] = [
         <div class="pricing-card-price-prefix">{et(L, "Priced for your team")}</div>
         <div class="pricing-card-price">{et(L, "Custom")}</div>
         <div class="pricing-card-desc">{et(L, "For large teams that require custom solutions and in-depth technical onboarding.")}</div>
-        <div class="pricing-card-emph-line">{et(L, "From 10 seats.")}</div>
+        <div class="pricing-card-emph-line">{et(L, "From 5 seats.")}</div>
         <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Everything in Grow, plus:")}</div>
+        <div class="pricing-card-features-label">{et(L, LABEL.scale)}</div>
         <ul class="pricing-card-features">
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Custom node types"]} /></div>
-            <span>{et(L, "Custom node types")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Custom CRM sync"]} /></div>
-            <span>{et(L, "Custom CRM sync")}</span>
-          </li>
-          <li>
-            <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS["Dedicated CSM"]} /></div>
-            <span>{et(L, "Dedicated CSM")}</span>
-          </li>
+          {FEATURES.scale.map((f) => (
+            <li>
+              <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
+              <span>{et(L, f)}</span>
+            </li>
+          ))}
         </ul>
         <a href={localizedHref(L, '/book-a-call')} class="pricing-card-cta">{et(L, "Let's Scale")}</a>
       </div>
 
+      <div class="pricing-card">
+        <div class="pricing-card-name">Enterprise</div>
+        {/* Enterprise is priced per offer, never on the site. */}
+        <div class="pricing-card-price-prefix">{et(L, "Priced for your team")}</div>
+        <div class="pricing-card-price">{et(L, "Custom")}</div>
+        <div class="pricing-card-desc">{et(L, "For large sales organisations that source data at volume and need their own terms.")}</div>
+        <div class="pricing-card-emph-line">{et(L, "From 10 seats.")}</div>
+        <div class="pricing-card-divider"></div>
+        <div class="pricing-card-features-label">{et(L, LABEL.enterprise)}</div>
+        <ul class="pricing-card-features">
+          {FEATURES.enterprise.map((f) => (
+            <li>
+              <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={FEATURE_ICONS[f]} /></div>
+              <span>{et(L, f)}</span>
+            </li>
+          ))}
+        </ul>
+        <a href={localizedHref(L, '/book-a-call')} class="pricing-card-cta">{et(L, "Talk to us")}</a>
+      </div>
+
+    </div>
+    <div class="pricing-solo">
+      <div class="pricing-solo-name">Solo</div>
+      <p class="pricing-solo-text">{et(L, "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.")}</p>
+      <a href={soloHref} class="pricing-solo-cta">{et(L, "Request access")} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -183,7 +154,7 @@ const CREDITS: [string, number, string?][] = [
 
         <div class="pricing-card-desc">{et(L, "Only pay for what you use. Cost per credit is")} <span class="pricing-card-emph">{et(L, "25% more")}</span> {et(L, "than with a Sales Intelligence Subscription.")}</div>
         <div class="pricing-card-divider"></div>
-        <div class="pricing-card-features-label">{et(L, "Start features:")}</div>
+        <div class="pricing-card-features-label">{et(L, "Includes:")}</div>
         <ul class="pricing-card-features">
           <li>
             <div class="feat-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
@@ -306,6 +277,12 @@ const CREDITS: [string, number, string?][] = [
 .pricing-card-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; }
 .feat-icon-box { width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color: var(--accent-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
 .feat-icon-box svg { width: 12px; height: 12px; }
+/* Solo: a wide, low strip under the three cards, not a fourth card. */
+.pricing-solo { margin-top: 24px; display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 20px 28px; border: 1px solid var(--pt-hair); border-radius: 18px; background: var(--neutral-primary); }
+.pricing-solo-name { font-family: 'Lexend', system-ui, sans-serif; font-size: 20px; font-weight: 500; }
+.pricing-solo-text { flex: 1 1 320px; margin: 0; font-size: 14px; line-height: 1.55; opacity: 0.85; }
+.pricing-solo-cta { display: inline-flex; gap: 6px; align-items: center; padding: 10px 18px; border: 1px solid var(--pt-hair-strong); border-radius: 8px; color: var(--neutral-inverse); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.pricing-solo-cta:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
 .pricing-card-cta {
   display: block;

@@ -4,7 +4,7 @@
 // under the buttons names the others. The button opens the guide, not the app,
 // because connecting needs a hubsell login. The chat is drawn in HTML (no
 // screenshot, no assistant logo), so it stays sharp and is translated with the page.
-import { TRIAL_URL, CONNECT_AI_URL } from '../data/site';
+import { REQUEST_TRIAL_URL, CONNECT_AI_URL } from '../data/site';
 import { getConnectClaude } from '../data/20261211-1500-connect-claude';
 import { asLocale, useTranslations, localizedHref } from '../i18n/utils';
 
@@ -28,7 +28,7 @@ const c = getConnectClaude(L);
       <ul class="ticks cc__points">{c.points.map((p) => <li>{p}</li>)}</ul>
       <div class="cc__buttons">
         <a class="button is-large" href={localizedHref(L, CONNECT_AI_URL)}>{c.cta}</a>
-        <a class="button is-large is-secondary" href={TRIAL_URL}>{t('cta.startTrial')}</a>
+        <a class="button is-large is-secondary" href={localizedHref(L, REQUEST_TRIAL_URL)}>{t('cta.requestTrial')}</a>
       </div>
       <p class="paragraph_small cc__others">
         {c.others}

@@ -14,7 +14,7 @@ export interface PricingPageData {
   eyebrow: string; h1Pre: string; h1Accent: string; h1Post: string; sub: string; demoCta: string;
   compareEyebrow: string; compareTitle: string;
   platformName: string; platformSub: string; dataName: string; dataSub: string;
-  colStart: string; colGrow: string; colScale: string; colPayg: string; colSub: string;
+  colGrow: string; colScale: string; colEnterprise: string; colPayg: string; colSub: string;
   scalePrice: string;
   cat: Record<string, string>;
   groups: Record<string, string>;
@@ -22,7 +22,7 @@ export interface PricingPageData {
   soonLabel: string;
   planRow: string; seatsRow: string; billingRow: string; priceNote: string;
   monthly: string; annual: string; perCredit: string; perYear: string;
-  seatsStart: string; seatsGrow: string; seatsScale: string;
+  seatsGrow: string; seatsScale: string; seatsEnterprise: string;
   yes: string; no: string;
   faqEyebrow: string; faqTitle: string; faq: PricingFaq[];
   closingPre: string; closingAccent: string; closingPost: string; closingSub: string; closingCta: string;
@@ -31,7 +31,7 @@ export interface PricingPageData {
 
 const EN: PricingPageData = {
   "title": "Pricing | hubsell",
-  "metaDescription": "hubsell pricing: the Start, Grow, and Scale platform plans, plus the Sales Intelligence data add-on. Compare every feature, with prices in EUR.",
+  "metaDescription": "hubsell pricing: the Grow, Scale, and Enterprise platform plans, plus the Sales Intelligence data add-on. Compare every feature, with prices in EUR.",
   "eyebrow": "Pricing",
   "h1Pre": "Simple pricing for ",
   "h1Accent": "your whole GTM motion",
@@ -44,9 +44,9 @@ const EN: PricingPageData = {
   "platformSub": "GTM orchestration",
   "dataName": "Data add-on",
   "dataSub": "Sales Intelligence",
-  "colStart": "Start",
   "colGrow": "Grow",
   "colScale": "Scale",
+  "colEnterprise": "Enterprise",
   "colPayg": "Pay as you go",
   "colSub": "Subscription",
   "scalePrice": "Custom",
@@ -55,7 +55,7 @@ const EN: PricingPageData = {
     "nodes": "Workflow nodes",
     "outreach": "Outreach",
     "crm": "CRM sync",
-    "support": "Support and onboarding",
+    "support": "Support",
     "sourcing": "Data sourcing",
     "enrichment": "Enrichment and targeting"
   },
@@ -67,9 +67,9 @@ const EN: PricingPageData = {
   "annual": "Annual",
   "perCredit": "/credit",
   "perYear": "/year",
-  "seatsStart": "1 seat",
   "seatsGrow": "From 3 seats",
-  "seatsScale": "From 10 seats",
+  "seatsScale": "From 5 seats",
+  "seatsEnterprise": "From 10 seats",
   "yes": "Included",
   "no": "Not included",
   "faqEyebrow": "FAQ",
@@ -77,15 +77,15 @@ const EN: PricingPageData = {
   "faq": [
     {
       "q": "How much does hubsell cost?",
-      "a": "The Platform starts at 120 per seat per month on Start. Grow is 4,320 per year for 3 seats. Scale starts at 10 seats and is priced in your offer. All prices are in EUR. The Sales Intelligence data add-on is priced separately."
+      "a": "The Platform starts at 4,320 per year on Grow, which includes 3 seats. Scale starts at 5 seats and Enterprise at 10; both are priced in your offer. All prices are in EUR. The Sales Intelligence data add-on is priced separately."
     },
     {
-      "q": "What is the difference between Start, Grow, and Scale?",
-      "a": "Start is one seat, billed monthly, with the essentials. Grow starts at 3 seats and adds CRM task sync and full onboarding. Scale starts at 10 seats and adds custom nodes and custom CRM sync."
+      "q": "What is the difference between Grow, Scale, and Enterprise?",
+      "a": "Grow starts at 3 seats and covers Flows with email, LinkedIn and call tasks, Signals, the AI chat and CRM sync with HubSpot, Pipedrive and Salesforce. Scale starts at 5 seats and adds company pages with the organogram, custom CRM sync and a dedicated customer success manager. Enterprise starts at 10 seats and adds custom signals built for your team and unlimited credits under fair use."
     },
     {
       "q": "Can I pay monthly or annually?",
-      "a": "Start is billed monthly per seat. Grow and Scale are billed annually; Grow starts at 3 seats and Scale at 10."
+      "a": "All plans are billed annually: Grow from 3 seats, Scale from 5 and Enterprise from 10."
     },
     {
       "q": "Which currencies can I pay in?",
@@ -117,7 +117,7 @@ const EN: PricingPageData = {
     "workflow": "Workflow nodes",
     "crmsync": "CRM sync",
     "datasrc": "Data sourcing and enrichment",
-    "support": "Support and onboarding",
+    "support": "Support",
     "comingsoon": "Coming soon"
   },
   "creditsNote": "Data sourcing and enrichment run on Sales Intelligence credits: \u20ac0.125 per credit pay as you go, or \u20ac5,000 per year for 50,000 credits.",
@@ -128,7 +128,7 @@ const EN: PricingPageData = {
 
 const DE: PricingPageData = {
   "title": "Preise | hubsell",
-  "metaDescription": "hubsell Preise: die Platform-Tarife Start, Grow und Scale sowie das Sales-Intelligence-Datenpaket. Jedes Feature im Vergleich, mit Preisen in EUR.",
+  "metaDescription": "hubsell Preise: die Platform-Tarife Grow, Scale und Enterprise sowie das Sales-Intelligence-Datenpaket. Jedes Feature im Vergleich, mit Preisen in EUR.",
   "eyebrow": "Preise",
   "h1Pre": "Klare Preise für ",
   "h1Accent": "Ihre gesamte GTM-Motion",
@@ -141,9 +141,9 @@ const DE: PricingPageData = {
   "platformSub": "GTM-Orchestrierung",
   "dataName": "Datenpaket",
   "dataSub": "Sales Intelligence",
-  "colStart": "Start",
   "colGrow": "Grow",
   "colScale": "Scale",
+  "colEnterprise": "Enterprise",
   "colPayg": "Pay as you go",
   "colSub": "Abonnement",
   "scalePrice": "Individuell",
@@ -152,7 +152,7 @@ const DE: PricingPageData = {
     "nodes": "Workflow-Nodes",
     "outreach": "Outreach",
     "crm": "CRM-Sync",
-    "support": "Support und Onboarding",
+    "support": "Support",
     "sourcing": "Datenrecherche",
     "enrichment": "Anreicherung und Targeting"
   },
@@ -164,9 +164,9 @@ const DE: PricingPageData = {
   "annual": "Jährlich",
   "perCredit": "/Credit",
   "perYear": "/Jahr",
-  "seatsStart": "1 Platz",
   "seatsGrow": "Ab 3 Plätzen",
-  "seatsScale": "Ab 10 Plätzen",
+  "seatsScale": "Ab 5 Plätzen",
+  "seatsEnterprise": "Ab 10 Plätzen",
   "yes": "Enthalten",
   "no": "Nicht enthalten",
   "faqEyebrow": "FAQ",
@@ -174,15 +174,15 @@ const DE: PricingPageData = {
   "faq": [
     {
       "q": "Was kostet hubsell?",
-      "a": "Die Platform startet bei 120 pro Platz und Monat mit Start. Grow kostet 4.320 pro Jahr für 3 Plätze. Scale beginnt bei 10 Plätzen, den Preis erhalten Sie mit Ihrem Angebot. Alle Preise sind in EUR. Das Sales-Intelligence-Datenpaket wird separat berechnet."
+      "a": "Die Platform startet bei 4.320 pro Jahr mit Grow, inklusive 3 Plätzen. Scale beginnt bei 5 Plätzen und Enterprise bei 10; den Preis für beide erhalten Sie mit Ihrem Angebot. Alle Preise sind in EUR. Das Sales-Intelligence-Datenpaket wird separat berechnet."
     },
     {
-      "q": "Was ist der Unterschied zwischen Start, Grow und Scale?",
-      "a": "Start ist ein Platz, monatlich abgerechnet, mit den Grundfunktionen. Grow beginnt bei 3 Plätzen und ergänzt den Sync von CRM-Aufgaben und ein vollständiges Onboarding. Scale beginnt bei 10 Plätzen und ergänzt Custom Nodes und Custom CRM-Sync."
+      "q": "Was ist der Unterschied zwischen Grow, Scale und Enterprise?",
+      "a": "Grow beginnt bei 3 Plätzen und umfasst Flows mit E-Mail, LinkedIn und Anrufaufgaben, Signale, den KI-Chat und den CRM-Sync mit HubSpot, Pipedrive und Salesforce. Scale beginnt bei 5 Plätzen und ergänzt Unternehmensseiten mit Organigramm, einen individuellen CRM-Sync und einen eigenen Customer Success Manager. Enterprise beginnt bei 10 Plätzen und ergänzt individuelle Signale, für Ihr Team gebaut, und unbegrenzte Credits (Fair Use)."
     },
     {
       "q": "Kann ich monatlich oder jährlich zahlen?",
-      "a": "Start wird monatlich pro Platz abgerechnet. Grow und Scale werden jährlich abgerechnet; Grow beginnt bei 3 Plätzen, Scale bei 10."
+      "a": "Alle Tarife werden jährlich abgerechnet: Grow ab 3 Plätzen, Scale ab 5 und Enterprise ab 10."
     },
     {
       "q": "In welchen Währungen kann ich zahlen?",
@@ -214,7 +214,7 @@ const DE: PricingPageData = {
     "workflow": "Workflow-Nodes",
     "crmsync": "CRM-Sync",
     "datasrc": "Datenrecherche und Anreicherung",
-    "support": "Support und Onboarding",
+    "support": "Support",
     "comingsoon": "In Kürze"
   },
   "creditsNote": "Datenrecherche und Anreicherung laufen über Sales-Intelligence-Credits: €0,125 pro Credit im Pay as you go oder €5.000 pro Jahr für 50.000 Credits.",
@@ -225,7 +225,7 @@ const DE: PricingPageData = {
 
 const NL: PricingPageData = {
   "title": "Prijzen | hubsell",
-  "metaDescription": "hubsell prijzen: de Platform-abonnementen Start, Grow en Scale, plus het Sales Intelligence-datapakket. Vergelijk elk onderdeel, met prijzen in EUR.",
+  "metaDescription": "hubsell prijzen: de Platform-abonnementen Grow, Scale en Enterprise, plus het Sales Intelligence-datapakket. Vergelijk elk onderdeel, met prijzen in EUR.",
   "eyebrow": "Prijzen",
   "h1Pre": "Heldere prijzen voor ",
   "h1Accent": "je hele GTM-motion",
@@ -238,9 +238,9 @@ const NL: PricingPageData = {
   "platformSub": "GTM-orchestratie",
   "dataName": "Datapakket",
   "dataSub": "Sales Intelligence",
-  "colStart": "Start",
   "colGrow": "Grow",
   "colScale": "Scale",
+  "colEnterprise": "Enterprise",
   "colPayg": "Pay as you go",
   "colSub": "Abonnement",
   "scalePrice": "Op maat",
@@ -249,7 +249,7 @@ const NL: PricingPageData = {
     "nodes": "Workflow-nodes",
     "outreach": "Outreach",
     "crm": "CRM-sync",
-    "support": "Support en onboarding",
+    "support": "Support",
     "sourcing": "Data verzamelen",
     "enrichment": "Verrijking en targeting"
   },
@@ -261,9 +261,9 @@ const NL: PricingPageData = {
   "annual": "Jaarlijks",
   "perCredit": "/credit",
   "perYear": "/jaar",
-  "seatsStart": "1 licentie",
   "seatsGrow": "Vanaf 3 licenties",
-  "seatsScale": "Vanaf 10 licenties",
+  "seatsScale": "Vanaf 5 licenties",
+  "seatsEnterprise": "Vanaf 10 licenties",
   "yes": "Inbegrepen",
   "no": "Niet inbegrepen",
   "faqEyebrow": "FAQ",
@@ -271,15 +271,15 @@ const NL: PricingPageData = {
   "faq": [
     {
       "q": "Wat kost hubsell?",
-      "a": "Het Platform begint bij 120 per licentie per maand met Start. Grow kost 4.320 per jaar voor 3 licenties. Scale begint bij 10 licenties en de prijs staat in je offerte. Alle prijzen zijn in EUR. Het Sales Intelligence-datapakket wordt apart gefactureerd."
+      "a": "Het Platform begint bij 4.320 per jaar met Grow, inclusief 3 licenties. Scale begint bij 5 licenties en Enterprise bij 10; voor beide staat de prijs in je offerte. Alle prijzen zijn in EUR. Het Sales Intelligence-datapakket wordt apart gefactureerd."
     },
     {
-      "q": "Wat is het verschil tussen Start, Grow en Scale?",
-      "a": "Start is één licentie, maandelijks gefactureerd, met de basis. Grow begint bij 3 licenties en voegt de sync van CRM-taken en volledige onboarding toe. Scale begint bij 10 licenties en voegt custom nodes en custom CRM-sync toe."
+      "q": "Wat is het verschil tussen Grow, Scale en Enterprise?",
+      "a": "Grow begint bij 3 licenties en omvat flows met e-mail, LinkedIn en beltaken, signalen, de AI-chat en CRM-sync met HubSpot, Pipedrive en Salesforce. Scale begint bij 5 licenties en voegt bedrijfspagina's met organogram, custom CRM-sync en een vaste customer success manager toe. Enterprise begint bij 10 licenties en voegt eigen signalen, gebouwd voor je team, en onbeperkte credits (fair use) toe."
     },
     {
       "q": "Kan ik maandelijks of jaarlijks betalen?",
-      "a": "Start wordt maandelijks per licentie gefactureerd. Grow en Scale worden jaarlijks gefactureerd; Grow begint bij 3 licenties, Scale bij 10."
+      "a": "Alle abonnementen worden jaarlijks gefactureerd: Grow vanaf 3 licenties, Scale vanaf 5 en Enterprise vanaf 10."
     },
     {
       "q": "In welke valuta kan ik betalen?",
@@ -311,7 +311,7 @@ const NL: PricingPageData = {
     "workflow": "Workflow-nodes",
     "crmsync": "CRM-sync",
     "datasrc": "Data verzamelen en verrijken",
-    "support": "Support en onboarding",
+    "support": "Support",
     "comingsoon": "Binnenkort"
   },
   "creditsNote": "Data verzamelen en verrijken draaien op Sales Intelligence-credits: €0,125 per credit met pay as you go, of €5.000 per jaar voor 50.000 credits.",

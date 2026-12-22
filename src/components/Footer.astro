@@ -5,7 +5,7 @@
 // nav links, the account links, and the legal links come from src/data/navigation.ts.
 import { getCollection } from 'astro:content';
 import { menuGroups, topLinks, footerLinks, platformLinks, solutionsTeamLinks, solutionsRoleLinks, legalLinks, liveLinks } from '../data/navigation';
-import { SIGNUP_URL } from '../data/site';
+import { SIGNUP_URL, REQUEST_TRIAL_URL } from '../data/site';
 import { asLocale, useTranslations, localizedHref } from '../i18n/utils';
 
 const year = new Date().getFullYear();
@@ -33,10 +33,11 @@ const company = menuGroups.find((g) => g.heading === 'Company');
 const learnLinks = learn ? liveLinks(learn.links).filter((l) => !expanded.has(l.href)) : [];
 const companyLinks = company ? liveLinks(company.links) : [];
 
-// Get started: Pricing plus Book a demo (Sign up rejoins once the signup page ships).
+// Get started: Pricing, Book a demo and Request a trial (no self-serve sign-up).
 const getStartedCol = [
   ...liveLinks(topLinks),                                   // Pricing (/#pricing)
   { label: t('cta.trial'), href: SIGNUP_URL, external: true }, // Book a demo
+  { label: t('cta.requestTrial'), href: REQUEST_TRIAL_URL },
 ];
 // Solutions column = the team pages; Roles column = the role pages (Apollo's split).
 const solutionsCol = liveLinks(solutionsTeamLinks);

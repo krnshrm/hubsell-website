@@ -509,7 +509,7 @@ export const solutionsEs: SolutionsData = {
         modalSub: "Cuéntanos un poco a quién te diriges para que podamos obtener los contactos de muestra adecuados.",
         secondaryHref: "/book-a-call",
         secondaryLabel: "O reserva una demo",
-        priceLine: "120 € por licencia al mes, más los datos que uses. Sin suscripción a una base de datos, sin contrato anual de datos, sin inversión inicial. Todo con pago por uso.",
+        priceLine: "120 € por licencia al mes con Grow, con facturación anual a partir de 3 licencias, más los datos que uses. Sin suscripción a una base de datos ni contrato anual de datos: los datos se pagan por uso.",
         priceLinkLabel: "Consulta los precios",
       },
     },

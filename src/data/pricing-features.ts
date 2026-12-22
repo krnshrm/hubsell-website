@@ -9,8 +9,11 @@
 // 20261114-1030-embed.{fr,es,pt}.ts, worded as the app's flowEditor.json and
 // onboarding.json name the node or feature. Top-level category headers come
 // from pricing-page.ts `groups`.
-// t = [Start, Grow, Scale]. A row with `children` is a group with a static
-// sub-header; all rows render expanded (no collapse).
+// t = [Start, Grow, Scale, Enterprise?]. Start is no longer sold or shown (owner
+// decision 2026-12-20), but its column stays in the data so nothing is lost if it
+// returns; the table renders Grow, Scale and Enterprise. Enterprise has everything
+// in Scale, so a row without a fourth value shows Scale's value there. A row with
+// `children` is a group with a static sub-header; all rows render expanded.
 //
 // TOGGLE CONVENTION: rows and groups commented out with // are built but not
 // yet launched. Uncomment a row the day its feature ships and it appears in
@@ -19,7 +22,7 @@
 
 export interface PricingFeatureRow {
   label: string;
-  t?: [boolean, boolean, boolean];
+  t?: [boolean, boolean, boolean] | [boolean, boolean, boolean, boolean];
   soon?: boolean;
   children?: PricingFeatureRow[];
 }
@@ -70,12 +73,19 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
       // { label: 'Update contact field', t: [n, y, y] },
       // { label: 'Sync to CRM', t: [n, y, y] },
       // ]},
+      { label: 'Signals, companies and AI', children: [
+        { label: 'Signals: monitors, people to review and fit score', t: [n, y, y] },
+        { label: 'Company pages and organogram', t: [n, n, y] },
+        { label: 'Your team’s LinkedIn connections at every company', t: [n, n, n, y] },
+        { label: 'AI chat in the app', t: [n, y, y] },
+        { label: 'Connect your own AI assistant', t: [y, y, y] },
+      ]},
       { label: 'Flow control nodes', children: [
         { label: 'Follow-up conditions', t: [y, y, y] },
         // { label: 'Split branches', t: [y, y, y] },
-        { label: 'Move contact to flow', t: [n, y, y] },
+        // Scale and up, as the app's plans set it (hs-contract flows.interflow_automation).
+        { label: 'Move contact to flow', t: [n, n, y] },
       ]},
-      { label: 'Custom node types', t: [n, n, y] },
     ],
   },
   {
@@ -102,6 +112,8 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
         { label: 'Email validation (incl. on catch-all domains)', t: [y, y, y] },
         { label: 'Phone number sourcing', t: [n, y, y] },
         { label: 'Custom data sourcing', t: [n, n, y] },
+        { label: 'Custom signals built for your team', t: [n, n, n, y] },
+        { label: 'Unlimited credits (fair use)', t: [n, n, n, y] },
       ]},
       { label: 'Enrichment and targeting', children: [
         { label: 'Event attendees', t: [n, y, y] },
@@ -114,8 +126,6 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
     key: 'support',
     children: [
       { label: 'Human chat based support', t: [y, y, y] },
-      { label: 'Full onboarding', t: [n, y, y] },
-      { label: 'Quarterly update call', t: [n, y, y] },
       { label: 'Dedicated CSM', t: [n, n, y] },
     ],
   },

@@ -402,6 +402,30 @@ const de: Dict = {
   'No more emails dying in spam.': 'Nie wieder E-Mails, die im Spam sterben.',
   'No more manual CRM logging.': 'Nie wieder manuelles CRM-Protokollieren.',
   'No more switching between five tools.': 'Nie wieder zwischen fünf Tools wechseln.',
+  // Pricing without Start (2026-12-20)
+  "Everything in Scale, plus:": "Alles aus Scale, plus:",
+  // Platform cards of 2026-12-20
+  "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "Sie arbeiten allein oder führen ein eigenfinanziertes Unternehmen? Fragen Sie Zugang zu Solo an, unserem kleinsten Tarif.",
+  "Request access": "Zugang anfragen",
+  "Signals, companies and AI": "Signale, Unternehmen und KI",
+  "AI chat in the app": "KI-Chat in der App",
+  "Connect your own AI assistant": "Eigenen KI-Assistenten verbinden",
+  "Flows with email, LinkedIn and call tasks": "Flows mit E-Mail, LinkedIn und Anrufaufgaben",
+  "Signals: monitors, people to review and fit score": "Signale: Monitore, zu prüfende Personen und Passung",
+  "Flows that move contacts from one Flow to another": "Flows, die Kontakte von einem Flow in einen anderen verschieben",
+  "Your team’s LinkedIn connections at every company": "Die LinkedIn-Kontakte Ihres Teams in jedem Unternehmen",
+  "AI chat in the app and your own AI assistant": "KI-Chat in der App und Ihr eigener KI-Assistent",
+  "CRM sync with HubSpot, Pipedrive and Salesforce": "CRM-Sync mit HubSpot, Pipedrive und Salesforce",
+  "Flows, Signals and AI chat": "Flows, Signale und KI-Chat",
+  "Company pages and organogram": "Unternehmensseiten und Organigramm",
+  "Dedicated customer success manager": "Eigener Customer Success Manager",
+  "Custom signals built for your team": "Individuelle Signale, für Ihr Team gebaut",
+  "Unlimited credits (fair use)": "Unbegrenzte Credits (Fair Use)",
+  "Grow features:": "Grow-Funktionen:",
+  "From 5 seats.": "Ab 5 Plätzen.",
+  "For large sales organisations that source data at volume and need their own terms.": "Für große Vertriebsorganisationen, die Daten in großem Umfang recherchieren und eigene Konditionen brauchen.",
+  "Talk to us": "Sprechen Sie mit uns",
+  "Includes:": "Enthält:",
 };
 
 const nl: Dict = {
@@ -787,6 +811,30 @@ const nl: Dict = {
   'No more emails dying in spam.': 'Nooit meer e-mails die in spam sterven.',
   'No more manual CRM logging.': 'Nooit meer handmatig CRM-loggen.',
   'No more switching between five tools.': 'Nooit meer wisselen tussen vijf tools.',
+  // Pricing without Start (2026-12-20)
+  "Everything in Scale, plus:": "Alles uit Scale, plus:",
+  // Platform cards of 2026-12-20
+  "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "Werk je alleen of heb je een bedrijf zonder externe investeerders? Vraag toegang tot Solo, ons kleinste abonnement.",
+  "Request access": "Toegang aanvragen",
+  "Signals, companies and AI": "Signalen, bedrijven en AI",
+  "AI chat in the app": "AI-chat in de app",
+  "Connect your own AI assistant": "Je eigen AI-assistent verbinden",
+  "Flows with email, LinkedIn and call tasks": "Flows met e-mail, LinkedIn en beltaken",
+  "Signals: monitors, people to review and fit score": "Signalen: monitors, te beoordelen personen en fit-score",
+  "Flows that move contacts from one Flow to another": "Flows die contacten van de ene flow naar de andere verplaatsen",
+  "Your team’s LinkedIn connections at every company": "De LinkedIn-connecties van je team bij elk bedrijf",
+  "AI chat in the app and your own AI assistant": "AI-chat in de app en je eigen AI-assistent",
+  "CRM sync with HubSpot, Pipedrive and Salesforce": "CRM-sync met HubSpot, Pipedrive en Salesforce",
+  "Flows, Signals and AI chat": "Flows, signalen en AI-chat",
+  "Company pages and organogram": "Bedrijfspagina's en organogram",
+  "Dedicated customer success manager": "Vaste customer success manager",
+  "Custom signals built for your team": "Eigen signalen, gebouwd voor je team",
+  "Unlimited credits (fair use)": "Onbeperkte credits (fair use)",
+  "Grow features:": "Grow-functies:",
+  "From 5 seats.": "Vanaf 5 licenties.",
+  "For large sales organisations that source data at volume and need their own terms.": "Voor grote salesorganisaties die op grote schaal data verzamelen en eigen voorwaarden nodig hebben.",
+  "Talk to us": "Neem contact op",
+  "Includes:": "Inclusief:",
 };
 
 const dict: Partial<Record<Locale, Dict>> = { de, nl, fr: embedFr, es: embedEs, pt: embedPt };

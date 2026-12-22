@@ -241,7 +241,7 @@ export const solutionsDe: SolutionsData = {
         modalSub: 'Beschreiben Sie kurz Ihre Zielgruppe, damit wir die passenden Beispielkontakte recherchieren k\u00f6nnen.',
         secondaryHref: '/book-a-call',
         secondaryLabel: 'Oder eine Demo buchen',
-        priceLine: '120 \u20ac pro Platz und Monat, plus Daten nach Verbrauch. Kein Datenbank-Abo, kein Jahresvertrag f\u00fcr Daten, keine Vorabinvestition. Alles Pay as you go.',
+        priceLine: '120 \u20ac pro Platz und Monat mit Grow, j\u00e4hrlich abgerechnet ab 3 Pl\u00e4tzen, plus Daten nach Verbrauch. Kein Datenbank-Abo und kein Jahresvertrag f\u00fcr Daten: Daten zahlen Sie nach Verbrauch.',
         priceLinkLabel: 'Zu den Preisen',
       },
     },

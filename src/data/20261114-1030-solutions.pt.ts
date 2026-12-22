@@ -510,7 +510,7 @@ export const solutionsPt: SolutionsData = {
         modalSub: "Conte um pouco sobre o seu público-alvo para que possamos buscar os contatos de amostra certos.",
         secondaryHref: "/book-a-call",
         secondaryLabel: "Ou agende uma demo",
-        priceLine: "€ 120 por licença por mês, mais os dados conforme o uso. Sem assinatura de base de dados, sem contrato anual de dados, sem investimento inicial. Você paga só pelo que usar.",
+        priceLine: "€ 120 por licença por mês no Grow, com cobrança anual a partir de 3 licenças, mais os dados conforme o uso. Sem assinatura de base de dados nem contrato anual de dados: nos dados, você paga só pelo que usar.",
         priceLinkLabel: "Veja os preços",
       },
     },

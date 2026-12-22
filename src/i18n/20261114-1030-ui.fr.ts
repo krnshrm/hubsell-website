@@ -37,7 +37,7 @@ export const uiFr: Record<string, string> = {
   "nav.sol.salesops": "Sales operations",
   "nav.faq": "FAQ",
   "cta.trial": "Réservez une démo",
-  "cta.startTrial": "Essai gratuit",
+  "cta.requestTrial": "Demander un essai",
   "cta.demo": "Réservez une démo",
   "cta.pricing": "Voir les tarifs",
   "cta.login": "Se connecter",

@@ -37,7 +37,7 @@ export const uiPt: Record<string, string> = {
   "nav.sol.salesops": "Operações de vendas",
   "nav.faq": "Perguntas frequentes",
   "cta.trial": "Agende uma demo",
-  "cta.startTrial": "Teste grátis",
+  "cta.requestTrial": "Solicite um teste",
   "cta.demo": "Agende uma demo",
   "cta.pricing": "Veja os preços",
   "cta.login": "Entrar",
