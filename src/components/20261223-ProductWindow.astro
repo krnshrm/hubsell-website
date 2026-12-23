@@ -20,7 +20,8 @@ const ICONS: Record<TabId, string> = {
   log: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
 };
 const ids = Object.keys(ICONS) as TabId[];
-const src = (id: TabId) => `/20261223-home/${L}/${id}.webp`;
+// Each screen exists at 2880 x 1800 and 1440 x 900 (-1x): phones and 1x screens load the smaller one.
+const src = (id: TabId, size = '') => `/20261223-home/${L}/${id}${size}.webp`;
 ---
 <div class="pw is-auto" data-pw>
   <div class="pw__chrome">
@@ -38,7 +39,7 @@ const src = (id: TabId) => `/20261223-home/${L}/${id}.webp`;
   <div class="pw__body">
     {ids.map((id, i) => (
       <div class="pw__panel" role="tabpanel" id={`pw-panel-${id}`} aria-labelledby={`pw-tab-${id}`} data-panel={id} hidden={i !== 0}>
-        <img src={src(id)} alt={c.tabs[id].alt} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+        <img src={src(id, '-1x')} srcset={`${src(id, '-1x')} 1440w, ${src(id)} 2880w`} sizes="(max-width: 1240px) calc(100vw - 40px), 1200px" alt={c.tabs[id].alt} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
       </div>
     ))}
   </div>
@@ -61,6 +62,9 @@ const src = (id: TabId) => `/20261223-home/${L}/${id}.webp`;
       t.addEventListener('click', () => show(i));
     });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.remove('is-auto');
+    // The other tabs' screens load once the page has, so a tab never opens empty.
+    const loadRest = () => root.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
+    if (document.readyState === 'complete') loadRest(); else addEventListener('load', loadRest, { once: true });
   }
 </script>
 

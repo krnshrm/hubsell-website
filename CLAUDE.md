@@ -452,9 +452,12 @@ Do not edit the copy; change the style guide and copy the file over again.
   app, and the AI chat section. The screens are images per language in
   `public/20261223-home/<locale>/` with their sizes in `src/data/20261223-home-shots.json`;
   they are rendered from hubsell-client components with sample data by
-  `plans/mockups/render/website-visuals/` in the workspace skills repo (`build.mjs`, then
-  `fragments.py`). Render them again when the app's screens change. Name nothing on the
-  homepage that has not shipped.
+  `plans/mockups/render/website-visuals/` in the workspace skills repo (`build.mjs`,
+  `fragments.py`, then `export.py`, which also writes a 1440 px `-1x` copy of each tab screen
+  for the srcset). Render them again when the app's screens change. They stay in `public/`
+  rather than on R2 (Karan, 2026-12-23: whichever is faster): same origin as the page, so the
+  first screen needs no second connection to assets.hubsell.com, and they deploy with the page
+  that uses them. Name nothing on the homepage that has not shipped.
 - Accent text (`--accent-on`): `--hl-ink` on light sections, `--hl` on navy sections.
 - Status: success `#289B9B`, warning `#FEC65D`, error `#E86250`, with `-muted`
   fills and `-strong` text from the tokens file.
