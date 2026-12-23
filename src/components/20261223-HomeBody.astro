@@ -1,0 +1,44 @@
+---
+// The homepage body, the same in all six languages (HUB-1003). Order follows the positioning
+// brief of 2026-12-20: what hubsell does and the app itself (hero and window), who uses it,
+// the three steps (Signals, Accounts, Outreach), the AI chat that works across them, then
+// proof, price and questions. Taken off the homepage on 2026-12-23 and kept for other pages:
+// HeroScene (the flow demo), VolumeVsPrecision, ZeroDaySourcing, Comparison ("Why hubsell";
+// the /vs/ pages stay in the footer) and the "Run hubsell from Claude" section.
+import HomeHero from './20261223-HomeHero.astro';
+import HomeFeature from './20261223-HomeFeature.astro';
+import HomeAi from './20261223-HomeAi.astro';
+import CustomerLogos from './CustomerLogos.astro';
+import Testimonials from './Testimonials.astro';
+import RatingsStrip from './RatingsStrip.astro';
+import Pricing from './Pricing.astro';
+import Faq from './Faq.astro';
+import Insights from './Insights.astro';
+import { getHomeSignals } from '../data/20261223-home-signals';
+import { asLocale } from '../i18n/utils';
+const c = getHomeSignals(asLocale(Astro.currentLocale));
+---
+<HomeHero />
+<CustomerLogos />
+<HomeFeature id="sig" tone="sand" copy={c.signals} quote="verhaert" stageHeight={660}
+  pieces={[
+    { name: 'card1', x: 150, y: 36, cut: true, dim: true },
+    { name: 'card0', x: 48, y: 196, z: 2, cut: true },
+    { name: 'card2', x: 150, y: 480, cut: true, dim: true },
+  ]} />
+<HomeFeature id="acc" tone="paper" flip copy={c.accounts} quote="workspace365" stageHeight={700}
+  pieces={[
+    { name: 'cohead', x: 40, y: 32, z: 2 },
+    { name: 'org', x: 120, y: 270, z: 1 },
+  ]} />
+<HomeFeature id="run" tone="sand" copy={c.outreach} href="/platform/multichannel-outreach/" quote="safran" stageHeight={580}
+  pieces={[
+    { name: 'contacts', x: 48, y: 48, z: 1 },
+    { name: 'confirm', x: 330, y: 290, z: 2 },
+  ]} />
+<HomeAi />
+<Testimonials />
+<RatingsStrip />
+<Pricing />
+<Faq />
+<Insights />

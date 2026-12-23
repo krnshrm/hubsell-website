@@ -1,0 +1,97 @@
+---
+// The product in a browser window under the homepage hero (HUB-1003): one tab per step of
+// the loop. The screens are the app's own components rendered with sample data in each
+// language (plans/mockups/render/website-visuals in the skills repo), so they read like the
+// app and change when it changes. The tabs move on every 4 seconds; the line under the open
+// tab fills over those 4 seconds so the visitor sees that it will move on (Karan, 2026-12-20).
+// Hovering the window pauses it; a click opens a tab and the timer carries on from there
+// (Karan, 2026-12-21). Reduced motion: no timer.
+import { getHomeSignals, type TabId } from '../data/20261223-home-signals';
+import { asLocale } from '../i18n/utils';
+const L = asLocale(Astro.currentLocale);
+const c = getHomeSignals(L);
+const ICONS: Record<TabId, string> = {
+  detect: '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+  enrich: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  organise: '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  convert: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="m9 12 2 2 4-4"/>',
+  iterate: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+  log: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+};
+const ids = Object.keys(ICONS) as TabId[];
+const src = (id: TabId) => `/20261223-home/${L}/${id}.webp`;
+---
+<div class="pw is-auto" data-pw>
+  <div class="pw__chrome">
+    <span class="pw__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="pw__tabs" role="tablist" aria-label={c.windowLabel}>
+      {ids.map((id, i) => (
+        <button class="pw__tab" role="tab" type="button" id={`pw-tab-${id}`} aria-controls={`pw-panel-${id}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={id}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[id]} />
+          <span class="pw__lbl">{c.tabs[id].label}</span>
+          <span class="pw__prog" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="pw__body">
+    {ids.map((id, i) => (
+      <div class="pw__panel" role="tabpanel" id={`pw-panel-${id}`} aria-labelledby={`pw-tab-${id}`} data-panel={id} hidden={i !== 0}>
+        <img src={src(id)} alt={c.tabs[id].alt} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pw]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const show = (i: number) => {
+      tabs.forEach((t, n) => {
+        t.setAttribute('aria-selected', String(n === i));
+        // restart the fill on the tab that opens
+        const bar = t.querySelector<HTMLElement>('.pw__prog')!;
+        bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      });
+      for (const p of root.querySelectorAll<HTMLElement>('[data-panel]')) p.hidden = p.dataset.panel !== tabs[i].dataset.tab;
+    };
+    // The fill's own end moves the window on, so pausing the fill (hover, hidden tab) pauses the cycle.
+    tabs.forEach((t, i) => {
+      t.querySelector('.pw__prog')!.addEventListener('animationend', () => { if (root.classList.contains('is-auto')) show((i + 1) % tabs.length); });
+      t.addEventListener('click', () => show(i));
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.remove('is-auto');
+  }
+</script>
+
+<style>
+  .pw{ background:var(--hs-card,#fff); border:1px solid var(--sec-paper-bd); border-radius:14px; overflow:hidden;
+       box-shadow:0 40px 80px -40px rgba(25,35,65,.45), 0 2px 6px rgba(25,35,65,.06) }
+  .pw__chrome{ display:flex; align-items:flex-end; gap:18px; padding:10px 14px 0; background:var(--sec-paper); border-bottom:1px solid var(--sec-paper-bd) }
+  .pw__dots{ display:flex; gap:6px; padding-bottom:16px }
+  .pw__dots i{ width:11px; height:11px; border-radius:50%; background:var(--hs-border-strong) }
+  .pw__tabs{ display:flex; gap:2px; overflow-x:auto; scrollbar-width:none }
+  .pw__tab{ position:relative; display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; border-bottom:none; background:none; overflow:hidden;
+            padding:10px 16px 12px; border-radius:9px 9px 0 0; font:500 14px/1 var(--font-body); color:var(--hs-muted-foreground); cursor:pointer; white-space:nowrap }
+  .pw__tab svg{ width:15px; height:15px }
+  /* Phones: the tabs keep their size and scroll; only the open tab shows its name. */
+  .pw__tab{ flex:none }
+  @media (max-width:640px){
+    .pw__chrome{ gap:10px; padding:8px 8px 0 }
+    .pw__dots{ display:none }
+    .pw__tab{ padding:10px 12px 12px }
+    .pw__tab:not([aria-selected="true"]) .pw__lbl{ display:none }
+  }
+  .pw__tab[aria-selected="true"]{ background:var(--hs-card,#fff); color:var(--hs-foreground); border-color:var(--sec-paper-bd); margin-bottom:-1px }
+  .pw__tab[aria-selected="true"] svg{ color:var(--hl-ink) }
+  /* the line that fills while the tab is open */
+  .pw__prog{ position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--hl); transform:scaleX(0); transform-origin:left; }
+  .pw.is-auto .pw__tab[aria-selected="true"] .pw__prog{ animation:pw-fill 4s linear forwards }
+  .pw.is-auto:hover .pw__tab[aria-selected="true"] .pw__prog{ animation-play-state:paused }
+  .pw:not(.is-auto) .pw__tab[aria-selected="true"] .pw__prog{ transform:scaleX(1) }
+  @keyframes pw-fill{ to{ transform:scaleX(1) } }
+  .pw__body{ position:relative; aspect-ratio:1440 / 900; background:var(--sec-paper) }
+  .pw__panel{ position:absolute; inset:0 }
+  .pw__panel[hidden]{ display:none }
+  .pw__panel img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top left }
+</style>

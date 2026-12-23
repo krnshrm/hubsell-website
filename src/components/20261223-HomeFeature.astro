@@ -1,0 +1,56 @@
+---
+// One story section of the homepage (HUB-1003): copy on one side, a canvas of app pieces on the
+// other, and a customer quote under a hairline.
+import AppStage, { type Piece } from './20261223-AppStage.astro';
+import { getHome } from '../data/home-i18n';
+import { asLocale, localizedHref } from '../i18n/utils';
+interface Props {
+  id: string; tone: 'paper' | 'sand' | 'navy'; flip?: boolean;
+  copy: { eyebrow: string; titlePre: string; titleAccent: string; titlePost: string; sub: string; points: string[]; note?: string; link?: string; alts: string[] };
+  href?: string; quote?: string; pieces: Piece[]; stageHeight?: number;
+}
+const L = asLocale(Astro.currentLocale);
+const p = Astro.props;
+const c = p.copy;
+const q = p.quote ? getHome(L).testimonials.find((t) => t.slug === p.quote) : undefined;
+---
+<section class={`sec sec--${p.tone} ft`} aria-labelledby={`${p.id}-title`}>
+  <div class:list={['wrap', 'ft__grid', p.flip && 'is-flip']}>
+    <div class="ft__copy">
+      <p class="eyebrow ft__eyebrow">{c.eyebrow}</p>
+      <h2 id={`${p.id}-title`} class="heading_primary ft__title">{c.titlePre}<span class="accent">{c.titleAccent}</span>{c.titlePost}</h2>
+      <p class="subheading ft__sub">{c.sub}</p>
+      <ul class="ft__points">{c.points.map((x) => <li>{x}</li>)}</ul>
+      {c.note && <p class="ft__note">{c.note}</p>}
+      {c.link && p.href && <a class="ft__link" href={localizedHref(L, p.href)}>{c.link} <span aria-hidden="true">›</span></a>}
+      {q && (
+        <figure class="ft__quote">
+          <blockquote>“{q.quote}”</blockquote>
+          <figcaption><img src={q.image} alt="" width="24" height="24" loading="lazy" /> {q.name} <span>· {q.title}, {q.company}</span></figcaption>
+        </figure>
+      )}
+    </div>
+    <AppStage pieces={p.pieces} label={c.alts.join('; ')} height={p.stageHeight} side={p.flip ? 'left' : 'right'} dark={p.tone === 'navy'} />
+  </div>
+</section>
+
+<style>
+  .ft__title{ margin-top:10px }
+  .ft__sub{ margin-top:14px }
+  .ft__grid{ display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:center }
+  .ft__grid.is-flip{ grid-template-columns:minmax(0,1fr) minmax(0,400px) }
+  .ft__grid.is-flip .ft__copy{ order:2 }
+  .ft__eyebrow{ margin:0 }
+  .ft__points{ list-style:none; margin:22px 0 0; padding:0; display:grid; gap:10px; font-size:15px; line-height:1.5 }
+  .ft__points li{ display:flex; gap:10px }
+  .ft__points li::before{ content:""; flex:none; width:6px; height:6px; margin-top:9px; border-radius:50%; background:var(--hl) }
+  .ft__note{ margin:14px 0 0; font-size:13px; opacity:.7 }
+  .ft__link{ display:inline-flex; gap:6px; margin-top:22px; font-weight:600; color:var(--hl-ink); text-decoration:none }
+  .sec--navy .ft__link{ color:var(--hl) }
+  .ft__quote{ margin:30px 0 0; padding-top:22px; border-top:1px solid var(--sec-bd) }
+  .ft__quote blockquote{ margin:0; padding-left:14px; border-left:2px solid var(--hl); font-size:15px; line-height:1.55 }
+  .ft__quote figcaption{ display:flex; align-items:center; gap:8px; margin-top:12px; padding-left:14px; font-size:13px; font-weight:600 }
+  .ft__quote figcaption span{ font-weight:400; opacity:.7 }
+  .ft__quote img{ width:24px; height:24px; border-radius:50%; object-fit:cover }
+  @media (max-width:900px){ .ft__grid, .ft__grid.is-flip{ grid-template-columns:1fr } .ft__grid.is-flip .ft__copy{ order:0 } }
+</style>

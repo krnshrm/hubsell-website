@@ -1,0 +1,44 @@
+---
+// A dotted canvas with pieces of the app laid over each other at full size (HUB-1003). x counts
+// from the side next to the copy; the canvas runs off the edge of the screen and fades there.
+// Cut-out pieces (single components with a transparent background) get a soft shadow; crops
+// of a screen get a frame. Widths come from the rendered image of each language
+// (20261223-home-shots.json), because translated screens are wider or narrower.
+import SHOTS from '../data/20261223-home-shots.json';
+import { asLocale } from '../i18n/utils';
+export interface Piece { name: string; x: number; y: number; z?: number; cut?: boolean; dim?: boolean }
+interface Props { pieces: Piece[]; label: string; height?: number; side?: 'right' | 'left'; dark?: boolean }
+const L = asLocale(Astro.currentLocale);
+const { pieces, label, height = 560, side = 'right', dark = false } = Astro.props;
+const size = (name: string) => (SHOTS as Record<string, Record<string, { w: number; h: number }>>)[L]?.[name] ?? (SHOTS as any).en[name];
+---
+<div class:list={['st', `st--${side}`, dark && 'st--dark']} style={`height:${height}px`} role="img" aria-label={label}>
+  {pieces.map((p) => {
+    const { w, h } = size(p.name);
+    return <img class:list={[p.cut ? 'is-cut' : 'is-crop', p.dim && 'is-dim']} src={`/20261223-home/${L}/${p.name}.webp`} alt="" width={w} height={h} style={`--x:${p.x}px;top:${p.y}px;width:${w}px;z-index:${p.z ?? 1}`} loading="lazy" decoding="async" />;
+  })}
+</div>
+
+<style>
+  .st{ position:relative; overflow:hidden; border-radius:20px 0 0 20px;
+       background-color:var(--sec-paper);
+       background-image:radial-gradient(color-mix(in srgb, var(--hs-border-strong) 80%, transparent) 1.2px, transparent 1.2px); background-size:18px 18px;
+       margin-right:min(0px, calc((1100px - 100vw) / 2)); }
+  .st--left{ border-radius:0 20px 20px 0; margin-right:0; margin-left:min(0px, calc((1100px - 100vw) / 2)) }
+  .st--right{ -webkit-mask-image:linear-gradient(90deg,#000 78%,transparent); mask-image:linear-gradient(90deg,#000 78%,transparent); }
+  .st--left{ -webkit-mask-image:linear-gradient(270deg,#000 78%,transparent); mask-image:linear-gradient(270deg,#000 78%,transparent) }
+  .st img{ position:absolute; display:block; height:auto; max-width:none }
+  .st--right img{ left:var(--x) }
+  .st--left img{ right:var(--x) }
+  .st .is-cut{ filter:drop-shadow(0 18px 28px rgba(25,35,65,.16)) drop-shadow(0 2px 4px rgba(25,35,65,.06)) }
+  .st .is-crop{ border-radius:12px; border:1px solid var(--sec-paper-bd); background:#fff; box-shadow:0 24px 48px -24px rgba(25,35,65,.35), 0 2px 4px rgba(25,35,65,.06) }
+  .st .is-dim{ opacity:.55 }
+  .st--dark{ background-color:color-mix(in srgb, var(--hs-white) 6%, transparent);
+             background-image:radial-gradient(color-mix(in srgb, var(--hs-white) 18%, transparent) 1.2px, transparent 1.2px) }
+  .st--dark .is-cut{ filter:drop-shadow(0 24px 40px rgba(0,0,0,.45)) }
+  /* Narrow screens: the canvas is drawn smaller and every piece is placed from the left, so
+     the start of each piece stays in view and the rest fades out at the right edge. */
+  @media (max-width:900px){ .st--left img{ right:auto; left:var(--x) } }
+  @media (max-width:640px){ .st{ zoom:.6 } }
+  @media (max-width:900px){ .st, .st--left{ margin:0; border-radius:16px; -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent); mask-image:linear-gradient(180deg,#000 80%,transparent) } }
+</style>

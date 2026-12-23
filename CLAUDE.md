@@ -436,14 +436,25 @@ Do not edit the copy; change the style guide and copy the file over again.
   and in the homepage hero, which shows the two buttons only). The nav button is Book a demo.
   Nothing on the site links to the app's sign-up.
 - Connect Claude (2026-12-11): `20261211-1500-ConnectClaude.astro` is the section "Run hubsell
-  from Claude" on the homepage (after the comparison), `/integrations` and every platform
-  page. Its button "Connect Claude" opens the guide (`CONNECT_AI_URL` in `src/data/site.ts`),
+  from Claude" on `/integrations` and every platform page (on the homepage the AI chat
+  section replaced it on 2026-12-23, see "Homepage" below). Its button "Connect Claude" opens the guide (`CONNECT_AI_URL` in `src/data/site.ts`),
   with Request a trial as the outline button; `track.ts` counts it as `cta_click` with
   `cta_location` "connect-claude". Claude is named first, the other assistants in the line
   below (owner decision 2026-12-11). The homepage hero carries the same link as a pill above
-  the headline (`.hs__ai` in `HeroScene.astro`), worded for any assistant: "Connect your AI assistant"
+  the headline (`.mh__ai` in `20261223-HomeHero.astro`), worded for any assistant: "Connect your AI assistant"
   (owner 2026-12-12). Copy for all six languages:
   `src/data/20261211-1500-connect-claude.ts`; its claims repeat the guide and `/integrations`.
+- Homepage (2026-12-23, HUB-1003): `20261223-HomeBody.astro` holds the sections for all six
+  languages, copy in `src/data/20261223-home-signals.ts`. Under the hero a browser window
+  shows the app's own screens in seven tabs (Detect, Enrich, Organise, Target, Convert,
+  Iterate, Log): 4 seconds each with a fill line, hover pauses, a click opens a tab and the
+  timer carries on. Then Signals, Accounts and Outreach sections with full-size pieces of the
+  app, and the AI chat section. The screens are images per language in
+  `public/20261223-home/<locale>/` with their sizes in `src/data/20261223-home-shots.json`;
+  they are rendered from hubsell-client components with sample data by
+  `plans/mockups/render/website-visuals/` in the workspace skills repo (`build.mjs`, then
+  `fragments.py`). Render them again when the app's screens change. Name nothing on the
+  homepage that has not shipped.
 - Accent text (`--accent-on`): `--hl-ink` on light sections, `--hl` on navy sections.
 - Status: success `#289B9B`, warning `#FEC65D`, error `#E86250`, with `-muted`
   fills and `-strong` text from the tokens file.
