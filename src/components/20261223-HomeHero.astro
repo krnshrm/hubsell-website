@@ -1,0 +1,80 @@
+---
+// Homepage hero (HUB-1003, positioning brief of 2026-12-20): the headline Karan chose, the two
+// buttons (no "See pricing" link in this hero), the customer results, and the "Connect your
+// AI assistant" pill above it (owner 2026-12-12). Under it the product window with the app's
+// own screens and a strip of the four things hubsell does. Replaces HeroScene on the homepage.
+import CtaGroup from './CtaGroup.astro';
+import AvatarStack from './AvatarStack.astro';
+import ProductWindow from './20261223-ProductWindow.astro';
+import { getHome } from '../data/home-i18n';
+import { getHomeSignals } from '../data/20261223-home-signals';
+import { getConnectClaude } from '../data/20261211-1500-connect-claude';
+import { CONNECT_AI_URL } from '../data/site';
+import { asLocale } from '../i18n/utils';
+const L = asLocale(Astro.currentLocale);
+const { s } = getHome(L);
+const c = getHomeSignals(L);
+const cc = getConnectClaude(L);
+const STRIP_ICONS = [
+  '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+  '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  '<rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v4a2 2 0 0 0 2 2h9v2"/>',
+  '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+];
+---
+<section class="mh" aria-labelledby="mh-title">
+  <div class="wrap mh__copy">
+    <a class="mh__ai" href={CONNECT_AI_URL} data-cta-location="hero-ai">
+      <span class="mh__ai-badge">{cc.badge}</span>
+      <span>{cc.hero.text}</span>
+      <span class="mh__ai-go">{cc.hero.cta} <span aria-hidden="true">→</span></span>
+    </a>
+    <h1 id="mh-title" class="heading_hero mh__title"><span class="eyebrow mh__kw">{c.hero.eyebrow}</span>{c.hero.titlePre}<span class="accent">{c.hero.titleAccent}</span>{c.hero.titlePost}</h1>
+    <div class="mh__side">
+      <p class="mh__sub">{c.hero.sub}</p>
+      <div class="mh__cta"><CtaGroup location="hero" link={false} /></div>
+      <div class="mh__proof">
+        <AvatarStack size={32} />
+        <ul>{s.hero.stats.map((st) => <li><b>{st.value}</b> {st.label} <i>{st.company}</i></li>)}</ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mh__wide">
+    <ProductWindow />
+    <ul class="mh__strip">
+      {c.strip.map((f, i) => (
+        <li>
+          <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={STRIP_ICONS[i]} />{f.t}</b>
+          <span>{f.d}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .mh{ background:var(--sec-paper); color:var(--hs-foreground); padding:clamp(40px,6vw,76px) 0 clamp(56px,7vw,96px) }
+  .mh__copy{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(24px,4vw,64px); align-items:start }
+  .mh__ai{ grid-column:1 / -1; justify-self:start; display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:6px 16px 6px 6px; border:1px solid var(--sec-paper-bd); border-radius:999px; background:var(--sec-paper-card); color:inherit; text-decoration:none; font-size:14px }
+  .mh__ai-badge{ background:var(--hl-soft); color:var(--hs-navy); border-radius:999px; padding:4px 10px; font-weight:600; font-size:12px }
+  .mh__ai-go{ font-weight:600 }
+  .mh__kw{ display:block; margin-bottom:14px }
+  .mh__title .accent{ color:var(--hl-ink) }
+  .mh__sub{ font-size:18px; line-height:1.55; color:var(--hs-muted-foreground); margin:0 0 24px }
+  .mh__proof{ display:flex; gap:14px; align-items:center; margin-top:24px; font-size:13px; color:var(--hs-muted-foreground) }
+  .mh__proof ul{ list-style:none; margin:0; padding:0 }
+  .mh__proof b{ color:var(--hs-foreground) }
+  .mh__wide{ max-width:1240px; margin:clamp(40px,5vw,64px) auto 0; padding:0 20px }
+  .mh__strip{ list-style:none; margin:28px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .mh__strip li{ padding:4px 24px 0; display:flex; flex-direction:column; gap:8px; font-size:14px; line-height:1.5; color:var(--hs-muted-foreground) }
+  .mh__strip li:first-child{ padding-left:0 }
+  .mh__strip li + li{ border-left:1px solid var(--sec-paper-bd) }
+  .mh__strip b{ display:flex; align-items:center; gap:8px; font:600 15px/1.3 var(--font-head); color:var(--hs-foreground) }
+  .mh__strip svg{ width:16px; height:16px; color:var(--hl-ink); flex:none }
+  @media (max-width:900px){
+    .mh__copy{ grid-template-columns:1fr }
+    .mh__strip{ grid-template-columns:1fr 1fr; row-gap:24px }
+    .mh__strip li:nth-child(3){ padding-left:0; border-left:none }
+  }
+</style>
