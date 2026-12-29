@@ -222,7 +222,7 @@ hubsell reserve the right to use or disclose your Personal Information if requir
 
 ### 4.14 Data retention
 
-After hubsell account cancellation all the data within this account are due to be deleted in 60 days period time.
+After hubsell account cancellation all the data within this account are due to be deleted in 30 days period time.
 
 At the same time personal data of customers could be retained longer as it needed for providing legal and financial trace of past operations up to the time required by European law.
 
