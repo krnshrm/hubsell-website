@@ -6,7 +6,7 @@
 // feature that has not shipped (brief, 2026-12-20): no command line, no AI or data steps.
 import type { Locale } from '../i18n/ui';
 
-export type TabId = 'detect' | 'enrich' | 'organise' | 'target' | 'convert' | 'iterate' | 'log';
+export type TabId = 'define' | 'detect' | 'enrich' | 'organise' | 'target' | 'convert' | 'iterate' | 'log';
 
 interface FeatureCopy {
   eyebrow: string; titlePre: string; titleAccent: string; titlePost: string; sub: string;
@@ -43,6 +43,7 @@ const en: HomeSignals = {
   },
   windowLabel: 'The hubsell loop',
   tabs: {
+    define: { label: 'Define', alt: 'Playbooks in hubsell: one per persona and market, with the story to tell and the proof to use' },
     detect: { label: 'Detect', alt: 'Signals in hubsell: people who engaged with posts on your topics, scored against your target profile' },
     enrich: { label: 'Enrich', alt: 'A contact with a verified work email and company data' },
     organise: { label: 'Organise', alt: 'A company page with the organogram' },
@@ -111,6 +112,7 @@ const de: HomeSignals = {
   },
   windowLabel: 'Der hubsell-Kreislauf',
   tabs: {
+    define: { label: 'Definieren', alt: 'Playbooks in hubsell: eines pro Persona und Markt, mit der Story und den Belegen dazu' },
     detect: { label: 'Erkennen', alt: 'Signale in hubsell: Personen, die mit Beiträgen zu Ihren Themen interagiert haben, bewertet nach Ihrer Zielgruppe' },
     enrich: { label: 'Anreichern', alt: 'Ein Kontakt mit geprüfter geschäftlicher E-Mail-Adresse und Unternehmensdaten' },
     organise: { label: 'Ordnen', alt: 'Eine Unternehmensseite mit dem Organigramm' },
@@ -179,6 +181,7 @@ const nl: HomeSignals = {
   },
   windowLabel: 'De hubsell-cyclus',
   tabs: {
+    define: { label: 'Bepalen', alt: 'Playbooks in hubsell: één per persona en markt, met het verhaal en het bewijs erbij' },
     detect: { label: 'Opsporen', alt: 'Signalen in hubsell: mensen die reageerden op posts over jouw onderwerpen, beoordeeld tegen je doelgroep' },
     enrich: { label: 'Verrijken', alt: 'Een contact met een gecontroleerd zakelijk e-mailadres en bedrijfsgegevens' },
     organise: { label: 'Ordenen', alt: 'Een bedrijfspagina met het organogram' },
@@ -247,6 +250,7 @@ const fr: HomeSignals = {
   },
   windowLabel: 'Le cycle hubsell',
   tabs: {
+    define: { label: 'Définir', alt: 'Les playbooks dans hubsell : un par persona et par marché, avec le discours à tenir et les preuves à l’appui' },
     detect: { label: 'Repérer', alt: 'Les signaux dans hubsell : les personnes qui ont réagi aux publications sur vos sujets, évaluées selon votre cible' },
     enrich: { label: 'Enrichir', alt: 'Un contact avec une adresse e-mail professionnelle vérifiée et les données de son entreprise' },
     organise: { label: 'Organiser', alt: 'Une page entreprise avec l’organigramme' },
@@ -315,6 +319,7 @@ const es: HomeSignals = {
   },
   windowLabel: 'El ciclo de hubsell',
   tabs: {
+    define: { label: 'Definir', alt: 'Playbooks en hubsell: uno por persona y mercado, con el mensaje y las pruebas que lo respaldan' },
     detect: { label: 'Detectar', alt: 'Señales en hubsell: personas que interactuaron con publicaciones sobre tus temas, valoradas según tu público objetivo' },
     enrich: { label: 'Enriquecer', alt: 'Un contacto con un email de trabajo verificado y los datos de su empresa' },
     organise: { label: 'Organizar', alt: 'Una página de empresa con el organigrama' },
@@ -383,6 +388,7 @@ const pt: HomeSignals = {
   },
   windowLabel: 'O ciclo da hubsell',
   tabs: {
+    define: { label: 'Definir', alt: 'Playbooks na hubsell: um por persona e mercado, com a história a contar e as provas que a sustentam' },
     detect: { label: 'Detectar', alt: 'Sinais na hubsell: pessoas que interagiram com publicações sobre seus temas, avaliadas pelo seu público-alvo' },
     enrich: { label: 'Enriquecer', alt: 'Um contato com e-mail corporativo verificado e dados da empresa' },
     organise: { label: 'Organizar', alt: 'Uma página de empresa com o organograma' },

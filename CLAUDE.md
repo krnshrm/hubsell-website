@@ -446,8 +446,8 @@ Do not edit the copy; change the style guide and copy the file over again.
   `src/data/20261211-1500-connect-claude.ts`; its claims repeat the guide and `/integrations`.
 - Homepage (2026-12-23, HUB-1003): `20261223-HomeBody.astro` holds the sections for all six
   languages, copy in `src/data/20261223-home-signals.ts`. Under the hero a browser window
-  shows the app's own screens in seven tabs (Detect, Enrich, Organise, Target, Convert,
-  Iterate, Log): 4 seconds each with a fill line, hover pauses, a click opens a tab and the
+  shows the app's own screens in eight tabs (Define, Detect, Enrich, Organise, Target, Convert,
+  Iterate, Log; Define is the Playbooks page, added 2026-12-29): 4 seconds each with a fill line, hover pauses, a click opens a tab and the
   timer carries on. Then Signals, Accounts and Outreach sections with full-size pieces of the
   app, and the AI chat section. The screens are images per language in
   `public/20261223-home/<locale>/` with their sizes in `src/data/20261223-home-shots.json`;
