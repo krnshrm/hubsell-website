@@ -9,7 +9,7 @@ category is finished.
 |---|---|---|
 | `/platform` | Built (2026-10-15), in review | Overview, keyword "sales engagement platform". Hero uses the old homepage visual (HeroPipelineFlow). Six-tool compare, four stage rows with each page's hero slice, deliverability and signal-based personalization cards, why one platform, proof, closing, 10 FAQs. |
 | `/platform/live-data` | Done (2026-10-15) | Reference page for the pattern below. en, de, nl. |
-| `/platform/enrichment` | Done (2026-10-15) | Field by field, six enrichment steps with fractional pricing, catch-all verification. No waterfall: hubsell sources and orchestrates, only phones from partners. |
+| `/platform/enrichment` | Done (2026-10-15) | Field by field, five enrichment steps, catch-all verification. No waterfall: hubsell sources and orchestrates every field. Phone numbers came off the page on 2026-12-30 (not offered). |
 | `/platform/multichannel-outreach` | Done (2026-10-15) | Step by step (8 flow steps), safe LinkedIn automation. Facts confirmed by the owner. |
 | `/platform/crm-sync` | Built (2026-10-15), in review | One-way sync into the CRM today (two-way is planned, say so only in the FAQ). Contacts pushed by hand or by rule, field mapping, matching to existing records, suppression of CRM contacts. "Two-way" claims removed site-wide. |
 | `/platform/deliverability` | Built (2026-10-15), in review | Own Google or Microsoft mailboxes through their APIs; SPF, DKIM and DMARC set up by the hubsell team (a checker may come later); a daily cap per mailbox, no number published; sending windows; stop on reply or bounce; recent, relevant data as part of deliverability. |

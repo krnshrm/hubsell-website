@@ -110,7 +110,6 @@ export const PRICING_FEATURES: PricingFeatureCategory[] = [
       ]},
       { label: 'Data processing', children: [
         { label: 'Email validation (incl. on catch-all domains)', t: [y, y, y] },
-        { label: 'Phone number sourcing', t: [n, y, y] },
         { label: 'Custom data sourcing', t: [n, n, y] },
         { label: 'Custom signals built for your team', t: [n, n, n, y] },
         { label: 'Unlimited credits (fair use)', t: [n, n, n, y] },

@@ -28,7 +28,7 @@ export const platformEs: PlatformData = {
         [
           "Enriquecimiento",
           "Una segunda herramienta, un CSV que entra y otro que sale",
-          "Emails y teléfonos verificados añadidos en el mismo lugar",
+          "Emails profesionales verificados añadidos en el mismo lugar",
         ],
         [
           "Prospección por email",
@@ -98,11 +98,11 @@ export const platformEs: PlatformData = {
       },
       {
         eyebrow: "Enriquecimiento de datos de contacto",
-        title: "Emails y números de teléfono verificados",
+        title: "Emails profesionales verificados, en tiempo real",
         slice: "enrichment",
         href: "/platform/enrichment",
         linkLabel: "Descubre el enriquecimiento",
-        body: "El 95 % de los emails profesionales son correctos, dominios catch-all incluidos, y cada registro pasa un control de calidad antes de llegar a la prospección. Los números de teléfono son opcionales y proceden de socios elegidos por su calidad.",
+        body: "El 95 % de los emails profesionales son correctos, dominios catch-all incluidos, y cada registro pasa un control de calidad antes de llegar a la prospección.",
       },
       {
         eyebrow: "Prospección multicanal",
@@ -169,7 +169,7 @@ export const platformEs: PlatformData = {
       },
       {
         question: "¿Incluye hubsell datos de contacto B2B?",
-        answer: "<p>Sí. hubsell obtiene los contactos en tiempo real para cada búsqueda, de LinkedIn y de webs de empresas, y enriquece los que encajan con tu ICP con un email profesional verificado y, si lo quieres, un número de teléfono. No hay ninguna base de datos estática a la que comprar acceso. Consulta los <a class=\"link\" href=\"/es/platform/live-data/\">datos en tiempo real</a>.</p>",
+        answer: "<p>Sí. hubsell obtiene los contactos en tiempo real para cada búsqueda, de LinkedIn y de webs de empresas, y enriquece los que encajan con tu ICP con un email profesional verificado. No hay ninguna base de datos estática a la que comprar acceso. Consulta los <a class=\"link\" href=\"/es/platform/live-data/\">datos en tiempo real</a>.</p>",
       },
       {
         question: "¿Qué canales admite hubsell?",
@@ -336,7 +336,7 @@ export const platformEs: PlatformData = {
         },
         {
           question: "¿De dónde proceden los datos B2B de hubsell?",
-          answer: "<p>hubsell obtiene datos en tiempo real de LinkedIn y de webs de empresas, y genera datos por sí mismo, por ejemplo creando y validando direcciones de email profesionales. Los números de teléfono proceden de socios elegidos por su precisión y calidad, no por su precio.</p>",
+          answer: "<p>hubsell obtiene datos en tiempo real de LinkedIn y de webs de empresas, y genera datos por sí mismo, por ejemplo creando y validando direcciones de email profesionales.</p>",
         },
         {
           question: "¿Cumplen el RGPD los datos B2B de hubsell?",
@@ -360,7 +360,7 @@ export const platformEs: PlatformData = {
         },
         {
           question: "¿Cómo cobra hubsell los datos? ¿Pago por contactos que no puedo usar?",
-          answer: "<p>Pagas por resultados de procesamiento, paso a paso: obtención y, después, enriquecimiento, direcciones de email validadas y números de teléfono. Como cada paso se cobra por separado, puedes revisar primero los contactos obtenidos y excluir los que no son relevantes, de modo que solo pagas por enriquecer los contactos que conservas. <a class=\"link\" href=\"/es/pricing/\">Consulta los precios</a>.</p>",
+          answer: "<p>Pagas por resultados de procesamiento, paso a paso: obtención y, después, enriquecimiento y direcciones de email validadas. Como cada paso se cobra por separado, puedes revisar primero los contactos obtenidos y excluir los que no son relevantes, de modo que solo pagas por enriquecer los contactos que conservas. <a class=\"link\" href=\"/es/pricing/\">Consulta los precios</a>.</p>",
         },
         {
           question: "¿Cómo se compara hubsell con ZoomInfo, Apollo o Cognism en datos B2B?",
@@ -1497,8 +1497,8 @@ export const platformEs: PlatformData = {
     },
     {
       path: "/platform/enrichment",
-      title: "Enriquecimiento de contactos: emails y teléfonos | hubsell",
-      metaDescription: "hubsell enriquece contactos en tiempo real: emails profesionales con un 95 % de precisión, catch-all incluido, y teléfonos de socios de calidad. Solo pagas cada paso que funciona.",
+      title: "Enriquecimiento de contactos: emails verificados en tiempo real | hubsell",
+      metaDescription: "Enriquecimiento en tiempo real: emails profesionales con un 95 % de precisión, catch-all incluido, registros depurados con IA. Solo pagas lo que funciona.",
       heroSlice: "enrichment",
       compare: {
         eyebrow: "Enriquecimiento de datos B2B",
@@ -1511,7 +1511,7 @@ export const platformEs: PlatformData = {
           [
             "De dónde vienen los datos",
             "La base de datos de un proveedor, rellenada una vez y revendida",
-            "Obtenidos y orquestados por hubsell el día en que enriqueces; solo los teléfonos vienen de socios",
+            "Obtenidos y orquestados por hubsell el día en que enriqueces",
           ],
           [
             "Precisión del email",
@@ -1537,7 +1537,7 @@ export const platformEs: PlatformData = {
       },
       heads: {
         signals: {
-          eyebrow: "Buscador de emails y teléfonos",
+          eyebrow: "Buscador de emails",
           pre: "Un registro, ",
           accent: "orquestado por hubsell",
           post: "",
@@ -1590,12 +1590,6 @@ export const platformEs: PlatformData = {
             start: "95 %, dominios catch-all incluidos",
           },
           {
-            id: "phone",
-            title: "Teléfonos directos y móviles",
-            body: "Los teléfonos directos y los números de móvil proceden de socios elegidos por su precisión y calidad, no por su precio. El enriquecimiento de teléfonos es opcional, así que solo lo añades para los contactos a los que piensas llamar.",
-            start: "De bases de datos de socios elegidos por su calidad",
-          },
-          {
             id: "profile",
             title: "URL de perfiles de LinkedIn",
             body: "En una lista importada, hubsell asocia cada contacto a su perfil de LinkedIn a partir de su nombre completo, el nombre de la empresa y el cargo. El perfil es lo que permite que un contacto entre en los pasos de LinkedIn de un Flow.",
@@ -1627,10 +1621,6 @@ export const platformEs: PlatformData = {
           {
             title: "Genera y valida el email",
             body: "Los emails profesionales se generan y validan con los métodos propios de hubsell, catch-all incluido.",
-          },
-          {
-            title: "Obtén el número de teléfono",
-            body: "Opcional: un teléfono directo o un móvil de un socio de calidad.",
           },
           {
             title: "Control de calidad",
@@ -1666,23 +1656,19 @@ export const platformEs: PlatformData = {
       faqs: [
         {
           question: "¿Qué es el enriquecimiento de datos de contacto?",
-          answer: "<p>El enriquecimiento de datos de contacto añade a un registro los datos que le faltan: un email profesional, un número de teléfono, un perfil de LinkedIn y el cargo y la empresa actuales. hubsell enriquece cada contacto en tiempo real, el día en que lo pides, y verifica el resultado antes de que llegue a tu prospección o a tu CRM.</p>",
+          answer: "<p>El enriquecimiento de datos de contacto añade a un registro los datos que le faltan: un email profesional, un perfil de LinkedIn y el cargo y la empresa actuales. hubsell enriquece cada contacto en tiempo real, el día en que lo pides, y verifica el resultado antes de que llegue a tu prospección o a tu CRM.</p>",
         },
         {
           question: "¿Qué necesito para enriquecer una lista con hubsell?",
-          answer: "<p>El nombre completo, el nombre de la empresa y el cargo de cada contacto. A partir de ahí, hubsell obtiene los datos de la persona en tiempo real, los depura y normaliza con IA, rellena los huecos, genera y valida el email profesional y, si lo quieres, añade un número de teléfono. Cada registro pasa un control de calidad antes de que lo uses.</p>",
+          answer: "<p>El nombre completo, el nombre de la empresa y el cargo de cada contacto. A partir de ahí, hubsell obtiene los datos de la persona en tiempo real, los depura y normaliza con IA, rellena los huecos y, después, genera y valida el email profesional. Cada registro pasa un control de calidad antes de que lo uses.</p>",
         },
         {
           question: "¿Qué precisión tiene el enriquecimiento de hubsell?",
-          answer: "<p>El 95 % de las direcciones de email profesionales son correctas, dominios catch-all incluidos. Los nombres, cargos, empresas y perfiles de LinkedIn tienen un 99 % de precisión. Los números de teléfono proceden de bases de datos de socios, así que hubsell no da una cifra de precisión única para ellos, pero esos socios se eligen por su precisión y calidad, no por su precio.</p>",
+          answer: "<p>El 95 % de las direcciones de email profesionales son correctas, dominios catch-all incluidos. Los nombres, cargos, empresas y perfiles de LinkedIn tienen un 99 % de precisión.</p>",
         },
         {
           question: "¿Puede hubsell verificar direcciones de email en dominios catch-all?",
           answer: "<p>Sí. Un dominio catch-all acepta correo para cualquier dirección, así que una comprobación estándar no puede distinguir un buzón real de uno equivocado. hubsell también verifica las direcciones en dominios catch-all, y forman parte de la cifra del 95 % de precisión.</p>",
-        },
-        {
-          question: "¿Encuentra hubsell números de móvil y teléfonos directos?",
-          answer: "<p>Sí, ambos. Los números de teléfono proceden de socios elegidos por su precisión y calidad, no por su precio. El enriquecimiento de teléfonos es opcional, así que solo lo añades para los contactos a los que piensas llamar.</p>",
         },
         {
           question: "¿Cómo cobra hubsell el enriquecimiento?",
@@ -1690,7 +1676,7 @@ export const platformEs: PlatformData = {
         },
         {
           question: "¿De dónde proceden los datos de enriquecimiento de hubsell?",
-          answer: "<p>hubsell obtiene y orquesta los datos por sí mismo, en tiempo real, de LinkedIn y de webs de empresas, y genera y valida las direcciones de email profesionales con sus propios métodos. No pasa tus contactos por bases de datos de otros proveedores. Solo los números de teléfono vienen de socios, elegidos por su precisión y calidad.</p>",
+          answer: "<p>hubsell obtiene y orquesta los datos por sí mismo, en tiempo real, de LinkedIn y de webs de empresas, y genera y valida las direcciones de email profesionales con sus propios métodos. No pasa tus contactos por bases de datos de otros proveedores.</p>",
         },
         {
           question: "¿En qué se diferencia el enriquecimiento en tiempo real del enriquecimiento con una base de datos B2B?",
@@ -1709,7 +1695,7 @@ export const platformEs: PlatformData = {
       h1Pre: "Enriquecimiento de datos de contacto, ",
       h1Accent: "verificado hoy",
       h1Post: "",
-      sub: "Un registro de contacto a medio rellenar frena la prospección. A partir del nombre completo, la empresa y el cargo, hubsell obtiene los datos de la persona en tiempo real, los depura con IA, rellena los huecos y añade un email profesional validado y, si lo quieres, un número de teléfono.",
+      sub: "Un registro de contacto a medio rellenar frena la prospección. A partir del nombre completo, la empresa y el cargo, hubsell obtiene los datos de la persona en tiempo real, los depura con IA, rellena los huecos y añade un email profesional validado.",
       demoCta: "Reserva una demo",
       row: {
         titlePre: "Un registro, ",
@@ -1717,7 +1703,6 @@ export const platformEs: PlatformData = {
         titlePost: "",
         points: [
           "hubsell obtiene y orquesta cada campo por sí mismo: perfil, cargo y empresa de LinkedIn y de webs de empresas, y emails profesionales generados y validados con sus propios métodos.",
-          "Solo los números de teléfono vienen de socios, elegidos por su precisión y calidad, no por su precio.",
           "Cada registro pasa un control de calidad antes de entregarse, así que es correcto el día en que lo usas.",
         ],
         embed: "10-enrichment",

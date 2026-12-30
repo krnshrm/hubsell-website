@@ -27,7 +27,7 @@ export const platformFr: PlatformData = {
         [
           "Enrichissement",
           "Un deuxième outil, un CSV en entrée et un CSV en sortie",
-          "E-mails et numéros vérifiés ajoutés au même endroit",
+          "E-mails professionnels vérifiés ajoutés au même endroit",
         ],
         [
           "Prospection par e-mail",
@@ -97,11 +97,11 @@ export const platformFr: PlatformData = {
       },
       {
         eyebrow: "Enrichissement des données de contact",
-        title: "E-mails et numéros de téléphone vérifiés",
+        title: "E-mails professionnels vérifiés, en temps réel",
         slice: "enrichment",
         href: "/platform/enrichment",
         linkLabel: "Découvrir l'enrichissement",
-        body: "95 % des e-mails professionnels sont exacts, domaines catch-all compris, et chaque fiche passe un contrôle qualité avant d'arriver dans votre prospection. Les numéros de téléphone sont en option et viennent de partenaires choisis pour leur qualité.",
+        body: "95 % des e-mails professionnels sont exacts, domaines catch-all compris, et chaque fiche passe un contrôle qualité avant d'arriver dans votre prospection.",
       },
       {
         eyebrow: "Prospection multicanale",
@@ -168,7 +168,7 @@ export const platformFr: PlatformData = {
       },
       {
         question: "hubsell inclut-il des données de contact B2B ?",
-        answer: "<p>Oui. hubsell source les contacts en temps réel pour chaque recherche, sur LinkedIn et les sites web des entreprises, et enrichit ceux qui correspondent à votre ICP avec un e-mail professionnel vérifié et, si vous le souhaitez, un numéro de téléphone. Il n'y a pas de base statique dont il faudrait acheter l'accès. Voir <a class=\"link\" href=\"/fr/platform/live-data/\">les données en temps réel</a>.</p>",
+        answer: "<p>Oui. hubsell source les contacts en temps réel pour chaque recherche, sur LinkedIn et les sites web des entreprises, et enrichit ceux qui correspondent à votre ICP avec un e-mail professionnel vérifié. Il n'y a pas de base statique dont il faudrait acheter l'accès. Voir <a class=\"link\" href=\"/fr/platform/live-data/\">les données en temps réel</a>.</p>",
       },
       {
         question: "Quels canaux hubsell prend-il en charge ?",
@@ -335,7 +335,7 @@ export const platformFr: PlatformData = {
         },
         {
           question: "D'où viennent les données B2B de hubsell ?",
-          answer: "<p>hubsell source les données en temps réel sur LinkedIn et les sites web des entreprises, et crée lui-même des données, par exemple en générant et en validant des adresses e-mail professionnelles. Les numéros de téléphone viennent de partenaires choisis pour leur exactitude et leur qualité, pas pour leur prix.</p>",
+          answer: "<p>hubsell source les données en temps réel sur LinkedIn et les sites web des entreprises, et crée lui-même des données, par exemple en générant et en validant des adresses e-mail professionnelles.</p>",
         },
         {
           question: "Les données B2B de hubsell sont-elles conformes au RGPD ?",
@@ -359,7 +359,7 @@ export const platformFr: PlatformData = {
         },
         {
           question: "Comment hubsell facture-t-il les données, et dois-je payer pour des contacts inutilisables ?",
-          answer: "<p>Vous payez des résultats de traitement, étape par étape : le sourcing, puis l'enrichissement, les adresses e-mail validées et les numéros de téléphone. Comme chaque étape est facturée séparément, vous pouvez d'abord examiner les contacts sourcés et exclure ceux qui ne sont pas pertinents : vous ne payez l'enrichissement que pour les contacts que vous gardez. <a class=\"link\" href=\"/fr/pricing/\">Découvrez les tarifs</a>.</p>",
+          answer: "<p>Vous payez des résultats de traitement, étape par étape : le sourcing, puis l'enrichissement et les adresses e-mail validées. Comme chaque étape est facturée séparément, vous pouvez d'abord examiner les contacts sourcés et exclure ceux qui ne sont pas pertinents : vous ne payez l'enrichissement que pour les contacts que vous gardez. <a class=\"link\" href=\"/fr/pricing/\">Découvrez les tarifs</a>.</p>",
         },
         {
           question: "Comment hubsell se compare-t-il à ZoomInfo, Apollo ou Cognism pour les données B2B ?",
@@ -1496,8 +1496,8 @@ export const platformFr: PlatformData = {
     },
     {
       path: "/platform/enrichment",
-      title: "Enrichissement de contacts : e-mails et numéros vérifiés | hubsell",
-      metaDescription: "Enrichissement en temps réel : e-mails professionnels exacts à 95 %, catch-all compris, numéros de partenaires de qualité. Seules les étapes réussies sont payées.",
+      title: "Enrichissement de contacts : e-mails vérifiés en temps réel | hubsell",
+      metaDescription: "Enrichissement en temps réel : e-mails professionnels exacts à 95 %, catch-all compris, fiches nettoyées avec l'IA. Seules les étapes réussies sont payées.",
       heroSlice: "enrichment",
       compare: {
         eyebrow: "Enrichissement de données B2B",
@@ -1510,7 +1510,7 @@ export const platformFr: PlatformData = {
           [
             "Origine des données",
             "La base d'un fournisseur, remplie une fois et revendue",
-            "Sourcées et orchestrées par hubsell le jour de l'enrichissement ; seuls les numéros de téléphone viennent de partenaires",
+            "Sourcées et orchestrées par hubsell le jour de l'enrichissement",
           ],
           [
             "Exactitude des e-mails",
@@ -1536,7 +1536,7 @@ export const platformFr: PlatformData = {
       },
       heads: {
         signals: {
-          eyebrow: "Recherche d'e-mails et de numéros",
+          eyebrow: "Recherche d'e-mails",
           pre: "Une fiche, ",
           accent: "orchestrée par hubsell",
           post: "",
@@ -1589,12 +1589,6 @@ export const platformFr: PlatformData = {
             start: "95 %, domaines catch-all compris",
           },
           {
-            id: "phone",
-            title: "Lignes directes et numéros mobiles",
-            body: "Les lignes directes et les numéros mobiles viennent de partenaires choisis pour leur exactitude et leur qualité, pas pour leur prix. L'enrichissement téléphonique est optionnel : vous ne l'ajoutez que pour les contacts que vous prévoyez d'appeler.",
-            start: "Des bases partenaires choisies pour leur qualité",
-          },
-          {
             id: "profile",
             title: "URL de profils LinkedIn",
             body: "Pour une liste importée, hubsell associe chaque contact à son profil LinkedIn à partir de son nom complet, du nom de son entreprise et de son poste. C'est le profil qui permet à un contact d'entrer dans les étapes LinkedIn d'un Flow.",
@@ -1626,10 +1620,6 @@ export const platformFr: PlatformData = {
           {
             title: "Générer et valider l'e-mail",
             body: "Les e-mails professionnels sont générés et validés avec les méthodes propres à hubsell, catch-all compris.",
-          },
-          {
-            title: "Sourcer le numéro de téléphone",
-            body: "En option : une ligne directe ou un numéro mobile fourni par un partenaire de qualité.",
           },
           {
             title: "Contrôle qualité",
@@ -1665,23 +1655,19 @@ export const platformFr: PlatformData = {
       faqs: [
         {
           question: "Qu'est-ce que l'enrichissement des données de contact ?",
-          answer: "<p>L'enrichissement des données de contact ajoute les informations manquantes à une fiche : un e-mail professionnel, un numéro de téléphone, un profil LinkedIn, ainsi qu'un poste et une entreprise à jour. hubsell enrichit chaque contact en temps réel, le jour de votre demande, et vérifie le résultat avant qu'il n'arrive dans votre prospection ou votre CRM.</p>",
+          answer: "<p>L'enrichissement des données de contact ajoute les informations manquantes à une fiche : un e-mail professionnel, un profil LinkedIn, ainsi qu'un poste et une entreprise à jour. hubsell enrichit chaque contact en temps réel, le jour de votre demande, et vérifie le résultat avant qu'il n'arrive dans votre prospection ou votre CRM.</p>",
         },
         {
           question: "De quoi ai-je besoin pour enrichir une liste avec hubsell ?",
-          answer: "<p>Du nom complet, du nom de l'entreprise et du poste de chaque contact. À partir de là, hubsell source les données de la personne en temps réel, les nettoie et les normalise avec l'IA, comble les trous, génère et valide l'e-mail professionnel et, si vous le souhaitez, ajoute un numéro de téléphone. Chaque fiche passe un contrôle qualité avant que vous ne l'utilisiez.</p>",
+          answer: "<p>Du nom complet, du nom de l'entreprise et du poste de chaque contact. À partir de là, hubsell source les données de la personne en temps réel, les nettoie et les normalise avec l'IA, comble les trous, puis génère et valide l'e-mail professionnel. Chaque fiche passe un contrôle qualité avant que vous ne l'utilisiez.</p>",
         },
         {
           question: "Quelle est l'exactitude de l'enrichissement hubsell ?",
-          answer: "<p>95 % des adresses e-mail professionnelles sont exactes, domaines catch-all compris. Les noms, postes, entreprises et profils LinkedIn sont exacts à 99 %. Les numéros de téléphone viennent de bases partenaires : hubsell ne donne donc pas de chiffre d'exactitude unique pour eux, mais ces partenaires sont choisis pour leur exactitude et leur qualité, pas pour leur prix.</p>",
+          answer: "<p>95 % des adresses e-mail professionnelles sont exactes, domaines catch-all compris. Les noms, postes, entreprises et profils LinkedIn sont exacts à 99 %.</p>",
         },
         {
           question: "hubsell peut-il vérifier les adresses e-mail sur des domaines catch-all ?",
           answer: "<p>Oui. Un domaine catch-all accepte les e-mails pour n'importe quelle adresse : une vérification standard ne peut donc pas distinguer une vraie boîte mail d'une mauvaise. hubsell vérifie aussi les adresses sur les domaines catch-all, et elles sont comprises dans le taux d'exactitude de 95 %.</p>",
-        },
-        {
-          question: "hubsell trouve-t-il des numéros mobiles et des lignes directes ?",
-          answer: "<p>Oui, les deux. Les numéros de téléphone viennent de partenaires choisis pour leur exactitude et leur qualité plutôt que pour leur prix. L'enrichissement téléphonique est optionnel : vous ne l'ajoutez que pour les contacts que vous prévoyez d'appeler.</p>",
         },
         {
           question: "Comment hubsell facture-t-il l'enrichissement ?",
@@ -1689,7 +1675,7 @@ export const platformFr: PlatformData = {
         },
         {
           question: "D'où viennent les données d'enrichissement de hubsell ?",
-          answer: "<p>hubsell source et orchestre lui-même les données, en temps réel sur LinkedIn et les sites web des entreprises, et génère et valide les adresses e-mail professionnelles avec ses propres méthodes. Il ne fait pas passer vos contacts par les bases d'autres fournisseurs. Seuls les numéros de téléphone viennent de partenaires, choisis pour leur exactitude et leur qualité.</p>",
+          answer: "<p>hubsell source et orchestre lui-même les données, en temps réel sur LinkedIn et les sites web des entreprises, et génère et valide les adresses e-mail professionnelles avec ses propres méthodes. Il ne fait pas passer vos contacts par les bases d'autres fournisseurs.</p>",
         },
         {
           question: "En quoi l'enrichissement en temps réel diffère-t-il de l'enrichissement à partir d'une base B2B ?",
@@ -1708,7 +1694,7 @@ export const platformFr: PlatformData = {
       h1Pre: "L'enrichissement des données de contact, ",
       h1Accent: "vérifié aujourd'hui",
       h1Post: "",
-      sub: "Une fiche contact à moitié remplie bloque la prospection. À partir d'un nom complet, d'une entreprise et d'un poste, hubsell source les données de la personne en temps réel, les nettoie avec l'IA, comble les trous, puis ajoute un e-mail professionnel validé et, si vous le souhaitez, un numéro de téléphone.",
+      sub: "Une fiche contact à moitié remplie bloque la prospection. À partir d'un nom complet, d'une entreprise et d'un poste, hubsell source les données de la personne en temps réel, les nettoie avec l'IA, comble les trous, puis ajoute un e-mail professionnel validé.",
       demoCta: "Réservez une démo",
       row: {
         titlePre: "Une fiche, ",
@@ -1716,7 +1702,6 @@ export const platformFr: PlatformData = {
         titlePost: "",
         points: [
           "hubsell source et orchestre lui-même chaque champ : profil, poste et entreprise depuis LinkedIn et les sites web des entreprises, et e-mails professionnels générés et validés avec ses propres méthodes.",
-          "Seuls les numéros de téléphone viennent de partenaires, choisis pour leur exactitude et leur qualité plutôt que pour leur prix.",
           "Chaque fiche passe un contrôle qualité avant d'être transmise : elle est exacte le jour où vous l'utilisez.",
         ],
         embed: "10-enrichment",
