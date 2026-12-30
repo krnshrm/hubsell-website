@@ -22,8 +22,10 @@ export const enforce = ['de', 'nl', 'fr', 'es', 'pt'];
 export const terms = [
   // Navigation
   { id: 'dashboard', group: 'Navigation', keys: ['nav.dashboard'] },
-  { id: 'source-enrich', group: 'Navigation', keys: ['nav.sourceEnrich'] },
+  { id: 'track-source', group: 'Navigation', keys: ['nav.trackSource'] },
+  { id: 'organise-enrich', group: 'Navigation', keys: ['nav.organiseEnrich'] },
   { id: 'orchestrate-engage', group: 'Navigation', keys: ['nav.orchestrateEngage'] },
+  { id: 'analyse-optimise', group: 'Navigation', keys: ['nav.analyseOptimise'] },
   { id: 'settings', group: 'Navigation', keys: ['breadcrumb.settings'] },
   { id: 'onboarding', group: 'Navigation', keys: ['breadcrumb.onboarding'] },
   { id: 'statistics', group: 'Navigation', keys: ['breadcrumb.statistics'] },
