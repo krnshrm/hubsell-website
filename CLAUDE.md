@@ -31,7 +31,11 @@ only in the offer, plus a separate Sales Intelligence data product. Never publis
 Scale or Enterprise price. Start is no longer sold or shown (owner decision
 2026-12-20; its column stays in `pricing-features.ts`). Solo (owner decision 2026-12-20) is shown as a
 low strip under the three plan cards, without a price: "Request access" opens the
-trial form with `?plan=solo`, which sends `plan: solo` with the request. Grow's card lists what it includes; Scale and Enterprise list only what they add
+trial form with `?plan=solo`, which sends `plan: solo` with the request. Under it a second strip, "Done for you"
+(owner decision 2026-12-30): hubsell's service team runs the customer's outbound under the
+gtmWizards brand; "Talk to us" opens the demo form with `?plan=done-for-you`, which sends
+`plan: done-for-you`. No price for it on hubsell.com, and no link to gtmwizards.com until that
+site is live. Grow's card lists what it includes; Scale and Enterprise list only what they add
 ("Everything in Grow, plus:"), and Flows come back on a higher card only when that plan adds to
 Flows (owner decision 2026-12-21). The lines follow the app's plans (hs-contract `plans.js`); a
 feature that is not live in the app (AI steps, data steps) stays off the cards until it ships. This is a considered purchase,
@@ -458,6 +462,15 @@ Do not edit the copy; change the style guide and copy the file over again.
   rather than on R2 (Karan, 2026-12-23: whichever is faster): same origin as the page, so the
   first screen needs no second connection to assets.hubsell.com, and they deploy with the page
   that uses them. Name nothing on the homepage that has not shipped.
+- Platform pages of 2026-12-30 (HUB-1073 to HUB-1076): `/platform/signals/`,
+  `/platform/ai-assistants/`, `/platform/playbooks/` and `/platform/linkedin-automation/`, in six
+  languages. One body component, `20261230-FeaturePage.astro`, which shows the homepage's app
+  screens and pieces (`public/20261223-home/<locale>/`), so these pages have no drawn widgets and
+  change with the next render. Which screen and pieces a page shows is in the component
+  (`LAYOUT`); the copy is one file per page and language in `src/data/20261230-feature-pages/`
+  (`<slug>.<locale>.ts`). A page says only what a customer can use that day: check the product
+  understanding in the workspace skills repo (`plans/hubsell-website/`) and Jira before adding a
+  feature to one. The platform overview lists them from their own name and description.
 - Accent text (`--accent-on`): `--hl-ink` on light sections, `--hl` on navy sections.
 - Status: success `#289B9B`, warning `#FEC65D`, error `#E86250`, with `-muted`
   fills and `-strong` text from the tokens file.

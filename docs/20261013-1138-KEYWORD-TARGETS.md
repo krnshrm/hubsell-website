@@ -19,7 +19,11 @@ One page per keyword. A page that is not the owner should link to the owner, not
 | `/` | outbound sales platform | B2B data, GDPR, email and LinkedIn |
 | `/platform` | sales engagement platform | live B2B data, CRM sync (overview, since 2026-10-15) |
 | `/use-cases/outbound-sales` | outbound sales software | links to the homepage as "outbound sales platform" |
-| `/platform/multichannel-outreach` | multichannel outreach platform | email, LinkedIn and phone; LinkedIn automation (own section, "Safe LinkedIn automation") |
+| `/platform/multichannel-outreach` | multichannel outreach platform | email, LinkedIn and phone. LinkedIn automation belongs to `/platform/linkedin-automation` since 2026-12-30; the section here stays and should link to it |
+| `/platform/signals` | buying signals (from LinkedIn) | LinkedIn signals, signal-based outbound, who engages with a post. New 2026-12-30 |
+| `/platform/linkedin-automation` | LinkedIn automation | LinkedIn outreach automation, LinkedIn and email in one Flow, InMail, safe LinkedIn automation. New 2026-12-30 |
+| `/platform/ai-assistants` | AI assistants for outbound (Hubert and Hannah) | MCP, connect ChatGPT, Claude or Gemini to a sales platform. New 2026-12-30 |
+| `/platform/playbooks` | sales playbook | ideal customer profile, personas and markets, messaging. New 2026-12-30 |
 | `/use-cases/multichannel-outreach` | LinkedIn and email outreach (automation) | retargeted on 2026-10-13 so it no longer competes with the platform page |
 | `/platform/live-data` | B2B data provider | GDPR-compliant B2B data (own section), B2B contact data, prospecting data |
 | `/platform/enrichment` | contact data enrichment | email finder, verified emails and phone numbers, catch-all email verification (own section) |
@@ -265,6 +269,19 @@ Live since 2026-11-15, so there is no baseline yet. Each page's main query comes
 | `/vs/<competitor>` | alternative à apollo (cognism, lusha, seamless, zoominfo) | alternativa a apollo (…) | alternativa ao apollo (…) |
 
 After launch, check in Search Console with a country filter: France for fr (also Belgium, Switzerland and Canada, since the hreflang is plain `fr`), Spain for es, Brazil for pt (hreflang `pt-BR`). First check about four weeks after launch: impressions per page, the queries that bring them, and whether Google shows the English page instead.
+
+#### L. The platform pages of 2026-12-30 (baseline before they existed)
+
+Search Console, domain property, 2026-10-01 to 2026-12-28, all markets, not normalised by country. Read on 2026-12-30, before the four pages were live, so this is what they start from.
+
+| # | Group | What the data showed | Target page | Verdict |
+|---|---|---|---|---|
+| L1 | Buying signals | "buying signals" 423 impressions at position 42.5 on the blog post on buying signals, 122 at 66.5 on `/glossary/buying-signal`; "buyer signals" 31. The only signal term with impressions | `/platform/signals` | redirect: the blog post and the glossary entry should link to the page |
+| L2 | LinkedIn automation | almost nothing: "linkedin outreach" 39 at position 50 on `/nl/use-cases/multichannel-outreach`; "how to connect linkedin automation to salesforce" 16 on `/platform/crm-sync`; InMail questions land on `/platform/crm-sync` | `/platform/linkedin-automation` | build |
+| L3 | AI assistants, MCP | practically no impressions for MCP, Claude, ChatGPT or "ai assistant" | `/platform/ai-assistants` | build |
+| L4 | Playbooks, ICP | "playbook": none. ICP: small, through the glossary and the blog (Spanish glossary "icp b2b" 23) | `/platform/playbooks` | build |
+| L5 | Done for you, social listening | none | none | ignore |
+| L6 | Sales engagement category | "b2b sales engagement platform" and "software" 43 and 35 at position 9.4, on the blog post on B2B sales tools | `/platform` | redirect |
 
 ## Out of scope
 
