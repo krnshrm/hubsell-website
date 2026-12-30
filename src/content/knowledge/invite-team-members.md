@@ -46,7 +46,6 @@ draft: false
             <span class="kb-ui__badge is-success">Company info</span>
             <span class="kb-ui__badge is-info">Team Management</span>
             <span class="kb-ui__badge">Add snippet</span>
-            <span class="kb-ui__badge">Update privacy policy</span>
           </div>
           <div class="kb-ui__toolbar">
             <span class="kb-ui__btn">Status</span>
