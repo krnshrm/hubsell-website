@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JsonLd from '../../../components/JsonLd.astro';
+import FeaturePage from '../../../components/20261230-FeaturePage.astro';
+import { breadcrumbSchema, faqPageSchema } from '../../../data/seo';
+import { getFeaturePage } from '../../../data/20261230-feature-pages';
+import { asLocale, localizeUrl, useTranslations } from '../../../i18n/utils';
+
+const L = asLocale(Astro.currentLocale);
+const t = useTranslations(L);
+const d = getFeaturePage(L, 'ai-assistants');
+const crumbs = breadcrumbSchema([
+  { name: t('nav.home'), url: localizeUrl(L, '/') },
+  { name: t('nav.platform'), url: localizeUrl(L, '/platform') },
+  { name: d.name, url: localizeUrl(L, '/platform/ai-assistants') },
+]);
+---
+<BaseLayout title={d.title} description={d.metaDescription}>
+  <JsonLd slot="head" schema={[crumbs, faqPageSchema(d.faq.items)]} />
+  <FeaturePage L={L} slug="ai-assistants" data={d} />
+</BaseLayout>

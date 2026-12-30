@@ -16,6 +16,7 @@ import { localizedHref } from '../i18n/utils';
 import { getHome } from '../data/home-i18n';
 import { getPlatformQuote } from '../data/platform-i18n';
 import type { PlatformOverviewData } from '../data/platform-content';
+import { FEATURE_SLUGS, getFeaturePage } from '../data/20261230-feature-pages';
 import type { Locale } from '../i18n/ui';
 
 interface Props { L: Locale; data: PlatformOverviewData }
@@ -71,6 +72,17 @@ import Avatar from './Avatar.astro';
           <span class="link" style="margin-top:auto;padding-top:18px;display:inline-block">{a.linkLabel} &rarr;</span>
         </a>
       ))}
+      {/* The pages of 2026-12-30 (Signals, AI assistants, Playbooks, LinkedIn automation): their own name and description. */}
+      {FEATURE_SLUGS.map((slug) => {
+        const f = getFeaturePage(L, slug);
+        return (
+          <a class="card pov-card" href={localizedHref(L, `/platform/${slug}`)}>
+            <h3 class="heading_small">{f.name}</h3>
+            <p class="paragraph_small" style="margin-top:10px">{f.metaDescription}</p>
+            <span class="link" style="margin-top:auto;padding-top:18px;display:inline-block">{f.name} &rarr;</span>
+          </a>
+        );
+      })}
     </div>
   </div>
 </section>

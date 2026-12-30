@@ -359,6 +359,8 @@ export const embedFr: Record<string, string> = {
   // Platform cards of 2026-12-20
   "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "Vous travaillez seul ou dirigez une entreprise autofinancée ? Demandez l'accès à Solo, notre plus petite formule.",
   "Request access": "Demander l'accès",
+  "Done for you": "Service clé en main",
+  "Rather have it done for you? gtmWizards, hubsell's own service team, runs your outbound on hubsell, from signals and lists to messages and replies, and books the meetings into your calendar.": "Vous préférez déléguer votre outbound ? gtmWizards, l’équipe de service de hubsell, s’occupe de votre outbound sur hubsell, des signaux et des listes aux messages et aux réponses, et place les rendez-vous dans votre agenda.",
   "Signals, companies and AI": "Signaux, entreprises et IA",
   "AI chat in the app": "Chat IA dans l'app",
   "Connect your own AI assistant": "Connecter votre propre assistant IA",

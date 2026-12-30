@@ -74,8 +74,12 @@ export const footerLinks: NavLink[] = [
 // Platform pages (footer's own column; also linked from the hero and the pipeline section).
 export const platformLinks: NavLink[] = [
   { label: 'Platform overview', key: 'nav.platform.overview', href: '/platform' },
+  { label: 'Signals', key: 'nav.platform.signals', href: '/platform/signals' },
+  { label: 'Playbooks', key: 'nav.platform.playbooks', href: '/platform/playbooks' },
   { label: 'Live data', key: 'nav.platform.livedata', href: '/platform/live-data' },
   { label: 'Multichannel outreach', key: 'nav.platform.outreach', href: '/platform/multichannel-outreach' },
+  { label: 'LinkedIn automation', key: 'nav.platform.linkedin', href: '/platform/linkedin-automation' },
+  { label: 'AI assistants', key: 'nav.platform.ai', href: '/platform/ai-assistants' },
   { label: 'CRM sync', key: 'nav.platform.crmsync', href: '/platform/crm-sync' },
   { label: 'Deliverability', key: 'nav.platform.deliverability', href: '/platform/deliverability' },
   { label: 'Personalisation', key: 'nav.platform.personalization', href: '/platform/personalisation' },
@@ -113,7 +117,8 @@ export const megaMenus: NavMenu[] = [
   },
   {
     triggerKey: 'nav.platform', trigger: 'Platform', href: '/platform',
-    columns: [{ links: platformLinks }],
+    // Twelve links since 2026-12-30: two columns, so the menu is not taller than the screen of a small laptop.
+    columns: [{ links: platformLinks.slice(0, 6) }, { links: platformLinks.slice(6) }],
   },
 ];
 

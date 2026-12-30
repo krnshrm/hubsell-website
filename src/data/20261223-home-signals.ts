@@ -63,6 +63,7 @@ const en: HomeSignals = {
     titlePre: 'Find the people who are ', titleAccent: 'already talking', titlePost: ' about your topic',
     sub: 'Monitors watch a LinkedIn post, a person, a company page or a keyword. Everyone who comments, reacts or posts arrives as a card for you to review, scored against your target profile, with the reason it fits.',
     points: ['Watch posts, people, company pages and keywords', 'A fit score and a reason on every card', 'Accept by hand, or automatically with a monthly cap', 'Accepted people go straight into the monitor’s Flow'],
+    link: 'See how Signals works',
     alts: ['Signal cards with a fit score and the reason each person fits'],
   },
   accounts: {
@@ -132,6 +133,7 @@ const de: HomeSignals = {
     titlePre: 'Finden Sie die Personen, die ', titleAccent: 'bereits über Ihr Thema sprechen', titlePost: '',
     sub: 'Monitore beobachten einen LinkedIn-Beitrag, eine Person, eine Unternehmensseite oder ein Stichwort. Wer kommentiert, reagiert oder postet, kommt als Karte zu Ihnen zur Prüfung, bewertet nach Ihrer Zielgruppe und mit dem Grund, warum die Person passt.',
     points: ['Beiträge, Personen, Unternehmensseiten und Stichwörter beobachten', 'Passung und Begründung auf jeder Karte', 'Von Hand annehmen oder automatisch, mit einer monatlichen Obergrenze', 'Angenommene Personen kommen direkt in den Flow des Monitors'],
+    link: 'So funktionieren Signale',
     alts: ['Signalkarten mit Passung und dem Grund, warum jede Person passt'],
   },
   accounts: {
@@ -201,6 +203,7 @@ const nl: HomeSignals = {
     titlePre: 'Vind de mensen die ', titleAccent: 'al praten', titlePost: ' over jouw onderwerp',
     sub: 'Monitors volgen een LinkedIn-post, een persoon, een bedrijfspagina of een zoekwoord. Iedereen die reageert, commentaar geeft of post, komt binnen als kaart om te beoordelen, met een fit-score tegen je doelgroep en de reden waarom de persoon past.',
     points: ['Volg posts, personen, bedrijfspagina’s en zoekwoorden', 'Een fit-score en een reden op elke kaart', 'Accepteer met de hand, of automatisch met een maandlimiet', 'Geaccepteerde mensen gaan direct de flow van de monitor in'],
+    link: 'Zo werken signalen',
     alts: ['Signaalkaarten met een fit-score en de reden waarom elke persoon past'],
   },
   accounts: {
@@ -270,6 +273,7 @@ const fr: HomeSignals = {
     titlePre: 'Trouvez les personnes qui ', titleAccent: 'parlent déjà', titlePost: ' de votre sujet',
     sub: 'Les veilles suivent une publication LinkedIn, une personne, une page entreprise ou un mot-clé. Chaque personne qui commente, réagit ou publie arrive sous forme de carte à examiner, évaluée selon votre cible, avec la raison de son adéquation.',
     points: ['Suivez des publications, des personnes, des pages entreprise et des mots-clés', 'Une adéquation et une raison sur chaque carte', 'Acceptez à la main, ou automatiquement avec un plafond mensuel', 'Les personnes acceptées entrent directement dans le Flow de la veille'],
+    link: 'Découvrir les signaux',
     alts: ['Des cartes de signaux avec l’adéquation et la raison pour chaque personne'],
   },
   accounts: {
@@ -339,6 +343,7 @@ const es: HomeSignals = {
     titlePre: 'Encuentra a las personas que ', titleAccent: 'ya hablan', titlePost: ' de tu tema',
     sub: 'Los monitores siguen una publicación de LinkedIn, una persona, una página de empresa o una palabra clave. Quien comenta, reacciona o publica llega como una tarjeta por revisar, valorada según tu público objetivo y con el motivo de su encaje.',
     points: ['Sigue publicaciones, personas, páginas de empresa y palabras clave', 'Un encaje y un motivo en cada tarjeta', 'Acepta a mano, o automáticamente con un límite mensual', 'Las personas aceptadas entran directamente en el Flow del monitor'],
+    link: 'Cómo funcionan las señales',
     alts: ['Tarjetas de señales con el encaje y el motivo de cada persona'],
   },
   accounts: {
@@ -408,6 +413,7 @@ const pt: HomeSignals = {
     titlePre: 'Encontre as pessoas que ', titleAccent: 'já estão falando', titlePost: ' sobre o seu tema',
     sub: 'Os monitores acompanham uma publicação do LinkedIn, uma pessoa, uma página de empresa ou uma palavra-chave. Quem comenta, reage ou publica chega como um cartão para revisar, avaliado pelo seu público-alvo, com o motivo da aderência.',
     points: ['Acompanhe publicações, pessoas, páginas de empresa e palavras-chave', 'Uma aderência e um motivo em cada cartão', 'Aceite manualmente, ou automaticamente com um limite mensal', 'As pessoas aceitas entram direto no Flow do monitor'],
+    link: 'Como funcionam os sinais',
     alts: ['Cartões de sinais com a aderência e o motivo de cada pessoa'],
   },
   accounts: {

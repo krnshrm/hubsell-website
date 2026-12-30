@@ -38,6 +38,10 @@ const FEATURES: Record<Plan, string[]> = {
 const LABEL: Record<Plan, string> = { grow: 'Includes:', scale: 'Everything in Grow, plus:', enterprise: 'Everything in Scale, plus:' };
 // Solo is not sold on the site: a request goes through the trial form (BookCallForm).
 const soloHref = `${localizedHref(L, '/request-a-trial').replace(/\/?$/, '/')}?plan=solo`;
+// Done for you (owner, 2026-12-30): hubsell's service team runs the customer's outbound under
+// the gtmWizards brand. Until gtmwizards.com is live the option leads to the demo form, which
+// then says so and sends plan "done-for-you"; after the launch it links there (HUB-1087).
+const dfyHref = `${localizedHref(L, '/book-a-call').replace(/\/?$/, '/')}?plan=done-for-you`;
 // Prices are EUR only; larger contracts in other currencies are quoted in the offer.
 const nf = new Intl.NumberFormat(L === 'de' ? 'de-DE' : L === 'nl' ? 'nl-NL' : L === 'fr' ? 'fr-FR' : L === 'es' ? 'es-ES' : L === 'pt' ? 'pt-BR' : 'en-GB', { maximumFractionDigits: 2, ...(L === 'es' ? { useGrouping: 'always' as const } : {}) });
 // French and Spanish put the euro sign after the amount (120 €), Brazilian Portuguese
@@ -139,6 +143,11 @@ const CREDITS: [string, number, string?][] = [
       <div class="pricing-solo-name">Solo</div>
       <p class="pricing-solo-text">{et(L, "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.")}</p>
       <a href={soloHref} class="pricing-solo-cta">{et(L, "Request access")} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="pricing-solo">
+      <div class="pricing-solo-name">{et(L, "Done for you")}</div>
+      <p class="pricing-solo-text">{et(L, "Rather have it done for you? gtmWizards, hubsell's own service team, runs your outbound on hubsell, from signals and lists to messages and replies, and books the meetings into your calendar.")}</p>
+      <a href={dfyHref} class="pricing-solo-cta">{et(L, "Talk to us")} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -277,6 +286,7 @@ const CREDITS: [string, number, string?][] = [
 .feat-icon-box { width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color: var(--accent-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
 .feat-icon-box svg { width: 12px; height: 12px; }
 /* Solo: a wide, low strip under the three cards, not a fourth card. */
+.pricing-solo + .pricing-solo { margin-top: 12px; }
 .pricing-solo { margin-top: 24px; display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 20px 28px; border: 1px solid var(--pt-hair); border-radius: 18px; background: var(--neutral-primary); }
 .pricing-solo-name { font-family: 'Lexend', system-ui, sans-serif; font-size: 20px; font-weight: 500; }
 .pricing-solo-text { flex: 1 1 320px; margin: 0; font-size: 14px; line-height: 1.55; opacity: 0.85; }
