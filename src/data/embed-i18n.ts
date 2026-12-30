@@ -407,6 +407,8 @@ const de: Dict = {
   // Platform cards of 2026-12-20
   "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "Sie arbeiten allein oder führen ein eigenfinanziertes Unternehmen? Fragen Sie Zugang zu Solo an, unserem kleinsten Tarif.",
   "Request access": "Zugang anfragen",
+  "Done for you": "Komplettservice",
+  "Rather have it done for you? gtmWizards, hubsell's own service team, runs your outbound on hubsell, from signals and lists to messages and replies, and books the meetings into your calendar.": "Sie möchten Outbound lieber abgeben? gtmWizards, das Service-Team von hubsell, übernimmt Ihr Outbound auf hubsell, von Signalen und Listen bis zu Nachrichten und Antworten, und bucht die Termine in Ihren Kalender.",
   "Signals, companies and AI": "Signale, Unternehmen und KI",
   "AI chat in the app": "KI-Chat in der App",
   "Connect your own AI assistant": "Eigenen KI-Assistenten verbinden",
@@ -816,6 +818,8 @@ const nl: Dict = {
   // Platform cards of 2026-12-20
   "Working on your own, or running a bootstrapped company? Ask for access to Solo, our smallest plan.": "Werk je alleen of heb je een bedrijf zonder externe investeerders? Vraag toegang tot Solo, ons kleinste abonnement.",
   "Request access": "Toegang aanvragen",
+  "Done for you": "Volledig uitbesteed",
+  "Rather have it done for you? gtmWizards, hubsell's own service team, runs your outbound on hubsell, from signals and lists to messages and replies, and books the meetings into your calendar.": "Besteed je outbound liever uit? gtmWizards, het serviceteam van hubsell, doet je outbound op hubsell, van signalen en lijsten tot berichten en antwoorden, en zet de afspraken in je agenda.",
   "Signals, companies and AI": "Signalen, bedrijven en AI",
   "AI chat in the app": "AI-chat in de app",
   "Connect your own AI assistant": "Je eigen AI-assistent verbinden",

@@ -13,6 +13,8 @@ const L = asLocale(Astro.currentLocale);
 // ('trial-request'); `text` swaps the lines that speak of a meeting.
 // Solo (owner decision 2026-12-20) has no form of its own: the pricing page links to
 // /request-a-trial/?plan=solo, and the trial form then says so and sends plan "solo".
+// The same for "Done for you" (owner, 2026-12-30): the pricing page links to
+// /book-a-call/?plan=done-for-you, and the demo form says so and sends plan "done-for-you".
 interface Props {
   compact?: boolean;
   formId?: 'book-a-call' | 'trial-request';
@@ -35,6 +37,7 @@ const VALUES = {
 const BCF = {
   en: {
     soloNote: "You are asking for access to Solo.",
+    dfyNote: "You are asking about the done-for-you service, run by gtmWizards.",
     firstName: 'First name', lastName: 'Last name', company: 'Company name',
     email: 'Business email', phone: 'Phone number',
     teamSize: 'Sales team size', crm: 'Primary CRM', acv: 'Average contract value',
@@ -64,6 +67,7 @@ const BCF = {
   },
   de: {
     soloNote: "Sie fragen Zugang zu Solo an.",
+    dfyNote: "Sie fragen den Komplettservice von gtmWizards an.",
     firstName: 'Vorname', lastName: 'Nachname', company: 'Firmenname',
     email: 'Geschäftliche E-Mail', phone: 'Telefonnummer',
     teamSize: 'Größe des Vertriebsteams', crm: 'Primäres CRM', acv: 'Durchschnittlicher Auftragswert',
@@ -100,6 +104,7 @@ const BCF = {
   },
   nl: {
     soloNote: "Je vraagt toegang tot Solo aan.",
+    dfyNote: "Je vraagt naar de volledig uitbestede service van gtmWizards.",
     firstName: 'Voornaam', lastName: 'Achternaam', company: 'Bedrijfsnaam',
     email: 'Zakelijk e-mailadres', phone: 'Telefoonnummer',
     teamSize: 'Grootte van het salesteam', crm: 'Primair CRM', acv: 'Gemiddelde contractwaarde',
@@ -136,6 +141,7 @@ const BCF = {
   },
   fr: {
     soloNote: "Vous demandez l'accès à Solo.",
+    dfyNote: "Vous vous renseignez sur le service clé en main de gtmWizards.",
     firstName: 'Prénom', lastName: 'Nom', company: "Nom de l'entreprise",
     email: 'E-mail professionnel', phone: 'Numéro de téléphone',
     teamSize: "Taille de l'équipe commerciale", crm: 'CRM principal', acv: 'Valeur moyenne des contrats',
@@ -172,6 +178,7 @@ const BCF = {
   },
   es: {
     soloNote: "Estás solicitando acceso a Solo.",
+    dfyNote: "Estás preguntando por el servicio llave en mano de gtmWizards.",
     firstName: 'Nombre', lastName: 'Apellidos', company: 'Nombre de la empresa',
     email: 'Email profesional', phone: 'Número de teléfono',
     teamSize: 'Tamaño del equipo de ventas', crm: 'CRM principal', acv: 'Valor medio de los contratos',
@@ -208,6 +215,7 @@ const BCF = {
   },
   pt: {
     soloNote: "Você está solicitando acesso ao Solo.",
+    dfyNote: "Você está perguntando sobre o serviço completo da gtmWizards.",
     firstName: 'Nome', lastName: 'Sobrenome', company: 'Nome da empresa',
     email: 'E-mail corporativo', phone: 'Telefone',
     teamSize: 'Tamanho da equipe de vendas', crm: 'CRM principal', acv: 'Valor médio dos contratos',
@@ -257,6 +265,7 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
 <div class="bcf" data-compact={compact ? 'true' : undefined} data-form-id={formId} {...i18nAttr}>
   <form class="bcf-form" novalidate>
     {formId === 'trial-request' && <p class="bcf-solo" hidden>{t.soloNote}</p>}
+    {formId === 'book-a-call' && <p class="bcf-solo bcf-dfy" hidden>{t.dfyNote}</p>}
     <div class="bcf-row">
       <div class="bcf-field">
         <label class="bcf-label" for="bcf-first">{t.firstName}<span class="bcf-req">*</span></label>
@@ -401,6 +410,10 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
       const solo = formId === 'trial-request' && new URLSearchParams(location.search).get('plan') === 'solo';
       const soloNote = root.querySelector<HTMLElement>('.bcf-solo');
       if (solo && soloNote) soloNote.hidden = false;
+      // The pricing page's "Done for you" option (gtmWizards) leads here with ?plan=done-for-you.
+      const dfy = formId === 'book-a-call' && new URLSearchParams(location.search).get('plan') === 'done-for-you';
+      const dfyNote = root.querySelector<HTMLElement>('.bcf-dfy');
+      if (dfy && dfyNote) dfyNote.hidden = false;
 
       let i18n: Record<string, string> | null = null;
       try { i18n = root.dataset.i18n ? JSON.parse(root.dataset.i18n) : null; } catch { i18n = null; }
@@ -462,6 +475,7 @@ const i18nAttr = L === 'en' ? {} : { 'data-i18n': JSON.stringify(t.js) };
           phone: (get('phone').value || '').trim(),
         };
         if (solo) fields.plan = 'solo';
+        if (dfy) fields.plan = 'done-for-you';
         if (compact) {
           fields.page = location.pathname;
         } else {
