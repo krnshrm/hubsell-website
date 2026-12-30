@@ -1,7 +1,7 @@
 // Copy of the homepage rebuilt around Signals (HUB-1003, plan hubsell-website M21; approved
 // through the mockup of 2026-12-20/21). One object per language. Terms follow the app
 // (docs/20261113-1401-APP-TERMS.md): Signale/Signalen/Signaux/Señales/Sinais, Monitore/
-// monitors/veilles/monitores, Passung/fit-score/adéquation/encaje/aderência, Zielkunde/
+// monitors/veilles/monitores, Fit-Score/fitscore/adéquation/encaje/aderência, Zielkunde/
 // doelaccount/compte cible/cuenta objetivo/conta-alvo, Organigramm. Nothing here names a
 // feature that has not shipped (brief, 2026-12-20): no command line, no AI or data steps.
 import type { Locale } from '../i18n/ui';
@@ -132,9 +132,9 @@ const de: HomeSignals = {
     eyebrow: 'Signale',
     titlePre: 'Finden Sie die Personen, die ', titleAccent: 'bereits über Ihr Thema sprechen', titlePost: '',
     sub: 'Monitore beobachten einen LinkedIn-Beitrag, eine Person, eine Unternehmensseite oder ein Stichwort. Wer kommentiert, reagiert oder postet, kommt als Karte zu Ihnen zur Prüfung, bewertet nach Ihrer Zielgruppe und mit dem Grund, warum die Person passt.',
-    points: ['Beiträge, Personen, Unternehmensseiten und Stichwörter beobachten', 'Passung und Begründung auf jeder Karte', 'Von Hand annehmen oder automatisch, mit einer monatlichen Obergrenze', 'Angenommene Personen kommen direkt in den Flow des Monitors'],
+    points: ['Beiträge, Personen, Unternehmensseiten und Stichwörter beobachten', 'Fit-Score und Begründung auf jeder Karte', 'Von Hand annehmen oder automatisch, mit einer monatlichen Obergrenze', 'Angenommene Personen kommen direkt in den Flow des Monitors'],
     link: 'So funktionieren Signale',
-    alts: ['Signalkarten mit Passung und dem Grund, warum jede Person passt'],
+    alts: ['Signalkarten mit Fit-Score und dem Grund, warum jede Person passt'],
   },
   accounts: {
     eyebrow: 'Unternehmen',
@@ -201,10 +201,10 @@ const nl: HomeSignals = {
   signals: {
     eyebrow: 'Signalen',
     titlePre: 'Vind de mensen die ', titleAccent: 'al praten', titlePost: ' over jouw onderwerp',
-    sub: 'Monitors volgen een LinkedIn-post, een persoon, een bedrijfspagina of een zoekwoord. Iedereen die reageert, commentaar geeft of post, komt binnen als kaart om te beoordelen, met een fit-score tegen je doelgroep en de reden waarom de persoon past.',
-    points: ['Volg posts, personen, bedrijfspagina’s en zoekwoorden', 'Een fit-score en een reden op elke kaart', 'Accepteer met de hand, of automatisch met een maandlimiet', 'Geaccepteerde mensen gaan direct de flow van de monitor in'],
+    sub: 'Monitors volgen een LinkedIn-post, een persoon, een bedrijfspagina of een zoekwoord. Iedereen die reageert, commentaar geeft of post, komt binnen als kaart om te beoordelen, met een fitscore tegen je doelgroep en de reden waarom de persoon past.',
+    points: ['Volg posts, personen, bedrijfspagina’s en zoekwoorden', 'Een fitscore en een reden op elke kaart', 'Accepteer met de hand, of automatisch met een maandlimiet', 'Geaccepteerde mensen gaan direct de flow van de monitor in'],
     link: 'Zo werken signalen',
-    alts: ['Signaalkaarten met een fit-score en de reden waarom elke persoon past'],
+    alts: ['Signaalkaarten met een fitscore en de reden waarom elke persoon past'],
   },
   accounts: {
     eyebrow: 'Accounts',

@@ -5,9 +5,9 @@ export const page: FeaturePage = {
   metaDescription: 'hubsell findet, wer auf LinkedIn zu Ihren Themen postet, kommentiert oder reagiert, gleicht mit Ihrer Zielgruppe ab und fügt Angenommene einem Flow hinzu.',
   name: 'Signale',
   h1Pre: 'Kaufsignale von LinkedIn, aus denen ', h1Accent: 'Gespräche', h1Post: ' werden',
-  sub: 'Monitore beobachten LinkedIn-Beiträge, Personen, Unternehmensseiten und Stichwörter. Wer kommentiert, reagiert oder postet, kommt als Karte zu Ihnen, mit einem Passungswert und dem Beitrag, von dem das Signal stammt. Sie nehmen an, wer passt, und hubsell reichert die Kontakte an und fügt sie einem Flow hinzu.',
+  sub: 'Monitore beobachten LinkedIn-Beiträge, Personen, Unternehmensseiten und Stichwörter. Wer kommentiert, reagiert oder postet, kommt als Karte zu Ihnen, mit einem Fit-Score und dem Beitrag, von dem das Signal stammt. Sie nehmen an, wer passt, und hubsell reichert die Kontakte an und fügt sie einem Flow hinzu.',
   plan: 'Teil von Grow, Scale und Enterprise, ohne Aufpreis. Wenn Sie eine Person annehmen, wird der Kontakt angereichert, und das verbraucht Credits.',
-  screenAlt: 'Signale in hubsell: Personen, die mit Beiträgen zu Ihren Themen interagiert haben, jede mit einem Passungswert',
+  screenAlt: 'Signale in hubsell: Personen, die mit Beiträgen zu Ihren Themen interagiert haben, jede mit einem Fit-Score',
   blocks: [
     {
       eyebrow: 'Monitore',
@@ -20,19 +20,19 @@ export const page: FeaturePage = {
         'Person: Personen, die mit den Beiträgen einer bestimmten Person interagieren',
       ],
       note: 'Signale stammen nur aus öffentlichen LinkedIn-Beiträgen.',
-      alts: ['Drei Signalkarten, jede mit der Person, dem Beitrag, mit dem sie interagiert hat, und einem Passungswert'],
+      alts: ['Drei Signalkarten, jede mit der Person, dem Beitrag, mit dem sie interagiert hat, und einem Fit-Score'],
     },
     {
       eyebrow: 'Prüfen',
       titlePre: 'Sie entscheiden, wer ', titleAccent: 'zum Kontakt', titlePost: ' wird',
       sub: 'Jede Person wird mit Ihrer Zielgruppe abgeglichen, bevor Sie die Karte sehen. Personen, die nicht passen, Mitarbeitende des beobachteten Unternehmens, Ihre eigenen Kolleginnen und Kollegen, Recruiter und Studierende werden aussortiert, und Sie können jede Person zurück zur Prüfung schicken, wenn der Abgleich falsch lag.',
       points: [
-        'Ein Passungswert von 0 bis 100 auf jeder Karte, mit Begründung',
+        'Ein Fit-Score von 0 bis 100 auf jeder Karte, mit Begründung',
         'Einzeln annehmen, alle annehmen oder einen Monitor ab einem Mindestwert annehmen lassen',
         'Angenommene Personen werden angereichert: nur LinkedIn-Daten oder LinkedIn-Daten und verifizierte E-Mail',
         'Sie kommen in die Liste des Monitors, erhalten seine Tags und werden seinem Flow hinzugefügt',
       ],
-      alts: ['Die Kontaktliste mit dem Status jeder Person', 'Eine Signalkarte mit dem Passungswert und dem Grund, warum die Person passt'],
+      alts: ['Die Kontaktliste mit dem Status jeder Person', 'Eine Signalkarte mit dem Fit-Score und dem Grund, warum die Person passt'],
     },
   ],
   steps: {
@@ -62,7 +62,7 @@ export const page: FeaturePage = {
       { question: 'Welche Signale erkennt hubsell?', answer: 'Interaktionen mit öffentlichen LinkedIn-Beiträgen: Personen, die über ein Stichwort schreiben, das Sie vorgeben, und Personen, die einen Beitrag, die Beiträge einer Unternehmensseite oder die Beiträge einer Person kommentieren oder darauf reagieren, die Sie beobachten.' },
       { question: 'Was kosten Signale?', answer: 'Signale sind Teil von Grow, Scale und Enterprise, ohne Aufpreis. Wenn Sie eine Person annehmen, wird der Kontakt angereichert. Das verbraucht Credits, zu denselben Sätzen wie die Anreicherung überall sonst in hubsell. Siehe <a href="/de/pricing/">Preise</a>.' },
       { question: 'Nutzt hubsell mein LinkedIn-Konto, um Signale zu finden?', answer: 'Nein. Signale stammen aus öffentlichen LinkedIn-Beiträgen, und Ihr eigenes LinkedIn-Konto wird nicht verwendet, um sie zu lesen. Ihr Konto wird nur für die LinkedIn-Schritte Ihrer Flows verwendet, innerhalb der Tageslimits, die Sie festlegen.' },
-      { question: 'Wie funktioniert der Passungswert?', answer: 'Die KI von hubsell gleicht die Profil-Headline jeder Person und das, was sie geschrieben hat, mit Ihrer Beschreibung ab, an wen Sie verkaufen, und vergibt einen Wert von 0 bis 100 mit Begründung. Ab einem Wert von 60 gilt eine Person als passend. Alle anderen stehen 7 Tage lang unter „Aussortiert“, und von dort können Sie eine Person zurück zur Prüfung schicken.' },
+      { question: 'Wie funktioniert der Fit-Score?', answer: 'Die KI von hubsell gleicht die Profil-Headline jeder Person und das, was sie geschrieben hat, mit Ihrer Beschreibung ab, an wen Sie verkaufen, und vergibt einen Wert von 0 bis 100 mit Begründung. Ab einem Wert von 60 gilt eine Person als passend. Alle anderen stehen 7 Tage lang unter „Aussortiert“, und von dort können Sie eine Person zurück zur Prüfung schicken.' },
       { question: 'Kann mein KI-Assistent mit Signalen arbeiten?', answer: 'Ja. Hubert, der Assistent in der App, und jeder <a href="/de/platform/ai-assistants/">KI-Assistent, den Sie verbinden</a>, kann Monitore einrichten und ändern, Signale auflisten und sie annehmen oder ablehnen. Vor dem Annehmen wird Ihr OK eingeholt, weil es Credits verbraucht und Outreach starten kann.' },
     ],
   },
