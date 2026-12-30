@@ -19,7 +19,7 @@ faqs:
   - q: "Do I have to add a profile picture?"
     a: "No. Click Skip for now on the Add your profile picture step and add one later with Update photo."
   - q: "What are the steps at the top of the page?"
-    a: "They show where you are in setting up your account. User settings has five: Add profile picture, Fill info, Connect mailbox, Add signature and Connect LinkedIn. Company settings has four: Company info, Team Management, Add snippet and Update privacy policy."
+    a: "They show where you are in setting up your account. User settings has five: Add profile picture, Fill info, Connect mailbox, Add signature and Connect LinkedIn. Company settings has three: Company info, Team Management and Add snippet. Add snippet shows on Grow and higher."
 next:
   label: "Connect your mailbox and LinkedIn"
   href: "/knowledge/connect-your-mailbox-and-linkedin/"
@@ -135,7 +135,6 @@ draft: false
             <span class="kb-ui__badge is-info">Company info</span>
             <span class="kb-ui__badge">Team Management</span>
             <span class="kb-ui__badge">Add snippet</span>
-            <span class="kb-ui__badge">Update privacy policy</span>
           </div>
           <div class="kb-ui__card" style="max-width:none">
             <p class="kb-ui__title">Complete your company profile</p>

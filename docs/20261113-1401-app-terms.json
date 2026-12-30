@@ -2,8 +2,8 @@
   "source": {
     "repo": "hubsell-client",
     "ref": "origin/main",
-    "commit": "938a2d9",
-    "date": "2026-11-13",
+    "commit": "2a43c2e7",
+    "date": "2026-12-30",
     "path": "src/i18n/messages"
   },
   "locales": [
@@ -41,28 +41,53 @@
       ]
     },
     {
-      "id": "source-enrich",
+      "id": "track-source",
       "group": "Navigation",
       "keys": [
-        "nav.sourceEnrich"
+        "nav.trackSource"
       ],
       "en": [
-        "Source & Enrich"
+        "Track & Source"
       ],
       "de": [
-        "Daten finden & anreichern"
+        "Beobachten & finden"
       ],
       "nl": [
-        "Vinden & verrijken"
+        "Volgen & vinden"
       ],
       "fr": [
-        "Sourcer et enrichir"
+        "Suivre et sourcer"
       ],
       "es": [
-        "Buscar y enriquecer"
+        "Seguir y buscar"
       ],
       "pt": [
-        "Encontrar e enriquecer"
+        "Acompanhar e encontrar"
+      ]
+    },
+    {
+      "id": "organise-enrich",
+      "group": "Navigation",
+      "keys": [
+        "nav.organiseEnrich"
+      ],
+      "en": [
+        "Organise & Enrich"
+      ],
+      "de": [
+        "Organisieren & anreichern"
+      ],
+      "nl": [
+        "Organiseren & verrijken"
+      ],
+      "fr": [
+        "Organiser et enrichir"
+      ],
+      "es": [
+        "Organizar y enriquecer"
+      ],
+      "pt": [
+        "Organizar e enriquecer"
       ]
     },
     {
@@ -88,6 +113,31 @@
       ],
       "pt": [
         "Orquestrar e engajar"
+      ]
+    },
+    {
+      "id": "analyse-optimise",
+      "group": "Navigation",
+      "keys": [
+        "nav.analyseOptimise"
+      ],
+      "en": [
+        "Analyse & Optimise"
+      ],
+      "de": [
+        "Analysieren & optimieren"
+      ],
+      "nl": [
+        "Analyseren & optimaliseren"
+      ],
+      "fr": [
+        "Analyser et optimiser"
+      ],
+      "es": [
+        "Analizar y optimizar"
+      ],
+      "pt": [
+        "Analisar e otimizar"
       ]
     },
     {
