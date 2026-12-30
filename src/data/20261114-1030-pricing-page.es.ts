@@ -66,11 +66,11 @@ export const pricingEs: PricingPageData = {
     },
     {
       q: "¿Qué es el complemento de datos y cómo funcionan los créditos?",
-      a: "Es nuestro producto Sales Intelligence. Con Pay as you go, cada crédito cuesta 0,125 €, o puedes contratar una suscripción de 5.000 € al año que incluye 50.000 créditos. Cada acción consume un número fijo de créditos cuando tiene éxito, por ejemplo 1 por obtener un contacto y 5 por un email profesional validado. Con Pay as you go, el crédito cuesta aproximadamente un 25 % más que con la suscripción.",
+      a: "Es nuestro producto Sales Intelligence. Con Pay as you go, cada crédito cuesta 0,125 €, o puedes contratar una suscripción de 5.000 € al año que incluye 50.000 créditos. Cada acción consume un número fijo de créditos cuando tiene éxito, por ejemplo 1 por obtener un contacto y 2 por un email profesional validado. Con Pay as you go, el crédito cuesta aproximadamente un 25 % más que con la suscripción.",
     },
     {
       q: "¿Cuántos créditos consume cada acción?",
-      a: "Obtener un contacto consume 1 crédito y encontrar una URL de LinkedIn que falta consume 2. Generar y validar un email profesional consume 5, incluidos los dominios catch-all, y un número de teléfono (móvil o línea directa) también consume 5. Verificar un email que importas consume 0,5 y muestra qué direcciones son válidas; después, hubsell puede actualizar y corregir las que no lo son. Un paso que falla no cuesta nada; los pasos ya completados sí se cobran.",
+      a: "Obtener un contacto consume 1 crédito, y limpiar el registro con IA (cargo, nombre, departamento, nivel jerárquico) consume 1. Encontrar una URL de LinkedIn que falta consume 2. Generar y validar un email profesional consume 2, incluidos los dominios catch-all. Un paso que falla no cuesta nada; los pasos ya completados sí se cobran.",
     },
     {
       q: "¿Por qué ha cambiado el número de créditos?",

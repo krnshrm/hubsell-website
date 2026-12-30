@@ -66,11 +66,11 @@ export const pricingFr: PricingPageData = {
     },
     {
       q: "Qu'est-ce que l'option de données et comment fonctionnent les crédits ?",
-      a: "C'est notre produit Sales Intelligence. En Pay as you go, le crédit coûte 0,125 €, ou vous prenez un abonnement à 5 000 € par an qui inclut 50 000 crédits. Chaque action consomme un nombre fixe de crédits lorsqu'elle aboutit, par exemple 1 pour sourcer un contact et 5 pour un e-mail professionnel validé. En Pay as you go, le crédit coûte environ 25 % de plus qu'avec l'abonnement.",
+      a: "C'est notre produit Sales Intelligence. En Pay as you go, le crédit coûte 0,125 €, ou vous prenez un abonnement à 5 000 € par an qui inclut 50 000 crédits. Chaque action consomme un nombre fixe de crédits lorsqu'elle aboutit, par exemple 1 pour sourcer un contact et 2 pour un e-mail professionnel validé. En Pay as you go, le crédit coûte environ 25 % de plus qu'avec l'abonnement.",
     },
     {
       q: "Combien de crédits consomme chaque action ?",
-      a: "Sourcer un contact consomme 1 crédit et trouver une URL LinkedIn manquante en consomme 2. Générer et valider un e-mail professionnel en consomme 5, domaines catch-all compris, et un numéro de téléphone (mobile ou ligne directe) en consomme aussi 5. Vérifier un e-mail que vous importez consomme 0,5 crédit et indique quelles adresses sont valides ; hubsell peut ensuite mettre à jour et corriger les adresses invalides. Une étape qui échoue ne coûte rien ; les étapes déjà terminées sont facturées.",
+      a: "Sourcer un contact consomme 1 crédit, et nettoyer la fiche avec l'IA (intitulé de poste, nom, service, niveau hiérarchique) en consomme 1. Trouver une URL LinkedIn manquante en consomme 2. Générer et valider un e-mail professionnel en consomme 2, domaines catch-all compris. Une étape qui échoue ne coûte rien ; les étapes déjà terminées sont facturées.",
     },
     {
       q: "Pourquoi le nombre de crédits a-t-il changé ?",

@@ -270,12 +270,10 @@ const de: Dict = {
   'Action': 'Aktion',
   'Credits': 'Credits',
   'Source a contact': 'Kontakt recherchieren',
+  'Clean the record with AI (job title, name, department, seniority)': 'Datensatz mit KI bereinigen (Jobtitel, Name, Abteilung, Hierarchieebene)',
   'Find a missing LinkedIn URL': 'Fehlende LinkedIn-URL finden',
   'Generate and validate a work email (catch-all included)': 'Geschäftliche E-Mail generieren und validieren (inkl. Catch-all)',
-  'Add a phone number (mobile or direct dial)': 'Telefonnummer ergänzen (Mobil oder Durchwahl)',
-  'Verify an email you import': 'Eine importierte E-Mail-Adresse prüfen',
-  'Shows which imported emails are valid. hubsell can then update and correct the invalid ones.': 'Zeigt, welche importierten E-Mails gültig sind. Ungültige kann hubsell danach aktualisieren und korrigieren.',
-  'Example: sourcing a contact and finding a validated work email uses 6 credits (1 + 5). 50,000 credits cover 50,000 sourced contacts, or about 8,000 with a validated email.': 'Beispiel: Einen Kontakt recherchieren und eine validierte geschäftliche E-Mail finden verbraucht 6 Credits (1 + 5). 50.000 Credits reichen für 50.000 recherchierte Kontakte oder rund 8.000 mit validierter E-Mail.',
+  'Example: sourcing a contact, cleaning the record with AI and finding a validated work email uses 4 credits (1 + 1 + 2). 50,000 credits cover 25,000 sourced and cleaned contacts, or 12,500 with a validated email.': 'Beispiel: Einen Kontakt recherchieren, den Datensatz mit KI bereinigen und eine validierte geschäftliche E-Mail finden verbraucht 4 Credits (1 + 1 + 2). 50.000 Credits reichen für 25.000 recherchierte und bereinigte Kontakte oder 12.500 mit validierter E-Mail.',
 
   // -- LiveDataSteps (/platform/live-data detail visual) --
   'Six live sources': 'Sechs Live-Quellen',
@@ -678,12 +676,10 @@ const nl: Dict = {
   'Action': 'Actie',
   'Credits': 'Credits',
   'Source a contact': 'Een contact verzamelen',
+  'Clean the record with AI (job title, name, department, seniority)': 'Het record opschonen met AI (functietitel, naam, afdeling, senioriteit)',
   'Find a missing LinkedIn URL': 'Een ontbrekende LinkedIn-URL vinden',
   'Generate and validate a work email (catch-all included)': 'Een zakelijk e-mailadres genereren en valideren (incl. catch-all)',
-  'Add a phone number (mobile or direct dial)': 'Een telefoonnummer toevoegen (mobiel of direct)',
-  'Verify an email you import': 'Een geïmporteerd e-mailadres controleren',
-  'Shows which imported emails are valid. hubsell can then update and correct the invalid ones.': 'Laat zien welke geïmporteerde e-mailadressen geldig zijn. Ongeldige kan hubsell daarna bijwerken en corrigeren.',
-  'Example: sourcing a contact and finding a validated work email uses 6 credits (1 + 5). 50,000 credits cover 50,000 sourced contacts, or about 8,000 with a validated email.': 'Voorbeeld: een contact verzamelen en een gevalideerd zakelijk e-mailadres vinden verbruikt 6 credits (1 + 5). 50.000 credits zijn genoeg voor 50.000 verzamelde contacten, of ongeveer 8.000 met een gevalideerd e-mailadres.',
+  'Example: sourcing a contact, cleaning the record with AI and finding a validated work email uses 4 credits (1 + 1 + 2). 50,000 credits cover 25,000 sourced and cleaned contacts, or 12,500 with a validated email.': 'Voorbeeld: een contact verzamelen, het record opschonen met AI en een gevalideerd zakelijk e-mailadres vinden verbruikt 4 credits (1 + 1 + 2). 50.000 credits zijn genoeg voor 25.000 verzamelde en opgeschoonde contacten, of 12.500 met een gevalideerd e-mailadres.',
 
   // -- LiveDataSteps (/platform/live-data detail visual) --
   'Six live sources': 'Zes live bronnen',

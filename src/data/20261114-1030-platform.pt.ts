@@ -1686,7 +1686,7 @@ export const platformPt: PlatformData = {
         },
         {
           question: "Como a hubsell cobra pelo enriquecimento?",
-          answer: "<p>O enriquecimento é cobrado em créditos para cada etapa bem-sucedida. Buscar um contato usa 1 crédito, um e-mail corporativo validado usa 5 (incluindo domínios catch-all) e um telefone usa 5. Se uma etapa falha, ela não custa nada; as etapas já concluídas são cobradas. <a class=\"link\" href=\"/pt/pricing/\">Veja os preços</a>.</p>",
+          answer: "<p>O enriquecimento é cobrado em créditos para cada etapa bem-sucedida. Buscar um contato usa 1 crédito, limpar o registro com IA usa 1 e um e-mail corporativo validado usa 2 (incluindo domínios catch-all). Se uma etapa falha, ela não custa nada; as etapas já concluídas são cobradas. <a class=\"link\" href=\"/pt/pricing/\">Veja os preços</a>.</p>",
         },
         {
           question: "De onde vêm os dados de enriquecimento da hubsell?",

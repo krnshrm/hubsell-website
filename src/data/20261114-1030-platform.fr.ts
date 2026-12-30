@@ -1685,7 +1685,7 @@ export const platformFr: PlatformData = {
         },
         {
           question: "Comment hubsell facture-t-il l'enrichissement ?",
-          answer: "<p>L'enrichissement est facturé en crédits pour chaque étape réussie. Sourcer un contact coûte 1 crédit, un e-mail professionnel validé 5 (domaines catch-all compris) et un numéro de téléphone 5. Si une étape échoue, elle ne coûte rien ; les étapes déjà réalisées sont facturées. <a class=\"link\" href=\"/fr/pricing/\">Découvrez les tarifs</a>.</p>",
+          answer: "<p>L'enrichissement est facturé en crédits pour chaque étape réussie. Sourcer un contact coûte 1 crédit, nettoyer la fiche avec l'IA 1 et un e-mail professionnel validé 2 (domaines catch-all compris). Si une étape échoue, elle ne coûte rien ; les étapes déjà réalisées sont facturées. <a class=\"link\" href=\"/fr/pricing/\">Découvrez les tarifs</a>.</p>",
         },
         {
           question: "D'où viennent les données d'enrichissement de hubsell ?",
