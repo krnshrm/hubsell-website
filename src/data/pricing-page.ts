@@ -93,11 +93,11 @@ const EN: PricingPageData = {
     },
     {
       "q": "What is the Data add-on and how do credits work?",
-      "a": "It is our Sales Intelligence product. Pay as you go is 0.125 per credit, or take a subscription at 5,000 per year that includes 50,000 credits. Each action uses a set number of credits when it succeeds, for example 1 to source a contact and 5 for a validated work email. Pay as you go costs about 25% more per credit than the subscription."
+      "a": "It is our Sales Intelligence product. Pay as you go is 0.125 per credit, or take a subscription at 5,000 per year that includes 50,000 credits. Each action uses a set number of credits when it succeeds, for example 1 to source a contact and 2 for a validated work email. Pay as you go costs about 25% more per credit than the subscription."
     },
     {
       "q": "How many credits does each action use?",
-      "a": "Sourcing a contact uses 1 credit and finding a missing LinkedIn URL uses 2. Generating and validating a work email uses 5, catch-all domains included, and a phone number (mobile or direct dial) also uses 5. Verifying an email you import uses 0.5 and shows which addresses are valid, and hubsell can then update and correct the invalid ones. A step that fails costs nothing; steps already completed are charged."
+      "a": "Sourcing a contact uses 1 credit, and cleaning the record with AI (job title, name, department, seniority) uses 1. Finding a missing LinkedIn URL uses 2. Generating and validating a work email uses 2, catch-all domains included. A step that fails costs nothing; steps already completed are charged."
     },
     {
       "q": "Why did the number of credits change?",
@@ -190,11 +190,11 @@ const DE: PricingPageData = {
     },
     {
       "q": "Was ist das Datenpaket und wie funktionieren Credits?",
-      "a": "Es ist unser Sales-Intelligence-Produkt. Pay as you go kostet 0,125 pro Credit, oder es gibt ein Abonnement für 5.000 pro Jahr mit 50.000 Credits. Jede Aktion verbraucht bei Erfolg eine feste Zahl Credits, etwa 1 für einen recherchierten Kontakt und 5 für eine validierte geschäftliche E-Mail. Pay as you go kostet pro Credit rund 25% mehr als das Abonnement."
+      "a": "Es ist unser Sales-Intelligence-Produkt. Pay as you go kostet 0,125 pro Credit, oder es gibt ein Abonnement für 5.000 pro Jahr mit 50.000 Credits. Jede Aktion verbraucht bei Erfolg eine feste Zahl Credits, etwa 1 für einen recherchierten Kontakt und 2 für eine validierte geschäftliche E-Mail. Pay as you go kostet pro Credit rund 25% mehr als das Abonnement."
     },
     {
       "q": "Wie viele Credits verbraucht jede Aktion?",
-      "a": "Das Recherchieren eines Kontakts verbraucht 1 Credit, das Finden einer fehlenden LinkedIn-URL 2. Das Generieren und Validieren einer geschäftlichen E-Mail verbraucht 5, Catch-all-Domains eingeschlossen, eine Telefonnummer (Mobil oder Durchwahl) ebenfalls 5. Die Prüfung einer E-Mail-Adresse, die Sie importieren, verbraucht 0,5 und zeigt, welche Adressen gültig sind; ungültige Adressen kann hubsell anschließend aktualisieren und korrigieren. Ein fehlgeschlagener Schritt kostet nichts, bereits abgeschlossene Schritte werden berechnet."
+      "a": "Das Recherchieren eines Kontakts verbraucht 1 Credit, das Bereinigen des Datensatzes mit KI (Jobtitel, Name, Abteilung, Hierarchieebene) ebenfalls 1. Das Finden einer fehlenden LinkedIn-URL verbraucht 2. Das Generieren und Validieren einer geschäftlichen E-Mail verbraucht 2, Catch-all-Domains eingeschlossen. Ein fehlgeschlagener Schritt kostet nichts, bereits abgeschlossene Schritte werden berechnet."
     },
     {
       "q": "Warum hat sich die Zahl der Credits geändert?",
@@ -287,11 +287,11 @@ const NL: PricingPageData = {
     },
     {
       "q": "Wat is het datapakket en hoe werken credits?",
-      "a": "Het is ons Sales Intelligence-product. Pay as you go kost 0,125 per credit, of je neemt een abonnement voor 5.000 per jaar met 50.000 credits. Elke actie verbruikt bij succes een vast aantal credits, bijvoorbeeld 1 voor een verzameld contact en 5 voor een gevalideerd zakelijk e-mailadres. Pay as you go kost per credit ongeveer 25% meer dan de subscription."
+      "a": "Het is ons Sales Intelligence-product. Pay as you go kost 0,125 per credit, of je neemt een abonnement voor 5.000 per jaar met 50.000 credits. Elke actie verbruikt bij succes een vast aantal credits, bijvoorbeeld 1 voor een verzameld contact en 2 voor een gevalideerd zakelijk e-mailadres. Pay as you go kost per credit ongeveer 25% meer dan de subscription."
     },
     {
       "q": "Hoeveel credits verbruikt elke actie?",
-      "a": "Een contact verzamelen verbruikt 1 credit, een ontbrekende LinkedIn-URL vinden 2. Een zakelijk e-mailadres genereren en valideren verbruikt 5, catch-all-domeinen inbegrepen, en een telefoonnummer (mobiel of direct) ook 5. Een e-mailadres controleren dat je importeert verbruikt 0,5 en laat zien welke adressen geldig zijn; ongeldige adressen kan hubsell daarna bijwerken en corrigeren. Een mislukte stap kost niets, stappen die al zijn afgerond worden gerekend."
+      "a": "Een contact verzamelen verbruikt 1 credit, het record opschonen met AI (functietitel, naam, afdeling, senioriteit) ook 1. Een ontbrekende LinkedIn-URL vinden verbruikt 2. Een zakelijk e-mailadres genereren en valideren verbruikt 2, catch-all-domeinen inbegrepen. Een mislukte stap kost niets, stappen die al zijn afgerond worden gerekend."
     },
     {
       "q": "Waarom is het aantal credits veranderd?",

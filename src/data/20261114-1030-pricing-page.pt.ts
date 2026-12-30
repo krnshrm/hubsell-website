@@ -67,11 +67,11 @@ export const pricingPt: PricingPageData = {
     },
     {
       q: "O que é o add-on de dados e como funcionam os créditos?",
-      a: "É o nosso produto Sales Intelligence. No Pay as you go, cada crédito custa € 0,125, ou você assina por € 5.000 por ano com 50.000 créditos incluídos. Cada ação usa um número fixo de créditos quando dá certo, por exemplo 1 para buscar um contato e 5 para um e-mail corporativo validado. No Pay as you go, o crédito sai cerca de 25% mais caro do que na assinatura.",
+      a: "É o nosso produto Sales Intelligence. No Pay as you go, cada crédito custa € 0,125, ou você assina por € 5.000 por ano com 50.000 créditos incluídos. Cada ação usa um número fixo de créditos quando dá certo, por exemplo 1 para buscar um contato e 2 para um e-mail corporativo validado. No Pay as you go, o crédito sai cerca de 25% mais caro do que na assinatura.",
     },
     {
       q: "Quantos créditos cada ação usa?",
-      a: "Buscar um contato usa 1 crédito e encontrar uma URL do LinkedIn que falta usa 2. Gerar e validar um e-mail corporativo usa 5, inclusive em domínios catch-all, e um número de telefone (celular ou linha direta) também usa 5. Verificar um e-mail que você importa usa 0,5 e mostra quais endereços são válidos; a hubsell pode então atualizar e corrigir os inválidos. Uma etapa que falha não custa nada; as etapas já concluídas são cobradas.",
+      a: "Buscar um contato usa 1 crédito, e limpar o registro com IA (cargo, nome, departamento, senioridade) usa 1. Encontrar uma URL do LinkedIn que falta usa 2. Gerar e validar um e-mail corporativo usa 2, inclusive em domínios catch-all. Uma etapa que falha não custa nada; as etapas já concluídas são cobradas.",
     },
     {
       q: "Por que o número de créditos mudou?",

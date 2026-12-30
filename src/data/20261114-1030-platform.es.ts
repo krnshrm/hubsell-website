@@ -1686,7 +1686,7 @@ export const platformEs: PlatformData = {
         },
         {
           question: "¿Cómo cobra hubsell el enriquecimiento?",
-          answer: "<p>El enriquecimiento se cobra en créditos por cada paso que funciona. Obtener un contacto cuesta 1 crédito, un email profesional validado 5 (dominios catch-all incluidos) y un número de teléfono 5. Si un paso falla, ese paso no cuesta nada; los pasos ya completados sí se cobran. <a class=\"link\" href=\"/es/pricing/\">Consulta los precios</a>.</p>",
+          answer: "<p>El enriquecimiento se cobra en créditos por cada paso que funciona. Obtener un contacto cuesta 1 crédito, limpiar el registro con IA 1 y un email profesional validado 2 (dominios catch-all incluidos). Si un paso falla, ese paso no cuesta nada; los pasos ya completados sí se cobran. <a class=\"link\" href=\"/es/pricing/\">Consulta los precios</a>.</p>",
         },
         {
           question: "¿De dónde proceden los datos de enriquecimiento de hubsell?",
