@@ -234,6 +234,9 @@ These are not theoretical. Each one distorted a real pull on 2026-09-17.
   files** and rendered with `set:html`, not through Markdown. Use-cases and glossary
   bodies are real Markdown rendered the normal way.
 - CRM names allowed in copy: Salesforce, HubSpot, Pipedrive only.
+- Phone numbers (owner decision 2026-12-30): hubsell does not offer phone numbers as data (no
+  mobile numbers, direct dials or phone finder), so no page promises them. Phone as a channel
+  stays: a call step creates a call task in the CRM.
 - Links (2026-10-15): every URL the site prints ends in "/" and uses https://www.hubsell.com,
   in links, meta tags and JSON-LD. `src/middleware.ts` enforces this in dev and in the build;
   write new links with the slash anyway.
@@ -365,6 +368,10 @@ are still copies of the English text; their routes are not built until translate
   run it again when the app's messages change. Use the word in that list. Where the
   older term lists in `docs/HANDOFF.md` and `docs/SITEMAP.md` say something else, the
   app's word wins.
+- **English terms that stay English** (owner decision 2026-12-30): a word is chosen by what
+  other sales software sites in that language use, and a term that is widely used in its English
+  form is not translated. The fit score of a signal is "Fit-Score" in German and "fitscore" in
+  Dutch (the app's Dutch word; the app's German still says "Passungswert").
 - **Term check:** `npm run build` ends with `scripts/20261113-1401-check-app-terms.mjs`
   ("postbuild"), which reads the built pages under `dist/<locale>/` for words to avoid
   (`avoid` in the config), the wrong form of address and European Portuguese. Findings

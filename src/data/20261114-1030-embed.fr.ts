@@ -226,7 +226,6 @@ export const embedFr: Record<string, string> = {
   "Account based targeting": "Ciblage par compte (ABM)",
   "Named account enrichment": "Enrichissement de comptes nommés",
   "Custom data sourcing": "Sourcing de données personnalisé",
-  "Phone number sourcing": "Sourcing de numéros de téléphone",
   "CRM enrichment": "Enrichissement du CRM",
   "Build your database": "Constituer votre base",
   "How credits work": "Comment fonctionnent les crédits",

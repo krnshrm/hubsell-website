@@ -227,7 +227,6 @@ export const embedEs: Record<string, string> = {
   "Account based targeting": "Segmentación basada en cuentas",
   "Named account enrichment": "Enriquecimiento de cuentas nominadas",
   "Custom data sourcing": "Obtención de datos personalizada",
-  "Phone number sourcing": "Obtención de números de teléfono",
   "CRM enrichment": "Enriquecimiento del CRM",
   "Build your database": "Crea tu base de datos",
   "How credits work": "Cómo funcionan los créditos",

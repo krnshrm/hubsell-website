@@ -10,7 +10,7 @@
 // needs an input of the right shape for the visitor to see.
 //
 // Counts are DERIVED in the component from the source and the rates below, so
-// switching source or turning phone on changes the whole run. Rates are
+// switching source changes the whole run. Rates are
 // illustrative and the panel says so.
 
 export type SourceId = 'post' | 'event' | 'hiring' | 'search' | 'salesnav' | 'csv';
@@ -58,7 +58,7 @@ export const SOURCES: Source[] = [
 export const RATES = {
   qualify: 0.72,      // AI qualification: share that fits the ideal customer
   email: 0.92,        // verified email found during enrichment
-  phone: 0.64,        // phone found, when enrichment includes it
+  callable: 0.64,     // contacts the rep has a number for, so the call task can be done
   accept: 0.33,       // connection requests accepted within 7 days, times warmth
   msgReply: 0.17,     // reply to the LinkedIn message, times warmth
   open: 0.56,         // email opened
@@ -71,7 +71,7 @@ export const RATES = {
   csvProfile: 0.58,   // rows that arrive with a valid LinkedIn URL
   findEmail: 0.62,    // missing emails found by enrichment
   findProfile: 0.7,   // missing LinkedIn URLs found by enrichment
-  csvPhone: 0.55,     // phones found across all rows, when enrichment includes it
+  csvCallable: 0.55,  // imported rows the rep has a number for
 };
 
 // ---- copy, per locale ----
@@ -84,7 +84,7 @@ type SourceCopy = { tab: string; label: string; detail: string; crumb: string };
 type FlowCopy = {
   numberLocale: string; pctSpace: boolean;
   src: Record<SourceId, SourceCopy>;
-  ui: Record<'flows' | 'sample' | 'source' | 'roles' | 'rolesSample' | 'file' | 'verified' | 'phone' | 'credit' | 'repeat' | 'on' | 'off' | 'skip' | 'skipped', string>;
+  ui: Record<'flows' | 'sample' | 'source' | 'roles' | 'rolesSample' | 'file' | 'verified' | 'repeat' | 'on' | 'off' | 'skip' | 'skipped', string>;
   n: Record<string, string>;
 };
 
@@ -101,13 +101,13 @@ export const FLOW_COPY: Record<'en' | 'de' | 'nl' | 'fr' | 'es' | 'pt', FlowCopy
     },
     ui: {
       flows: 'Flows', sample: 'Sample data', source: 'Source', roles: 'Roles', rolesSample: 'SDR, Account Executive',
-      file: '500 rows, some with missing emails and LinkedIn URLs', verified: 'Verified email', phone: 'Phone', credit: '+5 credits',
+      file: '500 rows, some with missing emails and LinkedIn URLs', verified: 'Verified email',
       repeat: 'Repeat with the next source', on: 'On', off: 'Off', skip: 'Skip', skipped: 'Skipped',
     },
     n: {
       source: 'Source', found: 'Found', rows: 'Rows', importCsv: 'Import CSV',
       qualify: 'Qualify with AI', qualifySub: 'Against your ideal customer', checked: 'Checked', qualified: 'Qualified', notFit: 'Not a fit',
-      enrich: 'Enrich', enrichSub: 'Verified email, phone if selected', emails: 'Emails', phones: 'Phones',
+      enrich: 'Enrich', enrichSub: 'Verified work email', emails: 'Emails',
       connect: 'Connection request', connectSub: 'LinkedIn invite', sent: 'Sent', accepted: 'Accepted', notAccepted: 'Not accepted',
       cond: 'Follow-up conditions', condSub: 'Accepted within 7 days?',
       wait1: 'Wait 1 day', wait2: 'Wait 2 days', wait3: 'Wait 3 days', wait7: 'Wait 7 days',
@@ -133,13 +133,13 @@ export const FLOW_COPY: Record<'en' | 'de' | 'nl' | 'fr' | 'es' | 'pt', FlowCopy
     },
     ui: {
       flows: 'Flows', sample: 'Beispieldaten', source: 'Quelle', roles: 'Rollen', rolesSample: 'SDR, Account Executive',
-      file: '500 Zeilen, teils ohne E-Mail oder LinkedIn-URL', verified: 'Verifizierte E-Mail', phone: 'Telefon', credit: '+5 Credits',
+      file: '500 Zeilen, teils ohne E-Mail oder LinkedIn-URL', verified: 'Verifizierte E-Mail',
       repeat: 'Mit der nächsten Quelle wiederholen', on: 'An', off: 'Aus', skip: 'Übersprungen', skipped: 'Übersprungen',
     },
     n: {
       source: 'Quelle', found: 'Gefunden', rows: 'Zeilen', importCsv: 'CSV importieren',
       qualify: 'Mit KI qualifizieren', qualifySub: 'Abgleich mit dem Idealkunden', checked: 'Geprüft', qualified: 'Passend', notFit: 'Unpassend',
-      enrich: 'Anreichern', enrichSub: 'Verifizierte E-Mail, Telefon optional', emails: 'E-Mails', phones: 'Telefon',
+      enrich: 'Anreichern', enrichSub: 'Verifizierte geschäftliche E-Mail', emails: 'E-Mails',
       connect: 'Vernetzungsanfrage', connectSub: 'LinkedIn-Einladung', sent: 'Gesendet', accepted: 'Angenommen', notAccepted: 'Offen',
       cond: 'Folgebedingungen', condSub: 'In 7 Tagen angenommen?',
       wait1: 'Warten: 1 Tag', wait2: 'Warten: 2 Tage', wait3: 'Warten: 3 Tage', wait7: 'Warten: 7 Tage',
@@ -165,13 +165,13 @@ export const FLOW_COPY: Record<'en' | 'de' | 'nl' | 'fr' | 'es' | 'pt', FlowCopy
     },
     ui: {
       flows: 'Flows', sample: 'Voorbeelddata', source: 'Bron', roles: 'Functies', rolesSample: 'SDR, Account Executive',
-      file: '500 rijen, deels zonder e-mail of LinkedIn-URL', verified: 'Geverifieerd e-mailadres', phone: 'Telefoon', credit: '+5 credits',
+      file: '500 rijen, deels zonder e-mail of LinkedIn-URL', verified: 'Geverifieerd e-mailadres',
       repeat: 'Herhaal met de volgende bron', on: 'Aan', off: 'Uit', skip: 'Overgeslagen', skipped: 'Overgeslagen',
     },
     n: {
       source: 'Bron', found: 'Gevonden', rows: 'Rijen', importCsv: 'CSV importeren',
       qualify: 'Kwalificeren met AI', qualifySub: 'Getoetst aan je ideale klant', checked: 'Bekeken', qualified: 'Passend', notFit: 'Past niet',
-      enrich: 'Verrijken', enrichSub: 'Geverifieerd e-mailadres, telefoon optioneel', emails: 'E-mails', phones: 'Telefoon',
+      enrich: 'Verrijken', enrichSub: 'Geverifieerd zakelijk e-mailadres', emails: 'E-mails',
       connect: 'Connectieverzoek', connectSub: 'LinkedIn-uitnodiging', sent: 'Verstuurd', accepted: 'Aanvaard', notAccepted: 'Open',
       cond: 'Vervolgcondities', condSub: 'Binnen 7 dagen aanvaard?',
       wait1: 'Wacht 1 dag', wait2: 'Wacht 2 dagen', wait3: 'Wacht 3 dagen', wait7: 'Wacht 7 dagen',
@@ -197,13 +197,13 @@ export const FLOW_COPY: Record<'en' | 'de' | 'nl' | 'fr' | 'es' | 'pt', FlowCopy
     },
     ui: {
       flows: 'Flows', sample: "Données d'exemple", source: 'Source', roles: 'Rôles', rolesSample: 'SDR, Account Executive',
-      file: '500 lignes, certaines sans e-mail ni URL LinkedIn', verified: 'E-mail vérifié', phone: 'Téléphone', credit: '+5 crédits',
+      file: '500 lignes, certaines sans e-mail ni URL LinkedIn', verified: 'E-mail vérifié',
       repeat: 'Recommencer avec la source suivante', on: 'Activé', off: 'Désactivé', skip: 'Ignoré', skipped: 'Ignoré',
     },
     n: {
       source: 'Source', found: 'Trouvés', rows: 'Lignes', importCsv: 'Importer un CSV',
       qualify: "Qualifier avec l'IA", qualifySub: 'Selon votre client idéal', checked: 'Vérifiés', qualified: 'Qualifiés', notFit: 'Hors cible',
-      enrich: 'Enrichir', enrichSub: 'E-mail vérifié, téléphone en option', emails: 'E-mails', phones: 'Téléphones',
+      enrich: 'Enrichir', enrichSub: 'E-mail professionnel vérifié', emails: 'E-mails',
       connect: 'Demande de connexion', connectSub: 'Invitation LinkedIn', sent: 'Envoyées', accepted: 'Acceptées', notAccepted: 'En attente',
       cond: 'Conditions de suivi', condSub: 'Acceptée sous 7 jours ?',
       wait1: 'Attendre 1 jour', wait2: 'Attendre 2 jours', wait3: 'Attendre 3 jours', wait7: 'Attendre 7 jours',
@@ -229,13 +229,13 @@ export const FLOW_COPY: Record<'en' | 'de' | 'nl' | 'fr' | 'es' | 'pt', FlowCopy
     },
     ui: {
       flows: 'Flows', sample: 'Datos de ejemplo', source: 'Fuente', roles: 'Roles', rolesSample: 'SDR, Account Executive',
-      file: '500 filas, algunas sin email ni URL de LinkedIn', verified: 'Email verificado', phone: 'Teléfono', credit: '+5 créditos',
+      file: '500 filas, algunas sin email ni URL de LinkedIn', verified: 'Email verificado',
       repeat: 'Repetir con la siguiente fuente', on: 'Activado', off: 'Desactivado', skip: 'Omitir', skipped: 'Omitido',
     },
     n: {
       source: 'Fuente', found: 'Encontrados', rows: 'Filas', importCsv: 'Importar CSV',
       qualify: 'Cualificar con IA', qualifySub: 'Según tu cliente ideal', checked: 'Revisados', qualified: 'Cualificados', notFit: 'No encajan',
-      enrich: 'Enriquecer', enrichSub: 'Email verificado, teléfono si lo eliges', emails: 'Emails', phones: 'Teléfonos',
+      enrich: 'Enriquecer', enrichSub: 'Email profesional verificado', emails: 'Emails',
       connect: 'Solicitud de conexión', connectSub: 'Invitación de LinkedIn', sent: 'Enviadas', accepted: 'Aceptadas', notAccepted: 'No aceptadas',
       cond: 'Condiciones de seguimiento', condSub: '¿Aceptada en 7 días?',
       wait1: 'Esperar 1 día', wait2: 'Esperar 2 días', wait3: 'Esperar 3 días', wait7: 'Esperar 7 días',
@@ -261,13 +261,13 @@ export const FLOW_COPY: Record<'en' | 'de' | 'nl' | 'fr' | 'es' | 'pt', FlowCopy
     },
     ui: {
       flows: 'Flows', sample: 'Dados de exemplo', source: 'Origem', roles: 'Cargos', rolesSample: 'SDR, Account Executive',
-      file: '500 linhas, algumas sem e-mail ou URL do LinkedIn', verified: 'E-mail verificado', phone: 'Telefone', credit: '+5 créditos',
+      file: '500 linhas, algumas sem e-mail ou URL do LinkedIn', verified: 'E-mail verificado',
       repeat: 'Repetir com a próxima origem', on: 'Ativado', off: 'Desativado', skip: 'Pular', skipped: 'Pulado',
     },
     n: {
       source: 'Origem', found: 'Encontrados', rows: 'Linhas', importCsv: 'Importar CSV',
       qualify: 'Qualificar com IA', qualifySub: 'Com base no seu cliente ideal', checked: 'Verificados', qualified: 'Qualificados', notFit: 'Fora do perfil',
-      enrich: 'Enriquecer', enrichSub: 'E-mail verificado, telefone se escolhido', emails: 'E-mails', phones: 'Telefones',
+      enrich: 'Enriquecer', enrichSub: 'E-mail corporativo verificado', emails: 'E-mails',
       connect: 'Solicitação de conexão', connectSub: 'Convite no LinkedIn', sent: 'Enviadas', accepted: 'Aceitas', notAccepted: 'Não aceitas',
       cond: 'Condições de follow-up', condSub: 'Aceita em até 7 dias?',
       wait1: 'Esperar 1 dia', wait2: 'Esperar 2 dias', wait3: 'Esperar 3 dias', wait7: 'Esperar 7 dias',

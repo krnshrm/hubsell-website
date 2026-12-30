@@ -126,7 +126,7 @@ const FLOW_LI: Item[] = [
   { type: 'card', id: 'qualify', badge: 'violet', ico: 'spark', t: N.qualify, s: N.qualifySub,
     stats: [[N.checked, 'F', 'users', 'neutral'], [N.qualified, 'Q', 'ok', 'ok'], [N.notFit, 'NF', 'x', 'no']] },
   { type: 'card', id: 'enrich', badge: 'violet', ico: 'mailOk', t: N.enrich, s: N.enrichSub,
-    stats: [[N.emails, 'E', 'mailOk', 'ok'], [N.phones, 'P', 'phone', 'ok']] },
+    stats: [[N.emails, 'E', 'mailOk', 'ok']] },
   ...linkedinTracks(),
   sync,
 ];
@@ -137,7 +137,7 @@ const FLOW_CSV: Item[] = [
   { type: 'card', id: 'verify', badge: 'violet', ico: 'shield', t: N.verify, s: N.verifySub,
     stats: [[N.validEmail, 'VE', 'mailOk', 'ok'], [N.validProfile, 'VL', 'link', 'ok']] },
   { type: 'card', id: 'enrich', badge: 'violet', ico: 'mailOk', t: N.enrichGaps, s: N.enrichGapsSub,
-    stats: [[N.emails, 'EF', 'mailOk', 'ok'], [N.profiles, 'LF', 'link', 'ok'], [N.phones, 'P', 'phone', 'ok']] },
+    stats: [[N.emails, 'EF', 'mailOk', 'ok'], [N.profiles, 'LF', 'link', 'ok']] },
   { type: 'chip', id: 'cond0', badge: 'violet', ico: 'branch', t: N.cond, s: N.condProfile },
   { branch: [
     [{ type: 'label', id: 'l-li', t: N.hasProfile, tone: 'ok', k: 'YL' }, ...linkedinTracks()],
@@ -222,7 +222,7 @@ const GRAPHS = [
     <div class="fd__head">
       <h1 id="fd-title" class="heading_primary">Book the same pipeline using 50 times fewer prospects.</h1>
       <p class="subheading fd__lede">
-        Pick where your prospects come from. hubsell qualifies them, finds verified emails and phones, and runs
+        Pick where your prospects come from. hubsell qualifies them, finds verified emails, and runs
         LinkedIn, email and call tasks in one flow. Invites nobody accepts are withdrawn after 7 days and those
         people get an email instead. Every reply lands in your CRM. See it below.
       </p>
@@ -258,7 +258,6 @@ const GRAPHS = [
           </div>
           <div class="fd__opts">
             <label class="fd__chk"><input type="checkbox" checked disabled /><span>{C.ui.verified}</span></label>
-            <label class="fd__chk"><input type="checkbox" name="phone" checked /><span>{C.ui.phone} <small>{C.ui.credit}</small></span></label>
           </div>
         </div>
       </form>
@@ -337,35 +336,34 @@ const GRAPHS = [
   // The two LinkedIn tracks, shared by every source that reaches them. Rounded
   // at each step so the canvas adds up: accepted plus not accepted is exactly
   // what was sent.
-  function tracks(N, w, emailR, phoneR, p) {
+  function tracks(N, w, emailR, callR, p) {
     const CA = r(N * R.accept * w), CN = N - CA, MR = r(CA * R.msgReply * w);
     const AES = r((CA - MR) * emailR), AEO = r(AES * R.open), AER = r(AES * R.emailReply * w);
-    const AC = r((CA - MR - AER) * phoneR);
+    const AC = r((CA - MR - AER) * callR);
     const NES = r(CN * emailR), NEO = r(NES * R.open), NER = r(NES * R.emailReply * w);
-    const NC = r((CN - NER) * phoneR);
+    const NC = r((CN - NER) * callR);
     Object.assign(p.v, { CS: N, CA, CN, MS: CA, MR, AES, AEO, AER, AC, WD: CN, NES, NEO, NER, NC });
     Object.assign(p.rates, { CA: pct(CA, N), CN: pct(CN, N), MR: pct(MR, CA), AEO: pct(AEO, AES), AER: pct(AER, AES), NEO: pct(NEO, NES), NER: pct(NER, NES) });
     return { replies: MR + AER + NER, calls: AC + NC };
   }
 
-  function compute(src, phone) {
+  function compute(src) {
     const w = src.warmth, F = src.found;
     const p = { v: { F }, rates: {} };
     let replies, calls;
     if (src.flow === 'li') {
-      const Q = r(F * R.qualify), E = r(Q * R.email), P = phone ? r(Q * R.phone) : 0;
-      Object.assign(p.v, { Q, NF: F - Q, E, P, SY: Q });
-      Object.assign(p.rates, { Q: pct(Q, F), NF: pct(F - Q, F), E: pct(E, Q), P: phone ? pct(P, Q) : '' });
-      ({ replies, calls } = tracks(Q, w, E / Q, P / Q, p));
+      const Q = r(F * R.qualify), E = r(Q * R.email);
+      Object.assign(p.v, { Q, NF: F - Q, E, SY: Q });
+      Object.assign(p.rates, { Q: pct(Q, F), NF: pct(F - Q, F), E: pct(E, Q) });
+      ({ replies, calls } = tracks(Q, w, E / Q, R.callable, p));
     } else {
       const VE = r(F * R.csvEmail), VL = r(F * R.csvProfile);
       const EF = r((F - VE) * R.findEmail), LF = r((F - VL) * R.findProfile);
-      const P = phone ? r(F * R.csvPhone) : 0;
-      const YL = VL + LF, NL = F - YL, emailR = (VE + EF) / F, phoneR = P / F;
-      Object.assign(p.v, { VE, VL, EF, LF, P, YL, NL, SY: F });
+      const YL = VL + LF, NL = F - YL, emailR = (VE + EF) / F, callR = R.csvCallable;
+      Object.assign(p.v, { VE, VL, EF, LF, YL, NL, SY: F });
       Object.assign(p.rates, { VE: pct(VE, F), VL: pct(VL, F) });
-      ({ replies, calls } = tracks(YL, w, emailR, phoneR, p));
-      const OES = r(NL * emailR), OEO = r(OES * R.open), OER = r(OES * R.emailReply * w), OC = r((NL - OER) * phoneR);
+      ({ replies, calls } = tracks(YL, w, emailR, callR, p));
+      const OES = r(NL * emailR), OEO = r(OES * R.open), OER = r(OES * R.emailReply * w), OC = r((NL - OER) * callR);
       Object.assign(p.v, { OES, OEO, OER, OC });
       Object.assign(p.rates, { OEO: pct(OEO, OES), OER: pct(OER, OES) });
       replies += OER; calls += OC;
@@ -409,7 +407,7 @@ const GRAPHS = [
       const url = root.querySelector('[data-fd-url]');
       const vp = root.querySelector('[data-fd-vp]');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Each run takes a number. Changing the source or the phone option starts
+      // Each run takes a number. Changing the source starts
       // a new run, and the old one stops at its next step.
       let gen = 0, seen = false;
       let src = D.SOURCES[0];
@@ -476,7 +474,6 @@ const GRAPHS = [
 
       form.querySelectorAll('input[name="src"]').forEach((el) =>
         el.addEventListener('change', () => { setSource(el.value); if (seen) run(); }));
-      form.querySelector('input[name="phone"]').addEventListener('change', () => { if (seen) run(); });
 
       // Pasting a link switches to the matching source, which is what makes the
       // control feel like the product rather than a form.
@@ -510,8 +507,7 @@ const GRAPHS = [
         const my = ++gen;
         const alive = () => my === gen;
         unlocked = false; scrollable();
-        const phone = form.querySelector('input[name="phone"]').checked;
-        const { v, rates } = compute(src, phone);
+        const { v, rates } = compute(src);
         const steps = +world.dataset.steps;
 
         reset();
@@ -527,15 +523,13 @@ const GRAPHS = [
             n.classList.add('is-in', 'is-active');
             n.querySelectorAll('[data-k]').forEach((x) => {
               const key = x.dataset.k;
-              if ((key === 'P' || n.dataset.call) && !phone) { x.textContent = key === 'P' ? U.off : U.skipped; x.classList.add('is-off'); return; }
               countTo(x, v[key], ms, alive);
             });
             n.querySelectorAll('[data-r]').forEach((x) => (x.textContent = rates[x.dataset.r] || ''));
             const pill = n.querySelector('[data-pill]');
             if (pill) {
-              const skip = n.dataset.call && !phone;
-              pill.dataset.pill = skip ? 'skip' : 'on';
-              pill.querySelector('span').textContent = skip ? U.skip : U.on;
+              pill.dataset.pill = 'on';
+              pill.querySelector('span').textContent = U.on;
             }
             if (n.dataset.n === 'source') n.querySelector('[data-sub="src"]').textContent = src.detail;
           });

@@ -26,7 +26,7 @@ One page per keyword. A page that is not the owner should link to the owner, not
 | `/platform/playbooks` | sales playbook | ideal customer profile, personas and markets, messaging. New 2026-12-30 |
 | `/use-cases/multichannel-outreach` | LinkedIn and email outreach (automation) | retargeted on 2026-10-13 so it no longer competes with the platform page |
 | `/platform/live-data` | B2B data provider | GDPR-compliant B2B data (own section), B2B contact data, prospecting data |
-| `/platform/enrichment` | contact data enrichment | email finder, verified emails and phone numbers, catch-all email verification (own section) |
+| `/platform/enrichment` | contact data enrichment | email finder, verified work emails, catch-all email verification (own section). No phone number terms since 2026-12-30: phone numbers are not offered |
 | `/platform/crm-sync` | CRM sync | LinkedIn and email activity in HubSpot, Salesforce and Pipedrive; CRM integration. The sync is one-way (hubsell into the CRM): never call it two-way until it ships |
 | `/platform/deliverability` | cold email deliverability | inbox placement, sending from your own mailboxes, email verification |
 | `/platform/personalisation` | signal-based personalisation | personalised outreach at scale. The old URL `/platform/personalization/` 301s here (2026-10-15) |
@@ -211,7 +211,7 @@ Decision 2026-10-13: these are research searches. The blog guides keep them and 
 | # | Group | Main queries | Target page | Baseline |
 |---|---|---|---|---|
 | F1 | Email finder | email finder, b2b email finder, find business email | `/platform/enrichment` | 1 |
-| F2 | Phone finder | b2b phone number finder, mobile number finder, direct dial data | `/platform/enrichment` | 25, none with phone-finder intent |
+| F2 | Phone finder | b2b phone number finder, mobile number finder, direct dial data | none since 2026-12-30 (phone numbers are not offered; was `/platform/enrichment`) | 25, none with phone-finder intent |
 | F3 | Verification | email verification tool, catch-all email verification | `/platform/deliverability` or `/platform/enrichment` | 13, on a glossary page |
 
 #### G. Sales intelligence (the separate data product)

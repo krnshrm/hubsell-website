@@ -56,7 +56,7 @@ const SLICES: Record<Props['kind'], Card[]> = {
     { t: N.qualify, s: N.qualifySub, ico: 'spark', badge: 'violet',
       stats: [[N.checked, num(1240), 'users', 'neutral'], [N.qualified, num(412), 'ok', 'ok', pct(33)], [N.notFit, num(828), 'x', 'no']] },
     { t: N.enrich, s: N.enrichSub, ico: 'mailOk', badge: 'violet',
-      stats: [[N.emails, num(391), 'mailOk', 'ok', pct(95)], [N.phones, num(288), 'phone', 'ok']] },
+      stats: [[N.emails, num(391), 'mailOk', 'ok', pct(95)]] },
   ],
   'multichannel': [
     { t: N.connect, s: N.connectSub, ico: 'plus', badge: 'blue',
@@ -96,7 +96,7 @@ const SLICES: Record<Props['kind'], Card[]> = {
     { t: N.verify, s: N.verifySub, ico: 'shield', badge: 'violet',
       stats: [[N.validEmail, num(312), 'mailOk', 'ok'], [N.validProfile, num(401), 'link', 'ok']] },
     { t: N.enrichGaps, s: N.enrichGapsSub, ico: 'mailOk', badge: 'violet',
-      stats: [[N.emails, num(171), 'mailOk', 'ok', pct(95)], [N.profiles, num(94), 'link', 'ok'], [N.phones, num(286), 'phone', 'ok']] },
+      stats: [[N.emails, num(171), 'mailOk', 'ok', pct(95)], [N.profiles, num(94), 'link', 'ok']] },
   ],
 };
 const cards = SLICES[kind];
